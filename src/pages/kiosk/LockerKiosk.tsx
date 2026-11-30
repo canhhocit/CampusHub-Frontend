@@ -2,8 +2,8 @@ import { useState, useEffect } from 'react';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import { axiosInstance } from '../../api/axios';
 import type { KioskLockerInfo, KioskCompartmentInfo, KioskActionResponse } from '../../types/kiosk';
+import { BrandMark } from '../../components/common/BrandMark';
 import {
-  Lock,
   Unlock,
   KeyRound,
   PackageCheck,
@@ -11,19 +11,27 @@ import {
   CheckCircle2,
   AlertCircle,
   Clock,
-  HelpCircle,
   Building2,
   Delete,
+  RotateCcw,
+  Radio,
+  Package,
+  XCircle,
 } from 'lucide-react';
+
+type KioskMode = 'IDLE' | 'PICKUP' | 'DEPOSIT' | 'DOOR_OPEN' | 'SUCCESS';
 
 export const LockerKiosk = () => {
   const [selectedLockerId, setSelectedLockerId] = useState<number | null>(null);
-  const [activeMode, setActiveMode] = useState<'IDLE' | 'PICKUP' | 'DEPOSIT' | 'SUCCESS'>('IDLE');
+  const [activeMode, setActiveMode] = useState<KioskMode>('IDLE');
   const [pinCode, setPinCode] = useState<string>('');
   const [orderNumber, setOrderNumber] = useState<string>('');
+  const [openSession, setOpenSession] = useState<KioskActionResponse | null>(null);
   const [actionResult, setActionResult] = useState<KioskActionResponse | null>(null);
+  const [sensorItemDetected, setSensorItemDetected] = useState<boolean>(false);
+  const [reopenNotice, setReopenNotice] = useState<string>('');
   const [errorMessage, setErrorMessage] = useState<string>('');
-  const [countdown, setCountdown] = useState<number>(30);
+  const [countdown, setCountdown] = useState<number>(20);
   const [currentTime, setCurrentTime] = useState<string>('');
 
   // Clock
@@ -32,7 +40,7 @@ export const LockerKiosk = () => {
       const now = new Date();
       setCurrentTime(
         now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) +
-          ' • ' +
+          ' · ' +
           now.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' })
       );
     };
@@ -41,10 +49,15 @@ export const LockerKiosk = () => {
     return () => clearInterval(timer);
   }, []);
 
-  // Fetch all lockers
-  const { data: lockers = [] } = useQuery<KioskLockerInfo[]>({
+  // Fetch active lockers (handles Spring Page<LockerResponse> cleanly)
+  const { data: lockers = [], isError: isLockersError } = useQuery<KioskLockerInfo[]>({
     queryKey: ['kiosk-lockers'],
-    queryFn: () => axiosInstance.get('/api/v1/kiosk/lockers').then((res) => res.data),
+    queryFn: () =>
+      axiosInstance.get('/api/v1/kiosk/lockers').then((res) => {
+        if (Array.isArray(res.data)) return res.data;
+        if (Array.isArray(res.data?.content)) return res.data.content;
+        return [];
+      }),
   });
 
   // Set default locker
@@ -58,7 +71,11 @@ export const LockerKiosk = () => {
   const { data: compartments = [], refetch: refetchCompartments } = useQuery<KioskCompartmentInfo[]>({
     queryKey: ['kiosk-compartments', selectedLockerId],
     queryFn: () =>
-      axiosInstance.get(`/api/v1/kiosk/lockers/${selectedLockerId}/compartments`).then((res) => res.data),
+      axiosInstance.get(`/api/v1/kiosk/lockers/${selectedLockerId}/compartments`).then((res) => {
+        if (Array.isArray(res.data)) return res.data;
+        if (Array.isArray(res.data?.content)) return res.data.content;
+        return [];
+      }),
     enabled: !!selectedLockerId,
   });
 
@@ -66,12 +83,14 @@ export const LockerKiosk = () => {
     setActiveMode('IDLE');
     setPinCode('');
     setOrderNumber('');
+    setOpenSession(null);
     setActionResult(null);
+    setReopenNotice('');
     setErrorMessage('');
-    setCountdown(30);
+    setCountdown(20);
   };
 
-  // Auto return to IDLE countdown
+  // Auto return to IDLE countdown on SUCCESS
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>;
     if (activeMode === 'SUCCESS' && countdown > 0) {
@@ -82,33 +101,95 @@ export const LockerKiosk = () => {
     return () => clearTimeout(timer);
   }, [activeMode, countdown]);
 
-  // Pickup Mutation
-  const pickupMutation = useMutation({
+  // Phase 1: Pickup Session (Unlock Latch by 6-digit PIN)
+  const openPickupMutation = useMutation({
     mutationFn: (code: string) =>
-      axiosInstance.post(`/api/v1/kiosk/lockers/${selectedLockerId}/pickup`, { pickupCode: code }),
+      axiosInstance.post<KioskActionResponse>(
+        `/api/v1/kiosk/lockers/${selectedLockerId}/sessions/pickup`,
+        { pinCode: code }
+      ),
     onSuccess: (res) => {
-      setActionResult(res.data);
-      setActiveMode('SUCCESS');
-      setCountdown(30);
+      setOpenSession(res.data);
+      // After user opens locker to pick up, default sensor simulation to empty (item taken)
+      setSensorItemDetected(false);
+      setReopenNotice('');
+      setErrorMessage('');
+      setActiveMode('DOOR_OPEN');
       refetchCompartments();
     },
     onError: (err: any) => {
-      setErrorMessage(err.response?.data?.message || 'Mã nhận hàng không đúng hoặc đơn hàng chưa sẵn sàng.');
+      setErrorMessage(err.response?.data?.message || 'Mã PIN không đúng hoặc đơn hàng chưa sẵn sàng.');
     },
   });
 
-  // Deposit Mutation
-  const depositMutation = useMutation({
+  // Phase 1: Deposit / Rental Return Session (Unlock Latch by Order Number)
+  const openDepositMutation = useMutation({
     mutationFn: (num: string) =>
-      axiosInstance.post(`/api/v1/kiosk/lockers/${selectedLockerId}/deposit`, { orderNumber: num }),
+      axiosInstance.post<KioskActionResponse>(
+        `/api/v1/kiosk/lockers/${selectedLockerId}/sessions/deposit`,
+        { orderNumber: num }
+      ),
     onSuccess: (res) => {
-      setActionResult(res.data);
-      setActiveMode('SUCCESS');
-      setCountdown(30);
+      setOpenSession(res.data);
+      // After user opens locker to deposit, default sensor simulation to item detected inside
+      setSensorItemDetected(true);
+      setReopenNotice('');
+      setErrorMessage('');
+      setActiveMode('DOOR_OPEN');
       refetchCompartments();
     },
     onError: (err: any) => {
-      setErrorMessage(err.response?.data?.message || 'Không tìm thấy đơn hàng chờ gửi hoặc đơn không thuộc tủ này.');
+      setErrorMessage(err.response?.data?.message || 'Không tìm thấy đơn hàng chờ gửi/trả hoặc đơn không thuộc trạm tủ này.');
+    },
+  });
+
+  // Phase 2: Confirm Sensor & Close Door
+  const confirmSessionMutation = useMutation({
+    mutationFn: () =>
+      axiosInstance.post<KioskActionResponse>(
+        `/api/v1/kiosk/lockers/${selectedLockerId}/sessions/${openSession?.sessionToken}/confirm`,
+        { sensorItemDetected }
+      ),
+    onSuccess: (res) => {
+      setActionResult(res.data);
+      setOpenSession(null);
+      setActiveMode('SUCCESS');
+      setCountdown(20);
+      setErrorMessage('');
+      refetchCompartments();
+    },
+    onError: (err: any) => {
+      setErrorMessage(err.response?.data?.message || 'Cảm biến ngăn tủ chưa hợp lệ để chốt phiên.');
+    },
+  });
+
+  // Reopen Latch While Session Active
+  const reopenSessionMutation = useMutation({
+    mutationFn: () =>
+      axiosInstance.post<KioskActionResponse>(
+        `/api/v1/kiosk/lockers/${selectedLockerId}/sessions/${openSession?.sessionToken}/reopen`
+      ),
+    onSuccess: (res) => {
+      setErrorMessage('');
+      setReopenNotice(res.data.message || 'Đã gửi lệnh mở lại chốt ngăn tủ (Mô phỏng).');
+    },
+    onError: (err: any) => {
+      setErrorMessage(err.response?.data?.message || 'Không thể mở lại ngăn tủ. Phiên có thể đã hết hạn.');
+    },
+  });
+
+  // Cancel Session Safely Without Changing Order Status
+  const cancelSessionMutation = useMutation({
+    mutationFn: () =>
+      axiosInstance.post<KioskActionResponse>(
+        `/api/v1/kiosk/lockers/${selectedLockerId}/sessions/${openSession?.sessionToken}/cancel`
+      ),
+    onSuccess: () => {
+      handleReset();
+      refetchCompartments();
+    },
+    onError: () => {
+      handleReset();
     },
   });
 
@@ -118,64 +199,81 @@ export const LockerKiosk = () => {
       setPinCode((prev) => prev.slice(0, -1));
     } else if (key === 'CLEAR') {
       setPinCode('');
-    } else {
-      if (pinCode.length < 6) {
-        setPinCode((prev) => prev + key);
-      }
+    } else if (pinCode.length < 6) {
+      setPinCode((prev) => prev + key);
     }
   };
 
   const handlePickupSubmit = () => {
-    if (pinCode.length < 6) {
-      setErrorMessage('Vui lòng nhập đủ 6 chữ số mã nhận hàng.');
+    if (!selectedLockerId) {
+      setErrorMessage('Chưa chọn trạm tủ Smart Locker.');
       return;
     }
-    pickupMutation.mutate(pinCode);
+    if (pinCode.length < 6) {
+      setErrorMessage('Vui lòng nhập đủ 6 chữ số mã PIN nhận hàng.');
+      return;
+    }
+    openPickupMutation.mutate(pinCode);
   };
 
   const handleDepositSubmit = () => {
-    if (!orderNumber.trim()) {
-      setErrorMessage('Vui lòng nhập mã đơn hàng (Ví dụ: ORD-2026...)');
+    if (!selectedLockerId) {
+      setErrorMessage('Chưa chọn trạm tủ Smart Locker.');
       return;
     }
-    depositMutation.mutate(orderNumber.trim());
+    if (!orderNumber.trim()) {
+      setErrorMessage('Vui lòng nhập mã đơn hàng (Ví dụ: ORD-2026...).');
+      return;
+    }
+    openDepositMutation.mutate(orderNumber.trim());
   };
 
   const currentLocker = lockers.find((l) => l.id === selectedLockerId);
+  const isDepositSession =
+    openSession?.actionType === 'SELLER_DEPOSIT' || openSession?.actionType === 'RETURN_DEPOSIT';
+
+  const availableCount = compartments.filter((c) => c.status === 'AVAILABLE').length;
+  const reservedCount = compartments.filter((c) => c.status === 'RESERVED').length;
+  const occupiedCount = compartments.filter((c) => c.status === 'OCCUPIED').length;
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans select-none overflow-x-hidden">
-      {/* Persistent Simulation Disclaimer Banner (Rule 7 AGENTS.md) */}
-      <div className="bg-amber-500/10 border-b border-amber-500/30 py-2 px-4 text-center text-xs font-semibold text-amber-300 flex items-center justify-center gap-2">
-        <span className="px-2 py-0.5 rounded bg-amber-500/20 text-[10px] font-bold border border-amber-500/30 text-amber-200 tracking-wider">
+    <div className="min-h-screen bg-[#070b14] text-slate-100 flex flex-col font-sans select-none overflow-x-hidden">
+      {/* Persistent Simulation Disclaimer Banner */}
+      <div className="bg-amber-500/10 border-b border-amber-500/25 py-2 px-4 text-center text-xs font-medium text-amber-200 flex items-center justify-center gap-2 flex-wrap">
+        <span className="px-2 py-0.5 rounded bg-amber-500/20 text-[10px] font-mono font-bold border border-amber-500/30 text-amber-200 tracking-wider">
           MÔ PHỎNG PHẦN MỀM (SIMULATED)
         </span>
-        <span>Màn hình Kiosk đang chạy ở chế độ mô phỏng web. Thao tác mở chốt điện tử không điều khiển phần cứng thật.</span>
+        <span>
+          Màn hình Kiosk đang chạy mô phỏng 2 pha (Mở chốt → Cảm biến &amp; Đóng cửa), không điều khiển phần cứng thật.
+        </span>
       </div>
 
       {/* Kiosk Top Bar */}
-      <header className="bg-slate-900/90 backdrop-blur border-b border-slate-800 px-4 sm:px-6 py-3 sm:py-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-4">
-          <div className="w-10 h-10 rounded-lg bg-emerald-600 flex items-center justify-center text-white shadow-lg shadow-emerald-500/20">
-            <Lock size={22} />
-          </div>
+      <header className="bg-[#0b1120]/95 backdrop-blur border-b border-white/[0.08] px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <BrandMark size="md" tone="emerald" />
           <div>
-            <h1 className="text-xl font-extrabold tracking-tight text-white flex items-center gap-2">
-              CampusHub <span className="text-emerald-400 font-semibold text-sm">SMART LOCKER KIOSK</span>
-              <span className="text-[10px] bg-amber-500/20 border border-amber-500/30 text-amber-300 px-2 py-0.5 rounded font-mono font-bold">
-                MÔ PHỎNG
+            <h1 className="font-display text-base sm:text-lg font-bold tracking-tight text-white flex items-center gap-2">
+              <span>CampusHub</span>
+              <span className="text-emerald-400 font-mono text-xs font-semibold tracking-wider">
+                LOCKER KIOSK
               </span>
             </h1>
-            <p className="text-xs text-slate-400 flex items-center gap-1.5">
-              <Building2 size={12} className="text-emerald-500" />
-              {currentLocker ? `${currentLocker.name} (${currentLocker.location})` : 'Đang nạp trạm tủ...'}
+            <p className="text-xs text-slate-400 flex items-center gap-1.5 mt-0.5">
+              <Building2 size={12} className="text-emerald-500 shrink-0" />
+              <span className="truncate">
+                {currentLocker
+                  ? `${currentLocker.name} (${currentLocker.location})`
+                  : isLockersError
+                    ? 'Không thể kết nối danh sách trạm tủ'
+                    : 'Đang đồng bộ danh sách trạm tủ...'}
+              </span>
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-4">
-          {/* Locker Station Selector */}
-          <div className="flex items-center gap-2 bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700">
+        <div className="flex items-center gap-3 flex-wrap">
+          <div className="flex items-center gap-2 bg-white/[0.04] px-3 py-1.5 rounded-lg border border-white/10">
             <span className="text-xs text-slate-400 font-medium">Trạm tủ:</span>
             <select
               value={selectedLockerId || ''}
@@ -183,137 +281,146 @@ export const LockerKiosk = () => {
                 setSelectedLockerId(Number(e.target.value));
                 handleReset();
               }}
-              className="bg-transparent text-sm font-semibold text-emerald-400 focus:outline-none cursor-pointer"
+              aria-label="Chọn trạm tủ mô phỏng"
+              className="bg-transparent text-xs sm:text-sm font-semibold text-emerald-400 focus:outline-hidden cursor-pointer"
             >
-              {lockers.map((l) => (
-                <option key={l.id} value={l.id} className="bg-slate-900 text-slate-200">
-                  {l.name} - {l.location}
+              {lockers.length === 0 ? (
+                <option value="" className="bg-slate-900 text-slate-400">
+                  Chưa có trạm tủ khả dụng
                 </option>
-              ))}
+              ) : (
+                lockers.map((l) => (
+                  <option key={l.id} value={l.id} className="bg-slate-900 text-slate-100">
+                    {l.name} - {l.location}
+                  </option>
+                ))
+              )}
             </select>
           </div>
 
-          <div className="text-right hidden sm:block">
-            <div className="text-xs font-mono text-emerald-400 font-semibold">{currentTime}</div>
-            <div className="text-[10px] text-slate-400">Trạng thái: Hoạt động bình thường (Mô phỏng)</div>
+          <div className="text-right hidden md:block">
+            <div className="text-xs font-mono text-emerald-400 font-semibold tabular-nums">{currentTime}</div>
+            <div className="text-[11px] text-slate-400">Thiết bị: Hoạt động (Mô phỏng)</div>
           </div>
         </div>
       </header>
 
-      {/* Main Kiosk Touch Screen Viewport */}
-      <main className="flex-1 flex flex-col items-center justify-center p-6 max-w-5xl mx-auto w-full">
+      {/* Main Kiosk Viewport */}
+      <main className="flex-1 flex flex-col items-center justify-center p-5 sm:p-8 max-w-5xl mx-auto w-full">
         {/* MODE 1: IDLE WELCOME SCREEN */}
         {activeMode === 'IDLE' && (
-          <div className="w-full max-w-3xl space-y-8 text-center animate-in fade-in zoom-in-95 duration-200">
+          <div className="w-full max-w-3xl space-y-8 text-center">
             <div className="space-y-2">
-              <span className="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-semibold uppercase tracking-wider">
-                Chạm vào màn hình để bắt đầu
+              <span className="inline-block px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 text-[11px] font-mono font-semibold uppercase tracking-wider">
+                Chạm để bắt đầu giao dịch
               </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
-                Giao Nhận Đồ Tự Động 24/7
+              <h2 className="font-display text-2xl sm:text-4xl font-bold text-white tracking-tight">
+                Giao Nhận Smart Locker 24/7
               </h2>
               <p className="text-sm text-slate-400 max-w-lg mx-auto">
-                Tủ thông minh CampusHub giúp bạn gửi và lấy đồ an toàn mà không cần tiếp xúc hay chờ đợi.
+                Gửi hàng, trả đồ thuê hoặc nhận sản phẩm bằng mã PIN 6 chữ số với xác nhận cảm biến ngăn tủ.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
-              {/* Pickup Option */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
               <button
+                type="button"
                 onClick={() => {
                   setActiveMode('PICKUP');
                   setErrorMessage('');
                 }}
-                className="group relative p-8 rounded-2xl bg-gradient-to-b from-slate-800 to-slate-900 border-2 border-slate-700/80 hover:border-emerald-500 transition-all shadow-xl hover:shadow-emerald-500/10 text-left flex flex-col justify-between h-64 active:scale-98"
+                className="group p-7 rounded-2xl bg-[#0e1629] border border-white/10 hover:border-emerald-500/60 transition-all text-left flex flex-col justify-between h-56 active:scale-[0.98]"
               >
-                <div className="w-14 h-14 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center group-hover:scale-110 group-hover:bg-emerald-500 group-hover:text-white transition duration-200">
-                  <KeyRound size={28} />
+                <div className="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/25 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition">
+                  <KeyRound size={24} />
                 </div>
                 <div>
-                  <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider block mb-1">
-                    Dành cho Người mua / Thuê
+                  <span className="text-[11px] font-mono font-semibold text-emerald-400 uppercase tracking-wider block mb-1">
+                    Người mua / Chủ đồ nhận lại
                   </span>
-                  <h3 className="text-2xl font-bold text-white group-hover:text-emerald-300 transition">
+                  <h3 className="font-display text-xl sm:text-2xl font-bold text-white">
                     LẤY ĐỒ TỪ TỦ
                   </h3>
-                  <p className="text-xs text-slate-400 mt-2">
-                    Nhập mã PIN 6 chữ số được gửi qua email hoặc app để mở ngăn tủ của bạn.
+                  <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                    Nhập mã PIN 6 chữ số từ đơn hàng để mở chốt ngăn tủ và nhận đồ.
                   </p>
                 </div>
               </button>
 
-              {/* Deposit Option */}
               <button
+                type="button"
                 onClick={() => {
                   setActiveMode('DEPOSIT');
                   setErrorMessage('');
                 }}
-                className="group relative p-8 rounded-2xl bg-gradient-to-b from-slate-800 to-slate-900 border-2 border-slate-700/80 hover:border-blue-500 transition-all shadow-xl hover:shadow-blue-500/10 text-left flex flex-col justify-between h-64 active:scale-98"
+                className="group p-7 rounded-2xl bg-[#0e1629] border border-white/10 hover:border-sky-500/60 transition-all text-left flex flex-col justify-between h-56 active:scale-[0.98]"
               >
-                <div className="w-14 h-14 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center group-hover:scale-110 group-hover:bg-blue-500 group-hover:text-white transition duration-200">
-                  <PackageCheck size={28} />
+                <div className="w-12 h-12 rounded-xl bg-sky-500/15 text-sky-400 border border-sky-500/25 flex items-center justify-center group-hover:bg-sky-600 group-hover:text-white transition">
+                  <PackageCheck size={24} />
                 </div>
                 <div>
-                  <span className="text-xs font-bold text-blue-400 uppercase tracking-wider block mb-1">
-                    Dành cho Người bán / Trả đồ
+                  <span className="text-[11px] font-mono font-semibold text-sky-400 uppercase tracking-wider block mb-1">
+                    Người bán gửi hàng / Người thuê trả đồ
                   </span>
-                  <h3 className="text-2xl font-bold text-white group-hover:text-blue-300 transition">
+                  <h3 className="font-display text-xl sm:text-2xl font-bold text-white">
                     GỬI ĐỒ VÀO TỦ
                   </h3>
-                  <p className="text-xs text-slate-400 mt-2">
-                    Nhập mã đơn hàng của bạn để mở ngăn tủ đã được hệ thống phân bổ sẵn.
+                  <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                    Nhập mã đơn hàng đã cấp ngăn (gửi bán hoặc trả đồ thuê) để mở chốt ngăn tủ.
                   </p>
                 </div>
               </button>
             </div>
 
-            {/* Quick status preview */}
-            <div className="pt-6 border-t border-slate-800/80 flex items-center justify-center gap-6 text-xs text-slate-400">
-              <span className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                Tổng ngăn: {compartments.length}
-              </span>
+            {/* Station Telemetry Summary */}
+            <div className="pt-5 border-t border-white/[0.08] flex flex-wrap items-center justify-center gap-6 text-xs text-slate-400 font-mono">
+              <span>Tổng ngăn: <strong className="text-slate-200">{compartments.length}</strong></span>
               <span className="flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                Ngăn trống: {compartments.filter((c) => c.status === 'AVAILABLE').length}
+                Trống: <strong className="text-emerald-300">{availableCount}</strong>
+              </span>
+              <span className="flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-sky-400" />
+                Đã đặt chỗ: <strong className="text-sky-300">{reservedCount}</strong>
               </span>
               <span className="flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-amber-400" />
-                Đang chứa đồ: {compartments.filter((c) => c.status === 'OCCUPIED' || c.status === 'RESERVED').length}
+                Đang chứa đồ: <strong className="text-amber-300">{occupiedCount}</strong>
               </span>
             </div>
           </div>
         )}
 
-        {/* MODE 2: PICKUP TOUCH KEYPAD */}
+        {/* MODE 2: PICKUP TOUCH KEYPAD (PHASE 1) */}
         {activeMode === 'PICKUP' && (
-          <div className="w-full max-w-md space-y-6 animate-in fade-in zoom-in-95 duration-150">
+          <div className="w-full max-w-md space-y-6">
             <div className="flex items-center justify-between">
               <button
+                type="button"
                 onClick={handleReset}
-                className="flex items-center gap-1.5 text-xs text-slate-400 hover:text-white px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 transition"
+                className="flex items-center gap-1.5 text-xs text-slate-300 hover:text-white px-3 py-1.5 rounded-lg bg-white/[0.06] border border-white/10 transition"
               >
                 <ArrowLeft size={14} /> Quay lại
               </button>
-              <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider">
-                Xác thực Người nhận
+              <span className="text-xs font-mono font-semibold text-emerald-400 uppercase tracking-wider">
+                Pha 1 · Xác thực PIN
               </span>
             </div>
 
             <div className="text-center space-y-1">
-              <h2 className="text-2xl font-bold text-white">Nhập Mã PIN Nhận Hàng</h2>
-              <p className="text-xs text-slate-400">Mã PIN gồm 6 chữ số trong thông báo đơn hàng</p>
+              <h2 className="font-display text-2xl font-bold text-white">Nhập Mã PIN Nhận Hàng</h2>
+              <p className="text-xs text-slate-400">Hỗ trợ cả PIN người mua nhận hàng và PIN chủ đồ nhận lại đồ thuê</p>
             </div>
 
-            {/* PIN Dots Display */}
-            <div className="flex justify-center gap-3 py-3">
+            {/* PIN Display */}
+            <div className="flex justify-center gap-2.5 sm:gap-3 py-2">
               {[0, 1, 2, 3, 4, 5].map((idx) => (
                 <div
                   key={idx}
-                  className={`w-12 h-14 rounded-xl border-2 flex items-center justify-center font-mono text-2xl font-extrabold transition-all ${
+                  className={`w-12 h-14 rounded-xl border-2 flex items-center justify-center font-mono text-2xl font-bold transition-all ${
                     pinCode[idx]
-                      ? 'border-emerald-500 bg-emerald-500/10 text-emerald-400 shadow-md shadow-emerald-500/10'
-                      : 'border-slate-700 bg-slate-900 text-slate-600'
+                      ? 'border-emerald-500 bg-emerald-500/10 text-emerald-300'
+                      : 'border-white/15 bg-[#0e1629] text-slate-600'
                   }`}
                 >
                   {pinCode[idx] || '•'}
@@ -321,9 +428,8 @@ export const LockerKiosk = () => {
               ))}
             </div>
 
-            {/* Error Message */}
             {errorMessage && (
-              <div className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs flex items-center gap-2">
+              <div className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2">
                 <AlertCircle size={16} className="shrink-0" />
                 <span>{errorMessage}</span>
               </div>
@@ -341,12 +447,10 @@ export const LockerKiosk = () => {
                     type="button"
                     onClick={() => handleKeypadPress(key)}
                     aria-label={ariaLabel}
-                    className={`h-16 rounded-xl font-bold text-xl flex items-center justify-center transition active:scale-95 shadow-md ${
-                      isClear
-                        ? 'bg-slate-800 hover:bg-slate-700 text-slate-400 text-sm'
-                        : isBack
-                        ? 'bg-slate-800 hover:bg-slate-700 text-slate-400'
-                        : 'bg-slate-800 hover:bg-slate-750 text-white border border-slate-700/80 hover:border-slate-600'
+                    className={`h-16 rounded-xl font-bold text-xl flex items-center justify-center transition active:scale-95 ${
+                      isClear || isBack
+                        ? 'bg-white/[0.06] hover:bg-white/[0.12] text-slate-300 text-sm border border-white/10'
+                        : 'bg-[#111a30] hover:bg-[#172340] text-white border border-white/10 font-mono'
                     }`}
                   >
                     {isBack ? <Delete size={20} /> : isClear ? 'XÓA' : key}
@@ -355,42 +459,45 @@ export const LockerKiosk = () => {
               })}
             </div>
 
-            {/* Submit Button */}
             <button
+              type="button"
               onClick={handlePickupSubmit}
-              disabled={pinCode.length < 6 || pickupMutation.isPending}
-              className="w-full h-14 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-base flex items-center justify-center gap-2 transition disabled:opacity-40 disabled:cursor-not-allowed shadow-lg shadow-emerald-600/30 active:scale-98"
+              disabled={pinCode.length < 6 || openPickupMutation.isPending}
+              className="w-full h-14 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition disabled:opacity-40 disabled:cursor-not-allowed active:scale-[0.98]"
             >
-              {pickupMutation.isPending ? (
-                <span>Đang gửi lệnh mở ngăn mô phỏng...</span>
+              {openPickupMutation.isPending ? (
+                <span>Đang xác thực &amp; gửi lệnh mở chốt...</span>
               ) : (
                 <>
-                  <Unlock size={20} />
-                  XÁC NHẬN MỞ TỦ (MÔ PHỎNG)
+                  <Unlock size={19} />
+                  <span>XÁC NHẬN MỞ TỦ (MÔ PHỎNG)</span>
                 </>
               )}
             </button>
           </div>
         )}
 
-        {/* MODE 3: DEPOSIT ORDER INPUT */}
+        {/* MODE 3: DEPOSIT / RETURN DEPOSIT ORDER INPUT (PHASE 1) */}
         {activeMode === 'DEPOSIT' && (
-          <div className="w-full max-w-md space-y-6 animate-in fade-in zoom-in-95 duration-150">
+          <div className="w-full max-w-md space-y-6">
             <div className="flex items-center justify-between">
               <button
+                type="button"
                 onClick={handleReset}
-                className="flex items-center gap-1.5 text-xs text-slate-400 hover:text-white px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 transition"
+                className="flex items-center gap-1.5 text-xs text-slate-300 hover:text-white px-3 py-1.5 rounded-lg bg-white/[0.06] border border-white/10 transition"
               >
                 <ArrowLeft size={14} /> Quay lại
               </button>
-              <span className="text-xs font-bold text-blue-400 uppercase tracking-wider">
-                Gửi Hàng Vào Tủ
+              <span className="text-xs font-mono font-semibold text-sky-400 uppercase tracking-wider">
+                Pha 1 · Gửi / Trả đồ
               </span>
             </div>
 
             <div className="text-center space-y-1">
-              <h2 className="text-2xl font-bold text-white">Nhập Mã Đơn Hàng</h2>
-              <p className="text-xs text-slate-400">Nhập mã đơn hàng từ tài khoản người bán của bạn</p>
+              <h2 className="font-display text-2xl font-bold text-white">Nhập Mã Đơn Hàng</h2>
+              <p className="text-xs text-slate-400">
+                Hỗ trợ đơn bán chờ gửi (AWAITING_DEPOSIT) và đơn thuê chờ trả đồ (AWAITING_RETURN_DEPOSIT)
+              </p>
             </div>
 
             <div className="space-y-3">
@@ -401,12 +508,17 @@ export const LockerKiosk = () => {
                   setOrderNumber(e.target.value);
                   setErrorMessage('');
                 }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && orderNumber.trim()) {
+                    handleDepositSubmit();
+                  }
+                }}
                 placeholder="Ví dụ: ORD-2026..."
-                className="w-full px-4 py-3.5 bg-slate-900 border-2 border-slate-700 rounded-xl text-white font-mono text-center text-lg placeholder:text-slate-600 focus:outline-none focus:border-blue-500 transition"
+                className="w-full px-4 py-3.5 bg-[#0e1629] border border-white/15 rounded-xl text-white font-mono text-center text-lg placeholder:text-slate-600 focus:outline-hidden focus:border-sky-500 transition"
               />
 
               {errorMessage && (
-                <div className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs flex items-center gap-2">
+                <div className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2">
                   <AlertCircle size={16} className="shrink-0" />
                   <span>{errorMessage}</span>
                 </div>
@@ -414,102 +526,252 @@ export const LockerKiosk = () => {
             </div>
 
             <button
+              type="button"
               onClick={handleDepositSubmit}
-              disabled={!orderNumber.trim() || depositMutation.isPending}
-              className="w-full h-14 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-base flex items-center justify-center gap-2 transition disabled:opacity-40 disabled:cursor-not-allowed shadow-lg shadow-blue-600/30 active:scale-98"
+              disabled={!orderNumber.trim() || openDepositMutation.isPending}
+              className="w-full h-14 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition disabled:opacity-40 disabled:cursor-not-allowed active:scale-[0.98]"
             >
-              {depositMutation.isPending ? (
-                <span>Đang gửi lệnh cấp ngăn mô phỏng...</span>
+              {openDepositMutation.isPending ? (
+                <span>Đang kiểm tra đơn &amp; mở ngăn...</span>
               ) : (
                 <>
-                  <Unlock size={20} />
-                  MỞ NGĂN GỬI ĐỒ (MÔ PHỎNG)
+                  <Unlock size={19} />
+                  <span>MỞ NGĂN GỬI ĐỒ (MÔ PHỎNG)</span>
                 </>
               )}
             </button>
           </div>
         )}
 
-        {/* MODE 4: SUCCESS DOOR OPENED & SIMULATION VIEW */}
-        {activeMode === 'SUCCESS' && actionResult && (
-          <div className="w-full max-w-2xl space-y-6 text-center animate-in fade-in zoom-in-95 duration-200">
-            <div className="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 border-2 border-emerald-500 flex items-center justify-center mx-auto shadow-xl shadow-emerald-500/20 animate-bounce">
-              <Unlock size={32} />
-            </div>
-
-            <div className="space-y-1">
-              <span className="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-bold uppercase tracking-wider">
-                LỆNH MỞ NGĂN ĐÃ KÍCH HOẠT (MÔ PHỎNG)
+        {/* MODE 4: PHASE 2 — DOOR OPEN, HARDWARE SENSOR & CLOSE CONFIRMATION */}
+        {activeMode === 'DOOR_OPEN' && openSession && (
+          <div className="w-full max-w-2xl space-y-6">
+            <div className="text-center space-y-2">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 text-xs font-mono font-semibold uppercase tracking-wider">
+                <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
+                Pha 2 · Chốt Ngăn {openSession.compartmentCode} Đang Mở (Mô phỏng)
               </span>
-              <h2 className="text-3xl font-extrabold text-white">
-                Lệnh Mở Ngăn <span className="text-emerald-400 underline">{actionResult.compartmentCode}</span> Đã Kích Hoạt (Mô phỏng)
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
+                {isDepositSession
+                  ? `Đặt hàng vào ngăn ${openSession.compartmentCode} rồi đóng cửa`
+                  : `Lấy hàng từ ngăn ${openSession.compartmentCode} rồi đóng cửa`}
               </h2>
-              <p className="text-sm text-slate-300 max-w-md mx-auto">
-                {actionResult.message || 'Hệ thống đã ghi nhận trạng thái và cập nhật thành công trên máy chủ.'}
+              <p className="text-xs sm:text-sm text-slate-300 max-w-lg mx-auto">
+                Đơn <strong className="font-mono text-white">{openSession.orderNumber}</strong>
+                {openSession.productTitle ? ` · ${openSession.productTitle}` : ''}. Trạng thái đơn chỉ chốt sau khi đóng cửa &amp; cảm biến hợp lệ.
               </p>
             </div>
 
-            {/* Visual Compartment Grid Simulation */}
-            <div className="p-6 bg-slate-900 border border-slate-800 rounded-2xl space-y-4">
-              <div className="flex items-center justify-between text-xs text-slate-400 border-b border-slate-800 pb-3">
-                <span>Mô phỏng phần mềm mặt tủ: {actionResult.lockerName}</span>
-                <span className="text-amber-400 font-semibold flex items-center gap-1">
-                  <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
-                  Tín hiệu mở ngăn {actionResult.compartmentCode} (Mô phỏng)
+            {/* Interactive Hardware Sensor Simulator Panel */}
+            <div className="p-5 bg-[#0e1629] border border-white/10 rounded-2xl space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-white/[0.08]">
+                <div className="flex items-center gap-2 text-xs font-semibold text-slate-200">
+                  <Radio size={15} className="text-emerald-400" />
+                  <span>Cảm biến vật thể bên trong ngăn {openSession.compartmentCode} (Mô phỏng IR/Trọng lượng)</span>
+                </div>
+                <span
+                  className={`text-[11px] font-mono px-2 py-0.5 rounded border self-start sm:self-auto ${
+                    sensorItemDetected
+                      ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                      : 'bg-slate-800 text-slate-300 border-slate-700'
+                  }`}
+                >
+                  {sensorItemDetected ? 'SENSOR: ITEM_PRESENT' : 'SENSOR: EMPTY'}
                 </span>
               </div>
 
-              <div className="grid grid-cols-4 sm:grid-cols-6 gap-3">
-                {compartments.map((comp) => {
-                  const isTarget = comp.code === actionResult.compartmentCode;
-                  return (
-                    <div
-                      key={comp.id}
-                      className={`h-20 rounded-xl flex flex-col items-center justify-center p-2 font-mono transition-all duration-300 ${
-                        isTarget
-                          ? 'border-2 border-emerald-400 bg-emerald-500/20 text-emerald-300 shadow-lg shadow-emerald-500/30 scale-105 animate-pulse'
-                          : comp.status === 'AVAILABLE'
-                          ? 'border border-slate-800 bg-slate-950/60 text-slate-500'
-                          : 'border border-slate-800/60 bg-slate-950/90 text-slate-600'
-                      }`}
-                    >
-                      <div className="text-sm font-bold">{comp.code}</div>
-                      <div className="text-[10px] uppercase font-sans mt-1">
-                        {isTarget ? 'MÔ PHỎNG MỞ' : comp.status === 'AVAILABLE' ? 'Trống' : 'Khóa'}
-                      </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSensorItemDetected(true);
+                    setErrorMessage('');
+                  }}
+                  className={`p-3.5 rounded-xl border text-left transition flex items-center gap-3 ${
+                    sensorItemDetected
+                      ? 'border-emerald-500 bg-emerald-500/15 text-white'
+                      : 'border-white/10 bg-white/[0.02] text-slate-400 hover:border-white/25'
+                  }`}
+                >
+                  <Package size={18} className={sensorItemDetected ? 'text-emerald-400' : 'text-slate-500'} />
+                  <div>
+                    <div className="text-xs font-semibold">Có vật phẩm trong ngăn</div>
+                    <div className="text-[11px] text-slate-400">
+                      {isDepositSession ? 'Hợp lệ để chốt gửi / trả đồ' : 'Sẽ cảnh báo quên lấy đồ'}
                     </div>
-                  );
-                })}
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSensorItemDetected(false);
+                    setErrorMessage('');
+                  }}
+                  className={`p-3.5 rounded-xl border text-left transition flex items-center gap-3 ${
+                    !sensorItemDetected
+                      ? 'border-emerald-500 bg-emerald-500/15 text-white'
+                      : 'border-white/10 bg-white/[0.02] text-slate-400 hover:border-white/25'
+                  }`}
+                >
+                  <Unlock size={18} className={!sensorItemDetected ? 'text-emerald-400' : 'text-slate-500'} />
+                  <div>
+                    <div className="text-xs font-semibold">Ngăn tủ đang trống</div>
+                    <div className="text-[11px] text-slate-400">
+                      {!isDepositSession ? 'Hợp lệ để chốt đã nhận đồ' : 'Sẽ cảnh báo chưa đặt đồ vào ngăn'}
+                    </div>
+                  </div>
+                </button>
+              </div>
+
+              {/* Visual Compartment Matrix */}
+              <div className="pt-2 space-y-2.5">
+                <div className="flex items-center justify-between text-[11px] text-slate-400">
+                  <span>Mặt tủ: {openSession.lockerName || openSession.lockerCode}</span>
+                  <span className="font-mono text-amber-300">Cửa ngăn {openSession.compartmentCode}: ĐANG MỞ</span>
+                </div>
+                <div className="grid grid-cols-4 sm:grid-cols-6 gap-2.5">
+                  {compartments.map((comp) => {
+                    const isTarget = comp.code === openSession.compartmentCode;
+                    return (
+                      <div
+                        key={comp.id}
+                        className={`h-16 rounded-xl flex flex-col items-center justify-center p-1.5 font-mono transition-all ${
+                          isTarget
+                            ? 'border-2 border-amber-400 bg-amber-500/20 text-amber-200 scale-[1.03]'
+                            : comp.status === 'AVAILABLE'
+                              ? 'border border-white/10 bg-white/[0.02] text-slate-400'
+                              : 'border border-white/[0.05] bg-black/30 text-slate-600'
+                        }`}
+                      >
+                        <div className="text-xs font-bold">{comp.code}</div>
+                        <div className="text-[9px] uppercase font-sans mt-0.5">
+                          {isTarget ? 'Đang mở' : comp.status === 'AVAILABLE' ? 'Trống' : 'Khóa'}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
             </div>
 
-            {/* Countdown & Done button */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+            {reopenNotice && (
+              <div className="p-3 rounded-lg bg-sky-500/10 border border-sky-500/30 text-sky-300 text-xs flex items-center gap-2">
+                <RotateCcw size={15} className="shrink-0" />
+                <span>{reopenNotice}</span>
+              </div>
+            )}
+
+            {errorMessage && (
+              <div className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2">
+                <AlertCircle size={16} className="shrink-0" />
+                <span>{errorMessage}</span>
+              </div>
+            )}
+
+            {/* Phase 2 Actions: Close & Confirm / Reopen / Cancel */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
               <button
-                onClick={handleReset}
-                className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2 transition shadow-lg shadow-emerald-600/20 active:scale-98"
+                type="button"
+                onClick={() => confirmSessionMutation.mutate()}
+                disabled={confirmSessionMutation.isPending}
+                className="flex-1 h-14 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2 transition disabled:opacity-40 active:scale-[0.98]"
               >
                 <CheckCircle2 size={18} />
-                XÁC NHẬN HOÀN TẤT (MÔ PHỎNG)
+                <span>
+                  {confirmSessionMutation.isPending
+                    ? 'Đang xác nhận cảm biến...'
+                    : 'ĐÓNG CỬA & XÁC NHẬN HOÀN TẤT (MÔ PHỎNG)'}
+                </span>
               </button>
 
-              <div className="text-xs text-slate-400 flex items-center gap-1.5 py-1">
+              <button
+                type="button"
+                onClick={() => reopenSessionMutation.mutate()}
+                disabled={reopenSessionMutation.isPending}
+                className="h-14 px-5 rounded-xl bg-white/[0.07] hover:bg-white/[0.12] border border-white/15 text-slate-200 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition"
+              >
+                <RotateCcw size={16} />
+                <span>Mở lại ngăn</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => cancelSessionMutation.mutate()}
+                disabled={cancelSessionMutation.isPending}
+                className="h-14 px-4 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/25 text-rose-300 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition"
+              >
+                <XCircle size={16} />
+                <span>Hủy</span>
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* MODE 5: CONFIRMED SUCCESS */}
+        {activeMode === 'SUCCESS' && actionResult && (
+          <div className="w-full max-w-2xl space-y-6 text-center">
+            <div className="w-16 h-16 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/40 flex items-center justify-center mx-auto">
+              <CheckCircle2 size={32} />
+            </div>
+
+            <div className="space-y-1.5">
+              <span className="inline-block px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 text-xs font-mono font-semibold uppercase tracking-wider">
+                Đã đóng cửa &amp; cập nhật hệ thống
+              </span>
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
+                Hoàn tất thao tác ngăn {actionResult.compartmentCode}
+              </h2>
+              <p className="text-sm text-slate-300 max-w-lg mx-auto">
+                {actionResult.message}
+              </p>
+            </div>
+
+            <div className="p-5 bg-[#0e1629] border border-white/10 rounded-2xl text-left grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+              <div>
+                <span className="text-slate-500 block">Trạm tủ</span>
+                <strong className="text-slate-100 mt-0.5 block truncate">
+                  {actionResult.lockerName || actionResult.lockerCode}
+                </strong>
+              </div>
+              <div>
+                <span className="text-slate-500 block">Ngăn tủ</span>
+                <strong className="text-emerald-400 font-mono mt-0.5 block">
+                  {actionResult.compartmentCode}
+                </strong>
+              </div>
+              <div>
+                <span className="text-slate-500 block">Mã đơn</span>
+                <strong className="text-slate-100 font-mono mt-0.5 block truncate">
+                  {actionResult.orderNumber}
+                </strong>
+              </div>
+              <div>
+                <span className="text-slate-500 block">Trạng thái mới</span>
+                <strong className="text-emerald-300 font-mono mt-0.5 block">
+                  {actionResult.orderStatus || 'UPDATED'}
+                </strong>
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+              <button
+                type="button"
+                onClick={handleReset}
+                className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2 transition active:scale-[0.98]"
+              >
+                <CheckCircle2 size={18} />
+                <span>XÁC NHẬN HOÀN TẤT (MÔ PHỎNG)</span>
+              </button>
+
+              <div className="text-xs text-slate-400 flex items-center gap-1.5">
                 <Clock size={14} className="text-slate-500" />
-                Tự động kết thúc sau <strong className="text-emerald-400">{countdown}s</strong>
+                <span>Tự động trở về màn hình chính sau <strong className="text-emerald-400 font-mono">{countdown}s</strong></span>
               </div>
             </div>
           </div>
         )}
       </main>
-
-      {/* Kiosk Footer */}
-      <footer className="bg-slate-900 border-t border-slate-800 px-6 py-3 text-center text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
-        <span>CampusHub Smart Locker v2.0 • Bản quyền FPT University</span>
-        <span className="flex items-center gap-1 text-slate-400">
-          <HelpCircle size={14} className="text-emerald-500" /> Cần trợ giúp khẩn cấp? Gọi Hotline Ban Quản Lý:{' '}
-          <strong className="text-white">1900 6868</strong>
-        </span>
-      </footer>
     </div>
   );
 };
