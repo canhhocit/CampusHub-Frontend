@@ -13,14 +13,20 @@ export interface KioskCompartmentInfo {
 }
 
 export interface KioskActionResponse {
-  orderId: number;
-  orderNumber: string;
+  success: boolean;
+  actionType: 'BUYER_PICKUP' | 'RETURN_PICKUP' | 'SELLER_DEPOSIT' | 'RETURN_DEPOSIT' | 'SESSION_CANCELLED';
+  orderId?: number;
+  orderNumber?: string;
+  orderStatus?: string;
+  productTitle?: string;
   lockerId: number;
-  lockerName: string;
-  compartmentId: number;
-  compartmentCode: string;
-  status: string;
+  lockerCode: string;
+  lockerName?: string;
+  compartmentId?: number;
+  compartmentCode?: string;
+  doorState?: 'OPEN' | 'CLOSED';
+  sessionToken?: string;
+  sensorItemDetected?: boolean;
   message: string;
-  timestamp: string;
+  timestamp?: string;
 }
-
