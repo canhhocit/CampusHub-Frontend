@@ -37,8 +37,9 @@ const LockerList = lazy(() => import('./pages/admin/lockers/LockerList').then(m 
 const LockerDetail = lazy(() => import('./pages/admin/lockers/LockerDetail').then(m => ({ default: m.LockerDetail })));
 const LockerForm = lazy(() => import('./pages/admin/lockers/LockerForm').then(m => ({ default: m.LockerForm })));
 
-// Standalone Kiosk
+// Standalone Kiosk & 3D Smart Locker Simulator
 const LockerKiosk = lazy(() => import('./pages/kiosk/LockerKiosk').then(m => ({ default: m.LockerKiosk })));
+const SmartLockerSimulator = lazy(() => import('./pages/kiosk/SmartLockerSimulator').then(m => ({ default: m.SmartLockerSimulator })));
 
 const PageFallback = () => (
   <div className="min-h-[50vh] flex flex-col items-center justify-center space-y-2 p-8">
@@ -54,8 +55,9 @@ function App() {
         <ErrorBoundary>
           <Suspense fallback={<PageFallback />}>
             <Routes>
-              {/* Smart Locker Interactive Kiosk */}
+              {/* Smart Locker Interactive Kiosk & Digital Twin Simulator */}
               <Route path="/kiosk" element={<LockerKiosk />} />
+              <Route path="/smart-locker" element={<SmartLockerSimulator />} />
 
               {/* Public Auth Routes */}
               <Route path="/login" element={<Login />} />

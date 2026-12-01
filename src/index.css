@@ -342,6 +342,66 @@ button:disabled {
   animation: lockerMorph 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
+/* Realistic 3D Smart Locker Door Hinge & Parcel Physics */
+.locker-perspective {
+  perspective: 1100px;
+}
+
+.locker-door-leaf {
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 0.62s cubic-bezier(0.22, 1.12, 0.36, 1), box-shadow 0.45s ease;
+  will-change: transform;
+}
+
+.locker-door-leaf[data-open="true"] {
+  transform: rotateY(-106deg);
+  box-shadow: 16px 10px 30px rgba(0, 0, 0, 0.55);
+}
+
+.locker-door-leaf[data-open="false"] {
+  transform: rotateY(0deg);
+}
+
+.locker-door-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.locker-door-back {
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@keyframes parcelSlideIn {
+  0% {
+    transform: translateY(14px) scale(0.86);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-parcel-in {
+  animation: parcelSlideIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes irBeamScan {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.animate-ir-beam {
+  animation: irBeamScan 1.8s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
