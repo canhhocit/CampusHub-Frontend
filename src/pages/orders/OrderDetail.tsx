@@ -51,6 +51,9 @@ import { DisputeModal } from '../../components/dispute/DisputeModal';
 import { AnimatedSendButton } from '../../components/common/AnimatedSendButton';
 import type { ReviewResponse } from '../../types/review';
 import type { DisputeResponse } from '../../types/dispute';
+import { getOrderDisputes } from '../../api/disputes';
+import { canCreateOrderDispute } from '../../utils/dispute';
+import { OrderMessagePanel } from '../../components/orders/OrderMessagePanel';
 
 
 export const OrderDetail = () => {
@@ -78,9 +81,9 @@ export const OrderDetail = () => {
   });
 
   // Dispute query
-  const { data: orderDispute, refetch: refetchDispute } = useQuery<DisputeResponse | null>({
+  const { data: orderDisputes, isPending: disputesPending, isError: disputesError, isSuccess: disputesLoaded, refetch: refetchDispute } = useQuery<DisputeResponse[]>({
     queryKey: ['order-dispute', id],
-    queryFn: () => axiosInstance.get(`/api/v1/orders/${id}/disputes`).then((res) => res.data).catch(() => null),
+    queryFn: () => getOrderDisputes(id!),
     enabled: !!id,
   });
 
@@ -1616,20 +1619,33 @@ export const OrderDetail = () => {
               </div>
             )}
 
-            {/* Dispute Status Banner if exists */}
-            {orderDispute && (
-              <div className="bg-rose-50/70 border border-rose-200 rounded-lg p-4 space-y-2">
+            {(isBuyer || isSeller) && (
+              <OrderMessagePanel
+                orderId={order.id}
+                isActive={!['COMPLETED', 'CANCELLED', 'REJECTED', 'EXPIRED'].includes(order.status)}
+              />
+            )}
+
+            {disputesPending && (
+              <p role="status" className="text-xs text-slate-500">Đang tải khiếu nại...</p>
+            )}
+            {disputesError && (
+              <div role="alert" className="text-xs text-rose-700 space-y-2">
+                <p>Không thể tải khiếu nại. Vui lòng thử lại trước khi gửi khiếu nại mới.</p>
+                <button onClick={() => refetchDispute()} className="underline font-medium">Thử lại</button>
+              </div>
+            )}
+
+            {/* Preserve resolved history as well as the active dispute. */}
+            {orderDisputes?.map((orderDispute) => (
+              <div key={orderDispute.id} className="bg-rose-50/70 border border-rose-200 rounded-lg p-4 space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-rose-800 flex items-center gap-1.5">
                     <ShieldAlert size={14} />
                     Khiếu nại đơn hàng
                   </span>
                   <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-white text-rose-700 border border-rose-200">
-                    {orderDispute.status === 'OPEN'
-                      ? 'Đang chờ xử lý'
-                      : orderDispute.status === 'RESOLVED_REFUND_BUYER'
-                      ? 'Đã hoàn tiền Người mua'
-                      : 'Đã giải ngân Người bán'}
+                    {orderDispute.statusDescription}
                   </span>
                 </div>
                 <p className="text-xs text-rose-900 font-medium">{orderDispute.description}</p>
@@ -1639,7 +1655,7 @@ export const OrderDetail = () => {
                   </div>
                 )}
               </div>
-            )}
+            ))}
 
             {/* Completed State Celebration Card */}
             {order.status === 'COMPLETED' && (
@@ -1686,7 +1702,7 @@ export const OrderDetail = () => {
             )}
 
             {/* Dispute Report Button for Buyer */}
-            {isBuyer && !orderDispute && (order.status === 'READY_FOR_PICKUP' || order.status === 'COMPLETED' || order.status === 'EXPIRED') && (
+            {canCreateOrderDispute(isBuyer, order.status, disputesLoaded ? orderDisputes : undefined) && (
               <button
                 onClick={() => setIsDisputeModalOpen(true)}
                 className="w-full py-2 px-3 bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 rounded-md text-xs font-medium flex items-center justify-center gap-1.5 transition"

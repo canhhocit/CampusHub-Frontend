@@ -98,8 +98,8 @@ export const AdminDisputes = () => {
     const term = searchTerm.toLowerCase();
     return (
       d.orderNumber?.toLowerCase().includes(term) ||
-      d.buyerName?.toLowerCase().includes(term) ||
-      d.sellerName?.toLowerCase().includes(term) ||
+      d.buyerFullName?.toLowerCase().includes(term) ||
+      d.sellerFullName?.toLowerCase().includes(term) ||
       d.description?.toLowerCase().includes(term)
     );
   });
@@ -255,11 +255,11 @@ export const AdminDisputes = () => {
                         </div>
                       </td>
                       <td className="px-4 py-3.5">
-                        <div className="font-semibold text-slate-900">{dispute.buyerName}</div>
+                        <div className="font-semibold text-slate-900">{dispute.buyerFullName}</div>
                         <div className="text-xs text-slate-400">ID: #{dispute.buyerId}</div>
                       </td>
                       <td className="px-4 py-3.5">
-                        <div className="font-medium text-slate-800">{dispute.sellerName}</div>
+                        <div className="font-medium text-slate-800">{dispute.sellerFullName}</div>
                         <div className="text-xs text-slate-400">ID: #{dispute.sellerId}</div>
                       </td>
                       <td className="px-4 py-3.5 max-w-xs">
@@ -325,9 +325,9 @@ export const AdminDisputes = () => {
                       </td>
                       <td className="px-4 py-3.5">
                         {getStatusBadge(dispute.status)}
-                        {dispute.resolvedByName && (
+                        {dispute.resolvedByUsername && (
                           <div className="text-[11px] text-slate-400 mt-0.5">
-                            Bởi: {dispute.resolvedByName}
+                            Bởi: {dispute.resolvedByUsername}
                           </div>
                         )}
                       </td>
@@ -407,10 +407,10 @@ export const AdminDisputes = () => {
 
             <div className="p-3 bg-slate-50 border border-slate-200 rounded-md text-xs space-y-1">
               <div>
-                <strong>Người mua:</strong> {selectedDispute.buyerName}
+                <strong>Người mua:</strong> {selectedDispute.buyerFullName}
               </div>
               <div>
-                <strong>Người bán:</strong> {selectedDispute.sellerName}
+                <strong>Người bán:</strong> {selectedDispute.sellerFullName}
               </div>
               <div>
                 <strong>Lý do:</strong> {getReasonLabel(selectedDispute.reason).label}

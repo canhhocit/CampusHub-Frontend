@@ -16,16 +16,23 @@ export interface DisputeResponse {
   id: number;
   orderId: number;
   orderNumber: string;
+  productId: number | null;
+  productTitle: string | null;
+  totalAmount: number | null;
   buyerId: number;
-  buyerName: string;
+  buyerUsername: string;
+  buyerFullName: string;
   sellerId: number;
-  sellerName: string;
+  sellerUsername: string;
+  sellerFullName: string;
   reason: DisputeReason;
+  reasonDescription: string;
   description: string;
   proofImageUrl?: string | null;
   status: DisputeStatus;
+  statusDescription: string;
   adminNote?: string | null;
-  resolvedByName?: string | null;
+  resolvedByUsername?: string | null;
   resolvedAt?: string | null;
   createdAt: string;
   lockerId?: number | null;
@@ -33,7 +40,7 @@ export interface DisputeResponse {
   compartmentId?: number | null;
   compartmentCode?: string | null;
   compartmentStatus?: string | null;
-  isCompartmentIsolated?: boolean;
+  isCompartmentIsolated?: boolean | null;
 }
 
 export interface DisputeCreateRequest {

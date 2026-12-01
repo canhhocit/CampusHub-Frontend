@@ -27,8 +27,11 @@ import { getMediaUrl } from '../../api/cloudinary';
 import { Modal } from '../../components/common/Modal';
 import { ConfirmDialog } from '../../components/common/ConfirmDialog';
 import { SmartLockerActionButton } from '../../components/common/SmartLockerActionButton';
+import { ProductCard } from '../../components/ProductCard';
+import { ProductCardSkeleton } from '../../components/common/Skeleton';
 import type { UserRatingSummaryResponse, ReviewResponse } from '../../types/review';
 import type { Locker } from '../../types/locker';
+import { createProductOffer } from '../../api/offers';
 
 export const ProductDetail = () => {
   const { id } = useParams<{ id: string }>();
@@ -48,6 +51,9 @@ export const ProductDetail = () => {
   const [isConfirmPurchaseOpen, setIsConfirmPurchaseOpen] = useState(false);
   const [isVerifyPromptOpen, setIsVerifyPromptOpen] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [offerAmount, setOfferAmount] = useState('');
+  const [offerError, setOfferError] = useState<string | null>(null);
+  const [offerSuccess, setOfferSuccess] = useState<string | null>(null);
 
   // Action Mode State for Segmented Control (UP-04)
   const [actionMode, setActionMode] = useState<'PURCHASE' | 'RENTAL'>('PURCHASE');
@@ -90,6 +96,13 @@ export const ProductDetail = () => {
   const { data: product, isLoading, error } = useQuery<Product>({
     queryKey: ['product', id],
     queryFn: () => axiosInstance.get(`/api/v1/products/${id}`).then((res) => res.data),
+    retry: false,
+  });
+
+  const { data: relatedProducts, isLoading: isRelatedLoading } = useQuery<Product[]>({
+    queryKey: ['related-products', product?.id],
+    queryFn: () => axiosInstance.get(`/api/v1/products/${product?.id}/related`, { params: { size: 6 } }).then((res) => res.data),
+    enabled: product?.status === 'ACTIVE',
     retry: false,
   });
 
@@ -152,6 +165,19 @@ export const ProductDetail = () => {
     },
   });
 
+  const createOfferMutation = useMutation({
+    mutationFn: (amount: number) => createProductOffer(Number(id), amount),
+    onSuccess: () => {
+      setOfferError(null);
+      setOfferSuccess('Đã gửi đề nghị giá. Người bán có 24 giờ để phản hồi.');
+      setOfferAmount('');
+    },
+    onError: (err: any) => {
+      setOfferSuccess(null);
+      setOfferError(err.response?.data?.message || 'Không thể gửi đề nghị giá');
+    },
+  });
+
   const checkIdentityAndAuth = () => {
     if (!isAuthenticated) {
       navigate('/login');
@@ -162,6 +188,19 @@ export const ProductDetail = () => {
       return false;
     }
     return true;
+  };
+
+  const handleCreateOffer = () => {
+    if (!checkIdentityAndAuth()) return;
+    const amount = Number(offerAmount);
+    if (!Number.isFinite(amount) || amount <= 0) {
+      setOfferSuccess(null);
+      setOfferError('Vui lòng nhập mức giá hợp lệ lớn hơn 0.');
+      return;
+    }
+    setOfferError(null);
+    setOfferSuccess(null);
+    createOfferMutation.mutate(amount);
   };
 
   const handlePurchaseClick = () => {
@@ -634,6 +673,40 @@ export const ProductDetail = () => {
                   </div>
                 ) : product.status === 'ACTIVE' ? (
                   <div className="space-y-3">
+                    {(product.listingType === 'SALE' || product.listingType === 'BOTH') && (
+                      <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+                        <div className="mb-2 flex items-center gap-2">
+                          <Tag size={15} className="text-slate-600" />
+                          <span className="text-xs font-bold text-slate-800">Đề xuất mức giá</span>
+                        </div>
+                        <div className="flex gap-2">
+                          <input
+                            type="number"
+                            min="0.01"
+                            step="0.01"
+                            value={offerAmount}
+                            onChange={(event) => setOfferAmount(event.target.value)}
+                            placeholder="Nhập giá đề nghị"
+                            aria-label="Mức giá đề nghị"
+                            className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
+                          />
+                          <button
+                            type="button"
+                            onClick={handleCreateOffer}
+                            disabled={createOfferMutation.isPending}
+                            className="min-h-[44px] rounded-lg border border-slate-300 bg-white px-3 text-xs font-bold text-slate-800 hover:bg-slate-100 disabled:opacity-50"
+                          >
+                            {createOfferMutation.isPending ? 'Đang gửi...' : 'Trả giá'}
+                          </button>
+                        </div>
+                        {offerError && (
+                          <p role="alert" className="mt-2 text-xs font-medium text-red-700">{offerError}</p>
+                        )}
+                        {offerSuccess && (
+                          <p role="status" className="mt-2 text-xs font-medium text-emerald-700">{offerSuccess}</p>
+                        )}
+                      </div>
+                    )}
                     {/* Segmented Control when listingType === 'BOTH' */}
                     {product.listingType === 'BOTH' && (
                       <div className="p-1 bg-slate-100 rounded-xl grid grid-cols-2 gap-1 border border-slate-200/80">
@@ -738,6 +811,27 @@ export const ProductDetail = () => {
           </div>
         </div>
       </div>
+
+      {product.status === 'ACTIVE' && (
+        <section className="mx-auto mt-8 w-full max-w-[1380px] px-4 sm:mt-10 sm:px-6 lg:px-8" aria-labelledby="related-products-heading">
+          <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 id="related-products-heading" className="text-lg font-bold tracking-tight text-slate-900">Sản phẩm tương tự</h2>
+              <p className="mt-1 text-sm text-slate-500">Cùng danh mục, ưu tiên loại tin, điểm tủ và mức giá gần với sản phẩm này.</p>
+            </div>
+            <Link to={`/marketplace?categoryId=${product.category.id}`} className="min-h-11 rounded-lg px-3 py-2 text-sm font-medium text-emerald-700 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600">
+              Xem cùng danh mục
+            </Link>
+          </div>
+          {isRelatedLoading ? (
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"><ProductCardSkeleton /><ProductCardSkeleton /><ProductCardSkeleton /></div>
+          ) : relatedProducts && relatedProducts.length > 0 ? (
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+              {relatedProducts.map(item => <ProductCard key={item.id} product={item} />)}
+            </div>
+          ) : null}
+        </section>
+      )}
 
       {/* Standardized Rental Modal (UP-04 & UP-05) */}
       <Modal

@@ -36,7 +36,7 @@ export const DisputeModal = ({ orderId, isOpen, onClose, onSuccess }: DisputeMod
         proofImageUrl: proofImageUrl.trim() || undefined,
       }),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['order-dispute', orderId] });
+      queryClient.invalidateQueries({ queryKey: ['order-dispute', String(orderId)] });
       queryClient.invalidateQueries({ queryKey: ['order-detail', String(orderId)] });
       if (onSuccess) onSuccess();
       onClose();
@@ -59,7 +59,7 @@ export const DisputeModal = ({ orderId, isOpen, onClose, onSuccess }: DisputeMod
             </div>
             <div>
               <h3 className="font-bold text-slate-900 text-base">Báo cáo sự cố & Khiếu nại</h3>
-              <p className="text-xs text-slate-500">Ban quản trị sẽ tạm đóng băng tiền và xử lý trong 24h</p>
+              <p className="text-xs text-slate-500">Khoản chưa giải ngân sẽ được tạm giữ khi khiếu nại đang mở. Khoản đã chi trả cần quản trị viên đối soát, không được tự động thu hồi hoặc hoàn lại.</p>
             </div>
           </div>
           <button

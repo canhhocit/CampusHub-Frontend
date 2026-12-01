@@ -49,6 +49,32 @@ test('UP-04: Segmented control and single primary CTA in ProductDetail', () => {
   );
 });
 
+test('ProductDetail loads real related listings without broad marketplace fallback', () => {
+  const filePath = path.join(FRONTEND_ROOT, 'src/pages/marketplace/ProductDetail.tsx');
+  const code = fs.readFileSync(filePath, 'utf8');
+
+  assert.match(
+    code,
+    /get\(`\/api\/v1\/products\/\$\{product\?\.id\}\/related`, \{ params: \{ size: 6 \} \}\)/,
+    'Related listings must use the product-specific backend endpoint with a bounded result count'
+  );
+  assert.match(
+    code,
+    /enabled: product\?\.status === 'ACTIVE'/,
+    'Inactive products must not request or present recommendations'
+  );
+  assert.match(
+    code,
+    /relatedProducts && relatedProducts\.length > 0[\s\S]*?relatedProducts\.map\(item => <ProductCard key=\{item\.id\} product=\{item\}/,
+    'Related listings must render returned ProductCard data rather than static placeholders'
+  );
+  assert.match(
+    code,
+    /Sản phẩm tương tự[\s\S]*?Cùng danh mục, ưu tiên loại tin, điểm tủ và mức giá gần/,
+    'Ranking explanation must be visible and avoid claiming AI recommendations'
+  );
+});
+
 test('UP-04: Mobile Sticky Action Bar and container clearance', () => {
   const filePath = path.join(FRONTEND_ROOT, 'src/pages/marketplace/ProductDetail.tsx');
   const code = fs.readFileSync(filePath, 'utf8');

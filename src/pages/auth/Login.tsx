@@ -3,6 +3,7 @@ import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import { PasswordInput } from '../../components/common/PasswordInput';
 import { BrandMark } from '../../components/common/BrandMark';
+import { GoogleSignInButton } from '../../components/auth/GoogleSignInButton';
 import { AlertCircle, User, ArrowRight, Loader2, ShieldCheck, Lock, CreditCard } from 'lucide-react';
 
 export const Login = () => {
@@ -10,7 +11,7 @@ export const Login = () => {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const { user, login } = useAuth();
+  const { user, login, loginWithGoogle } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -36,6 +37,23 @@ export const Login = () => {
         setError(err.response.data.message);
       } else {
         setError('Đăng nhập không thành công. Vui lòng kiểm tra lại thông tin.');
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleGoogleLogin = async (idToken: string) => {
+    setError('');
+    setLoading(true);
+    try {
+      await loginWithGoogle(idToken);
+      navigate(from, { replace: true });
+    } catch (err: any) {
+      if (err.response?.data?.message) {
+        setError(err.response.data.message);
+      } else {
+        setError('Đăng nhập bằng Google không thành công. Vui lòng thử lại.');
       }
     } finally {
       setLoading(false);
@@ -193,6 +211,20 @@ export const Login = () => {
               )}
             </button>
           </form>
+
+          <div className="space-y-4">
+            <div className="relative flex items-center">
+              <div className="flex-1 border-t border-slate-200" />
+              <span className="px-3 text-xs font-medium text-slate-400">hoặc</span>
+              <div className="flex-1 border-t border-slate-200" />
+            </div>
+            <GoogleSignInButton
+              mode="signin"
+              disabled={loading}
+              onCredential={handleGoogleLogin}
+              onError={setError}
+            />
+          </div>
 
           <div className="pt-5 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-slate-600">
             <span>Chưa có tài khoản?</span>

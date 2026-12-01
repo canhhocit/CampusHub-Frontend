@@ -5,6 +5,7 @@ import { axiosInstance } from '../../../api/axios';
 import type { LockerDetail as LockerDetailType, CompartmentStatus } from '../../../types/locker';
 import { ArrowLeft, Plus, ShieldCheck, Box, MapPin, Edit3 } from 'lucide-react';
 import { ConfirmDialog } from '../../../components/common/ConfirmDialog';
+import { LockerIncidentSection } from '../../../components/admin/lockers/LockerIncidentSection';
 
 export const LockerDetail = () => {
     const { id } = useParams<{ id: string }>();
@@ -259,6 +260,10 @@ export const LockerDetail = () => {
                             ))}
                         </div>
                     )}
+                </div>
+
+                <div className="mt-8">
+                    <LockerIncidentSection lockerId={locker.id} compartments={locker.compartments} />
                 </div>
 
                 {/* Accessible Notice Dialog */}

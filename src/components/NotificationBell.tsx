@@ -3,6 +3,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import { axiosInstance } from '../api/axios';
 import type { NotificationResponse } from '../types/notification';
+import { getNotificationPath } from '../utils/notification';
 import type { PageResponse } from '../types/marketplace';
 import {
   Bell,
@@ -12,6 +13,7 @@ import {
   ShieldAlert,
   Info,
   Clock,
+  MessageSquare,
 } from 'lucide-react';
 
 export const NotificationBell = () => {
@@ -71,18 +73,14 @@ export const NotificationBell = () => {
   }, [isOpen]);
 
   const handleNotificationClick = (item: NotificationResponse) => {
-    if (!item.isRead) {
+    if (!item.read) {
       markReadMutation.mutate(item.id);
     }
     setIsOpen(false);
 
-    // Navigate to target
-    if (item.targetType === 'ORDER' && item.targetId) {
-      navigate(`/orders/${item.targetId}`);
-    } else if (item.targetType === 'WALLET') {
-      navigate('/wallet');
-    } else if (item.targetType === 'IDENTITY') {
-      navigate('/verify-identity');
+    const path = getNotificationPath(item);
+    if (path) {
+      navigate(path);
     }
   };
 
@@ -92,7 +90,10 @@ export const NotificationBell = () => {
       case 'ORDER_DEPOSITED':
       case 'ORDER_PICKED_UP':
       case 'ORDER_COMPLETED':
+      case 'SAVED_SEARCH_MATCH':
         return <Package size={15} className="text-emerald-600" />;
+      case 'ORDER_MESSAGE':
+        return <MessageSquare size={15} className="text-slate-600" />;
       case 'PAYOUT_APPROVED':
       case 'PAYOUT_REJECTED':
       case 'WALLET_CREDITED':
@@ -181,7 +182,7 @@ export const NotificationBell = () => {
                   key={item.id}
                   onClick={() => handleNotificationClick(item)}
                   className={`p-3.5 flex gap-3 cursor-pointer transition ${
-                    item.isRead ? 'bg-white hover:bg-slate-50' : 'bg-emerald-50/40 hover:bg-emerald-50/70'
+                    item.read ? 'bg-white hover:bg-slate-50' : 'bg-emerald-50/40 hover:bg-emerald-50/70'
                   }`}
                 >
                   <div className="w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center shrink-0 shadow-2xs mt-0.5">
@@ -192,16 +193,16 @@ export const NotificationBell = () => {
                     <div className="flex items-start justify-between gap-1">
                       <h4
                         className={`text-xs ${
-                          item.isRead ? 'font-semibold text-slate-800' : 'font-bold text-slate-900'
+                          item.read ? 'font-semibold text-slate-800' : 'font-bold text-slate-900'
                         } line-clamp-1`}
                       >
                         {item.title}
                       </h4>
-                      {!item.isRead && (
+                      {!item.read && (
                         <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0 mt-1" />
                       )}
                     </div>
-                    <p className="text-xs text-slate-600 line-clamp-2 mt-0.5">{item.message}</p>
+                    <p className="text-xs text-slate-600 line-clamp-2 mt-0.5">{item.type === 'ORDER_MESSAGE' ? 'Bạn có tin nhắn mới về đơn hàng này.' : item.message}</p>
                     <div className="flex items-center gap-1 text-[11px] text-slate-400 mt-1">
                       <Clock size={11} />
                       <span>{formatRelativeTime(item.createdAt)}</span>

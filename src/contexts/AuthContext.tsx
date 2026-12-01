@@ -10,6 +10,7 @@ interface User {
   citizenId?: string | null;
   fullName?: string;
   email?: string;
+  authProvider?: string;
 }
 
 interface AuthContextType {
@@ -17,6 +18,7 @@ interface AuthContextType {
   isAuthenticated: boolean;
   isLoading: boolean;
   login: (data: any) => Promise<void>;
+  loginWithGoogle: (idToken: string) => Promise<void>;
   register: (data: any) => Promise<void>;
   logout: () => Promise<void>;
   verifyEmail: (token: string) => Promise<void>;
@@ -49,6 +51,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         fullName: response.data.fullName,
         email: response.data.email,
         citizenId: response.data.citizenId,
+        authProvider: response.data.authProvider,
       });
       setIsAuthenticated(true);
       return true;
@@ -101,6 +104,13 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     if (!await fetchUser()) throw new Error('Không thể tải thông tin tài khoản');
   };
 
+  const loginWithGoogle = async (idToken: string) => {
+    const response = await axiosInstance.post('/api/v1/auth/google', { idToken });
+    queryClient.clear();
+    setAccessToken(response.data.accessToken);
+    if (!await fetchUser()) throw new Error('Không thể tải thông tin tài khoản');
+  };
+
   const register = async (data: any) => {
     await axiosInstance.post('/api/v1/auth/register', data);
   };
@@ -135,6 +145,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         isAuthenticated,
         isLoading,
         login,
+        loginWithGoogle,
         register,
         logout,
         verifyEmail,

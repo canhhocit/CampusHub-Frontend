@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import { PasswordInput } from '../../components/common/PasswordInput';
 import { BrandMark } from '../../components/common/BrandMark';
+import { GoogleSignInButton } from '../../components/auth/GoogleSignInButton';
 import {
   AlertCircle,
   CheckCircle,
@@ -29,7 +30,7 @@ export const Register = () => {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
-  const { user, register } = useAuth();
+  const { user, register, loginWithGoogle } = useAuth();
   const navigate = useNavigate();
 
   // UP-02: Redirect already authenticated user
@@ -128,6 +129,23 @@ export const Register = () => {
         }
       } else {
         setError('Lỗi kết nối máy chủ. Vui lòng thử lại sau.');
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleGoogleSignUp = async (idToken: string) => {
+    setError('');
+    setLoading(true);
+    try {
+      await loginWithGoogle(idToken);
+      navigate('/', { replace: true });
+    } catch (err: any) {
+      if (err.response?.data?.message) {
+        setError(err.response.data.message);
+      } else {
+        setError('Đăng ký bằng Google không thành công. Vui lòng thử lại.');
       }
     } finally {
       setLoading(false);
@@ -392,6 +410,20 @@ export const Register = () => {
                   </>
                 )}
               </button>
+
+              <div className="space-y-3.5 pt-1">
+                <div className="relative flex items-center">
+                  <div className="flex-1 border-t border-slate-200" />
+                  <span className="px-3 text-xs font-medium text-slate-400">hoặc</span>
+                  <div className="flex-1 border-t border-slate-200" />
+                </div>
+                <GoogleSignInButton
+                  mode="signup"
+                  disabled={loading}
+                  onCredential={handleGoogleSignUp}
+                  onError={setError}
+                />
+              </div>
             </form>
           )}
 

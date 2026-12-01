@@ -15,6 +15,7 @@ import {
 import { ProductCard } from '../../components/ProductCard';
 import { ProductCardSkeleton } from '../../components/common/Skeleton';
 import { EmptyState } from '../../components/common/EmptyState';
+import { SavedSearchPanel } from '../../components/SavedSearchPanel';
 
 export const MarketplaceList = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -327,6 +328,7 @@ export const MarketplaceList = () => {
       {/* Main Storefront Content */}
       <div className="bg-slate-50 py-4 sm:py-6 font-sans">
         <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
+          <SavedSearchPanel categories={categories ?? []} lockers={lockers} />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left Sticky Filter Rail */}
           <aside
