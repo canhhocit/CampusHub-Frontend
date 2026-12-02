@@ -38,6 +38,7 @@ test('Offer center exposes role-based actions, expiry, order handoff and navigab
   assert.ok(content.includes('Chấp nhận giá mới'));
   assert.ok(content.includes('Rút đề nghị'));
   assert.ok(content.includes('Đề xuất giá'));
+  assert.ok(content.includes("offer.status === 'PENDING' && ("));
   assert.ok(content.includes('isOfferExpired(offer, now)'));
   assert.ok(content.includes('offer.acceptedOrderId'));
   assert.ok(content.includes('role="tablist"'));
