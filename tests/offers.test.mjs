@@ -25,3 +25,21 @@ test('Product detail exposes offer flow with loading and feedback states', () =>
   assert.ok(content.includes('offerError'));
   assert.ok(content.includes('offerSuccess'));
 });
+
+test('Offer center exposes role-based actions, expiry, order handoff and navigable list states', () => {
+  const content = fs.readFileSync(path.join(SRC_DIR, 'pages/marketplace/OfferCenter.tsx'), 'utf8');
+  const routes = fs.readFileSync(path.join(SRC_DIR, 'App.tsx'), 'utf8');
+  const nav = fs.readFileSync(path.join(SRC_DIR, 'components/UserNavTabs.tsx'), 'utf8');
+
+  assert.ok(routes.includes('path="/offers"'));
+  assert.ok(nav.includes("to: '/offers'"));
+  assert.ok(content.includes('getMyOffers(page)'));
+  assert.ok(content.includes('getReceivedOffers(page)'));
+  assert.ok(content.includes('Chấp nhận giá mới'));
+  assert.ok(content.includes('Rút đề nghị'));
+  assert.ok(content.includes('Đề xuất giá'));
+  assert.ok(content.includes('isOfferExpired(offer, now)'));
+  assert.ok(content.includes('offer.acceptedOrderId'));
+  assert.ok(content.includes('role="tablist"'));
+  assert.ok(content.includes('offersQuery.refetch()'));
+});

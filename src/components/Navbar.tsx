@@ -21,6 +21,7 @@ import {
   Wallet,
   User,
   ChevronDown,
+  Tag,
 } from 'lucide-react';
 
 export const Navbar = () => {
@@ -312,6 +313,15 @@ export const Navbar = () => {
                         <span>Đơn mua của tôi</span>
                       </Link>
                       <Link
+                        to="/offers"
+                        onClick={() => setUserMenuOpen(false)}
+                        className="flex items-center gap-2.5 px-3.5 py-2 text-[13px] font-medium text-slate-700 hover:text-slate-950 hover:bg-slate-50 transition"
+                        role="menuitem"
+                      >
+                        <Tag size={15} className="text-slate-400" />
+                        <span>Đề nghị giá</span>
+                      </Link>
+                      <Link
                         to="/orders/selling"
                         onClick={() => setUserMenuOpen(false)}
                         className="flex items-center justify-between px-3.5 py-2 text-[13px] font-medium text-slate-700 hover:text-slate-950 hover:bg-slate-50 transition"
@@ -480,6 +490,17 @@ export const Navbar = () => {
                     </Link>
                   );
                 })}
+
+                {isAuthenticated && (
+                  <Link
+                    to="/offers"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 transition min-h-[44px]"
+                  >
+                    <Tag size={17} className="text-slate-400" />
+                    <span>Đề nghị giá</span>
+                  </Link>
+                )}
 
                 <Link
                   to={isAuthenticated ? '/marketplace/new' : '/login'}

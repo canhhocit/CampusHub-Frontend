@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Package, Inbox, Send, Plus, Wallet, User } from 'lucide-react';
+import { Package, Inbox, Send, Plus, Wallet, User, Tag } from 'lucide-react';
 import { usePendingSellingOrdersCount } from '../hooks/usePendingSellingOrders';
 
 export const UserNavTabs = () => {
@@ -11,6 +11,7 @@ export const UserNavTabs = () => {
     { to: '/wallet', label: 'Ví của tôi', icon: Wallet },
     { to: '/orders/buying', label: 'Đơn mua', icon: Inbox },
     { to: '/orders/selling', label: 'Đơn bán', icon: Send, badge: pendingSellingCount },
+    { to: '/offers', label: 'Trả giá', icon: Tag },
     { to: '/marketplace/my-listings', label: 'Tin đăng', icon: Package },
     { to: '/profile', label: 'Hồ sơ & Bảo mật', icon: User },
   ];

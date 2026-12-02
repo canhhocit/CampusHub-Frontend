@@ -23,6 +23,7 @@ const Dashboard = lazy(() => import('./pages/Dashboard').then(m => ({ default: m
 const BuyingOrders = lazy(() => import('./pages/orders/BuyingOrders').then(m => ({ default: m.BuyingOrders })));
 const SellingOrders = lazy(() => import('./pages/orders/SellingOrders').then(m => ({ default: m.SellingOrders })));
 const OrderDetail = lazy(() => import('./pages/orders/OrderDetail').then(m => ({ default: m.OrderDetail })));
+const OfferCenter = lazy(() => import('./pages/marketplace/OfferCenter').then(m => ({ default: m.OfferCenter })));
 const WalletPage = lazy(() => import('./pages/wallet/WalletPage').then(m => ({ default: m.WalletPage })));
 const ProfilePage = lazy(() => import('./pages/profile/ProfilePage').then(m => ({ default: m.ProfilePage })));
 const VerifyIdentity = lazy(() => import('./pages/auth/VerifyIdentity').then(m => ({ default: m.VerifyIdentity })));
@@ -81,6 +82,7 @@ function App() {
                   <Route path="/marketplace/new" element={<ProductForm />} />
                   <Route path="/marketplace/edit/:id" element={<ProductForm />} />
                   <Route path="/marketplace/my-listings" element={<MyListings />} />
+                  <Route path="/offers" element={<OfferCenter />} />
                   <Route path="/orders/buying" element={<BuyingOrders />} />
                   <Route path="/orders/selling" element={<SellingOrders />} />
                   <Route path="/orders/:id" element={<OrderDetail />} />
