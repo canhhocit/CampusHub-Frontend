@@ -1,21 +1,58 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-50: #ecfdf5;
-  --color-brand-100: #d1fae5;
-  --color-brand-500: #10b981;
-  --color-brand-600: #059669;
-  --color-brand-700: #047857;
-  --color-brand-900: #064e3b;
+  --color-primary: #171a1f;
+  --color-primary-hover: #2b3037;
+  --color-primary-foreground: #ffffff;
+  --color-background: #f5f6f7;
+  --color-surface: #ffffff;
+  --color-border: #e8edf0;
 
-  --shadow-card: 0 1px 2px 0 rgba(15, 23, 42, 0.04), 0 1px 3px 0 rgba(15, 23, 42, 0.03);
-  --shadow-card-hover: 0 12px 28px -8px rgba(15, 23, 42, 0.12), 0 4px 10px -4px rgba(15, 23, 42, 0.06);
+  --color-accent-50: #edf7f3;
+  --color-accent-100: #d7eee5;
+  --color-accent-500: #16a078;
+  --color-accent-600: #0f7a59;
+  --color-accent-700: #0b674b;
+  --color-accent-900: #064734;
+
+  --color-success-50: #edf7f1;
+  --color-success-100: #d3ebdc;
+  --color-success-700: #176b4d;
+  --color-warning-50: #fff6e5;
+  --color-warning-100: #f3e2b9;
+  --color-warning-700: #805400;
+  --color-warning-800: #684400;
+  --color-error-50: #fef1f0;
+  --color-error-100: #f6d5d2;
+  --color-error-600: #b42318;
+  --color-error-700: #8f1b13;
+  --color-info-50: #eef4fa;
+  --color-info-100: #d6e4f2;
+  --color-info-700: #285b91;
+
+  --color-brand-50: #edf7f3;
+  --color-brand-100: #d7eee5;
+  --color-brand-500: #16a078;
+  --color-brand-600: #0f7a59;
+  --color-brand-700: #0b674b;
+  --color-brand-900: #064734;
+
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --radius-control: 0.5rem;
+  --radius-surface: 0.75rem;
+
+  --shadow-card: 0 1px 3px rgba(23, 26, 31, 0.05);
+  --shadow-card-hover: 0 4px 12px rgba(23, 26, 31, 0.08);
+  --shadow-dialog: 0 16px 40px rgba(23, 26, 31, 0.16);
 }
 
 :root {
-  font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  color: #0f172a;
-  background: #f8fafc;
+  font-family: var(--font-sans);
+  color: var(--color-primary);
+  background: var(--color-background);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -24,7 +61,7 @@
 }
 
 .font-display {
-  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-display);
 }
 
 .no-scrollbar::-webkit-scrollbar,
@@ -53,7 +90,7 @@
 html {
   min-width: 320px;
   scroll-behavior: smooth;
-  background: #f8fafc;
+  background: var(--color-background);
 }
 
 body {
@@ -62,7 +99,7 @@ body {
   margin: 0;
   font-size: 15px;
   line-height: 1.55;
-  background-color: #f8fafc;
+  background-color: var(--color-background);
 }
 
 button,
@@ -88,12 +125,12 @@ button:disabled {
 }
 
 ::selection {
-  color: #064e3b;
-  background: #a7f3d0;
+  color: #064734;
+  background: #d7eee5;
 }
 
 :focus-visible {
-  outline: 2px solid #059669;
+  outline: 2px solid #0f7a59;
   outline-offset: 2px;
 }
 

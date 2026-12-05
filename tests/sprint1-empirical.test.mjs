@@ -238,6 +238,6 @@ test('UP-10: Design tokens and orphan code cleanup', () => {
   // index.css @theme tokens and focus-visible
   const indexCssPath = path.join(FRONTEND_ROOT, 'src/index.css');
   const indexCss = fs.readFileSync(indexCssPath, 'utf8');
-  assert.match(indexCss, /--color-brand-600: #059669;/, 'index.css must define brand-600 token');
-  assert.match(indexCss, /:focus-visible\s*\{[\s\S]*?outline:\s*2px solid #059669;/, 'focus indicator must use brand color #059669');
+  assert.match(indexCss, /--color-brand-600: #0f7a59;/, 'index.css must define the updated brand-600 token');
+  assert.match(indexCss, /:focus-visible\s*\{[\s\S]*?outline:\s*2px solid #0f7a59;/, 'focus indicator must use the updated brand color');
 });

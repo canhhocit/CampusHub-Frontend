@@ -271,9 +271,10 @@ test('UP-03: ProductCard mobile post date always visible and no dead classes', (
   // Verify post date is flex (always visible)
   assert.match(
     code,
-    /className="flex items-center gap-1 text-slate-400 shrink-0 text-\[10px\] sm:text-\[11px\]"/,
-    'Post date container must be flex on all viewports'
+    /className="shrink-0 text-\[11px\] text-slate-500"/,
+    'Post date must remain visible on all viewports'
   );
+  assert.match(code, /const primaryPrice = isRentOnly \? product\.rentPricePerDay : product\.price;/);
 });
 
 test('UP-03: MarketplaceList bounded locker scroll, search, and token hygiene', () => {
@@ -317,7 +318,9 @@ test('UP-03: MarketplaceList bounded locker scroll, search, and token hygiene', 
   // Verify no ad-hoc hex colors #f5f5f5 or #ededed
   assert.doesNotMatch(code, /#f5f5f5/, 'Must not use freeform hex #f5f5f5');
   assert.doesNotMatch(code, /#ededed/, 'Must not use freeform hex #ededed');
-  assert.match(code, /bg-slate-50 py-4 sm:py-6 font-sans/, 'Main background must use bg-slate-50');
+  assert.match(code, /bg-background py-4 font-sans sm:py-6/, 'Main background must use the shared background token');
+  assert.match(code, /value: 'RENT', label: 'Cho thuê'/);
+  assert.match(code, /value: 'BOTH', label: 'Bán & thuê'/);
 });
 
 // ---------------------------------------------------------------------------

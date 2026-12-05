@@ -1,6 +1,7 @@
 import React from 'react';
 import { Modal } from './Modal';
 import { AlertTriangle, Info, CheckCircle2 } from 'lucide-react';
+import { Button } from './Button';
 
 interface ConfirmDialogProps {
   isOpen: boolean;
@@ -29,41 +30,41 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
     switch (variant) {
       case 'danger':
         return (
-          <div className="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-lg bg-error-50 text-error-600 flex items-center justify-center shrink-0">
             <AlertTriangle size={20} />
           </div>
         );
       case 'warning':
         return (
-          <div className="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-lg bg-warning-50 text-warning-700 flex items-center justify-center shrink-0">
             <AlertTriangle size={20} />
           </div>
         );
       case 'success':
         return (
-          <div className="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-lg bg-success-50 text-success-700 flex items-center justify-center shrink-0">
             <CheckCircle2 size={20} />
           </div>
         );
       default:
         return (
-          <div className="w-10 h-10 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 border border-emerald-200/60 shadow-2xs">
+          <div className="w-10 h-10 rounded-lg bg-info-50 text-info-700 flex items-center justify-center shrink-0 border border-border">
             <Info size={20} />
           </div>
         );
     }
   };
 
-  const getConfirmButtonClasses = () => {
+  const getConfirmButtonVariant = () => {
     switch (variant) {
       case 'danger':
-        return 'bg-rose-600 hover:bg-rose-700 text-white';
+        return 'danger' as const;
       case 'warning':
-        return 'bg-amber-600 hover:bg-amber-700 text-white';
+        return 'warning' as const;
       case 'success':
-        return 'bg-emerald-600 hover:bg-emerald-700 text-white';
+        return 'success' as const;
       default:
-        return 'bg-emerald-600 hover:bg-emerald-700 text-white';
+        return 'primary' as const;
     }
   };
 
@@ -77,26 +78,23 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
         </div>
       </div>
 
-      <div className="mt-6 flex items-center justify-end gap-2.5 pt-4 border-t border-slate-100">
-        <button
-          type="button"
+      <div className="mt-6 flex items-center justify-end gap-2 pt-4 border-t border-border">
+        <Button
+          variant="quiet"
+          size="sm"
           onClick={onClose}
           disabled={isLoading}
-          className="px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 rounded-md transition-colors disabled:opacity-50"
         >
           {cancelText}
-        </button>
-        <button
-          type="button"
+        </Button>
+        <Button
+          variant={getConfirmButtonVariant()}
+          size="sm"
           onClick={onConfirm}
-          disabled={isLoading}
-          className={`px-4 py-2 text-xs font-bold rounded-md shadow-2xs transition-colors disabled:opacity-50 flex items-center gap-1.5 ${getConfirmButtonClasses()}`}
+          isLoading={isLoading}
         >
-          {isLoading && (
-            <span className="w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin" />
-          )}
           {confirmText}
-        </button>
+        </Button>
       </div>
     </Modal>
   );
