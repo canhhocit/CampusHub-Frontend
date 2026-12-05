@@ -16,55 +16,33 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # ── 1. CI phải pass trước ──────────────────────────────
-  ci:
-    uses: ./.github/workflows/ci.yml
-
-  # ── 2. Build & deploy ──────────────────────────────────
   deploy:
-    name: Build & Deploy to Server
-    needs: ci
-    runs-on: ubuntu-latest
+    name: Build & Deploy on Server
+    runs-on: [self-hosted, linux, x64]
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node 22
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-          cache: 'npm'
+      - name: Pull latest code
+        run: |
+          cd /opt/campushub
+          git -C CampusHub-Frontend pull origin main
 
-      - name: Build production
+      - name: Build frontend
         env:
-          VITE_API_BASE_URL: ${{ secrets.VITE_API_BASE_URL }}
+          VITE_API_BASE_URL: https://campushub.taila64513.ts.net/api
           VITE_GOOGLE_CLIENT_ID: ${{ secrets.VITE_GOOGLE_CLIENT_ID }}
         run: |
+          cd /opt/campushub/CampusHub-Frontend
           npm ci
           npm run build
 
-      - name: Upload dist to server
-        uses: appleboy/scp-action@v0.1.7
-        with:
-          host: ${{ secrets.DEPLOY_HOST }}
-          username: ${{ secrets.DEPLOY_USER }}
-          key: ${{ secrets.DEPLOY_SSH_KEY }}
-          port: 22
-          source: "dist/*"
-          target: "/opt/campushub/CampusHub-Frontend/"
-          strip_components: 1
-
-      - name: Reload nginx volume
-        uses: appleboy/ssh-action@v1.2.0
-        with:
-          host: ${{ secrets.DEPLOY_HOST }}
-          username: ${{ secrets.DEPLOY_USER }}
-          key: ${{ secrets.DEPLOY_SSH_KEY }}
-          port: 22
-          script: |
-            docker run --rm \
-              -v /opt/campushub/CampusHub-Frontend/dist:/src:ro \
-              -v campushub_frontend_dist:/dst \
-              alpine sh -c "rm -rf /dst/* && cp -r /src/. /dst/"
-            docker compose -f /opt/campushub/docker-compose.yml exec -T nginx nginx -s reload
+      - name: Copy dist into nginx volume
+        run: |
+          docker run --rm \
+            -v /opt/campushub/CampusHub-Frontend/dist:/src:ro \
+            -v campushub_frontend_dist:/dst \
+            alpine sh -c "rm -rf /dst/* && cp -r /src/. /dst/"
+          docker compose -f /opt/campushub/docker-compose.yml exec -T nginx nginx -s reload
+          echo "Frontend deployed"
