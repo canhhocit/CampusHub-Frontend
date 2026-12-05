@@ -14,18 +14,9 @@ interface CompartmentGridProps {
   onDoorCloseAttempt?: () => void;
 }
 
-const getCompartmentGridClass = (size: 'S' | 'M' | 'L') => {
-  switch (size) {
-    case 'S': return 'h-24';
-    case 'M': return 'h-32';
-    case 'L': return 'h-40';
-  }
-};
-
 export const CompartmentGrid = ({
   compartments,
   openCompartmentCode,
-  activeActionType,
   sensorHasItem,
   sensorWarning,
   highlightedCode,

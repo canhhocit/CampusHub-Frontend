@@ -1,8 +1,6 @@
-import { useEffect, useState } from 'react';
 import type { ScenarioId } from '../../../types/locker/simulation';
-import { scenarioLabel } from './tokens';
+import { scenarioLabel, colors } from './tokens';
 import type { useGuidedDemo } from './useGuidedDemo';
-import { colors } from './tokens';
 
 type GuidedDemoState = ReturnType<typeof useGuidedDemo>;
 

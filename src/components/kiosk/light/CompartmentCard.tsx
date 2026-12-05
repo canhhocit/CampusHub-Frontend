@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Package, Lock, Unlock, AlertTriangle } from 'lucide-react';
 import type { SimCompartment } from '../../../types/locker/simulation';
 import { colors } from './tokens';
@@ -105,7 +105,6 @@ export const CompartmentCard = ({
   compartment,
   isOpen = false,
   isSelected = false,
-  sensorHasItem,
   sensorWarning,
   onSelect,
   onCloseAttempt,
@@ -113,13 +112,12 @@ export const CompartmentCard = ({
   const [isHovered, setIsHovered] = useState(false);
 
   const statusColors = getStatusColors(compartment.status, isOpen, sensorWarning || false);
-  const sizeClass = getCompartmentSizeClass(compartment.size);
 
   return (
     <div
       className={`relative flex flex-col overflow-hidden rounded-lg border transition-all duration-200 ${
         isOpen ? 'z-20' : isSelected ? 'z-10' : ''
-      } ${statusColors.border} ${statusColors.glow}`}
+      } ${statusColors.border} ${statusColors.glow} ${getCompartmentSizeClass(compartment.size)}`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onClick={() => (isOpen && onCloseAttempt ? onCloseAttempt() : onSelect ? onSelect() : undefined)}
