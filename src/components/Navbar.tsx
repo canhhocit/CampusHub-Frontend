@@ -137,9 +137,12 @@ export const Navbar = () => {
               {navLinks.map((link) => {
                 if (link.authOnly && !isAuthenticated) return null;
                 const isActive =
-                  (link.to === '/marketplace' && location.pathname === '/') ||
-                  location.pathname === link.to ||
-                  (link.to !== '/' && location.pathname.startsWith(`${link.to}/`));
+                  link.to === '/marketplace'
+                    ? location.pathname === '/' ||
+                      location.pathname === '/marketplace' ||
+                      /^\/marketplace\/\d+$/.test(location.pathname)
+                    : location.pathname === link.to ||
+                      (link.to !== '/' && location.pathname.startsWith(`${link.to}/`));
                 return (
                   <Link
                     key={link.to}
@@ -461,9 +464,12 @@ export const Navbar = () => {
                   if (link.authOnly && !isAuthenticated) return null;
                   const Icon = link.icon;
                   const isActive =
-                    (link.to === '/marketplace' && location.pathname === '/') ||
-                    location.pathname === link.to ||
-                    (link.to !== '/' && location.pathname.startsWith(`${link.to}/`));
+                    link.to === '/marketplace'
+                      ? location.pathname === '/' ||
+                        location.pathname === '/marketplace' ||
+                        /^\/marketplace\/\d+$/.test(location.pathname)
+                      : location.pathname === link.to ||
+                        (link.to !== '/' && location.pathname.startsWith(`${link.to}/`));
                   return (
                     <Link
                       key={link.to}

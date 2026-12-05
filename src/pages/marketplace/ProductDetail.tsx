@@ -23,6 +23,7 @@ import {
   Package,
 } from 'lucide-react';
 import { getMediaUrl } from '../../api/cloudinary';
+import { getCategoryLabel } from '../../utils/categoryLabel';
 
 import { Modal } from '../../components/common/Modal';
 import { ConfirmDialog } from '../../components/common/ConfirmDialog';
@@ -84,7 +85,12 @@ export const ProductDetail = () => {
   };
 
   // Active Lockers Query for Checkout (UP-05)
-  const { data: activeLockers } = useQuery<Locker[]>({
+  const {
+    data: activeLockers,
+    isLoading: isLockersLoading,
+    isError: isLockersError,
+    refetch: refetchLockers,
+  } = useQuery<Locker[]>({
     queryKey: ['active-lockers-dropdown'],
     queryFn: () =>
       axiosInstance
@@ -193,9 +199,9 @@ export const ProductDetail = () => {
   const handleCreateOffer = () => {
     if (!checkIdentityAndAuth()) return;
     const amount = Number(offerAmount);
-    if (!Number.isFinite(amount) || amount <= 0) {
+    if (!Number.isFinite(amount) || !Number.isInteger(amount) || amount < 1000) {
       setOfferSuccess(null);
-      setOfferError('Vui lòng nhập mức giá hợp lệ lớn hơn 0.');
+      setOfferError('Vui lòng nhập mức giá nguyên tối thiểu 1.000 ₫.');
       return;
     }
     setOfferError(null);
@@ -340,10 +346,10 @@ export const ProductDetail = () => {
           </Link>
           <span className="text-slate-300">/</span>
           <Link
-            to={`/marketplace?categoryId=${product.category?.id}`}
+            to={product.category?.id ? `/marketplace?categoryId=${product.category.id}` : '/marketplace'}
             className="hover:text-slate-900 transition-colors"
           >
-            {product.category?.name || 'Khác'}
+            {getCategoryLabel(product.category)}
           </Link>
           <span className="text-slate-300">/</span>
           <span className="text-slate-800 font-medium truncate max-w-50 sm:max-w-md">
@@ -382,7 +388,7 @@ export const ProductDetail = () => {
                   {/* Status Badges Overlay */}
                   <div className="absolute top-3 left-3 flex flex-col gap-1.5 items-start pointer-events-none">
                     <span className="px-2.5 py-1 rounded-lg text-xs font-semibold uppercase tracking-wider bg-slate-900/80 backdrop-blur-xs text-white shadow-xs">
-                      {product.category?.name}
+                      {getCategoryLabel(product.category)}
                     </span>
                     {product.listingType === 'RENT' && (
                       <span className="px-2.5 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wider bg-slate-800 text-white shadow-xs">
@@ -477,7 +483,7 @@ export const ProductDetail = () => {
                 <div className="space-y-2">
                   <div className="flex items-center gap-2 text-xs text-slate-600 font-semibold uppercase tracking-wider">
                     <Tag size={13} />
-                    <span>{product.category?.name}</span>
+                    <span>{getCategoryLabel(product.category)}</span>
                     <span>•</span>
                     <span className="text-slate-400">Mã tin: #{product.id}</span>
                   </div>
@@ -682,8 +688,8 @@ export const ProductDetail = () => {
                         <div className="flex gap-2">
                           <input
                             type="number"
-                            min="0.01"
-                            step="0.01"
+                            min="1000"
+                            step="1000"
                             value={offerAmount}
                             onChange={(event) => setOfferAmount(event.target.value)}
                             placeholder="Nhập giá đề nghị"
@@ -819,9 +825,11 @@ export const ProductDetail = () => {
               <h2 id="related-products-heading" className="text-lg font-bold tracking-tight text-slate-900">Sản phẩm tương tự</h2>
               <p className="mt-1 text-sm text-slate-500">Cùng danh mục, ưu tiên loại tin, điểm tủ và mức giá gần với sản phẩm này.</p>
             </div>
-            <Link to={`/marketplace?categoryId=${product.category.id}`} className="min-h-11 rounded-lg px-3 py-2 text-sm font-medium text-emerald-700 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600">
-              Xem cùng danh mục
-            </Link>
+            {product.category?.id && (
+              <Link to={`/marketplace?categoryId=${product.category.id}`} className="min-h-11 rounded-lg px-3 py-2 text-sm font-medium text-emerald-700 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600">
+                Xem cùng danh mục
+              </Link>
+            )}
           </div>
           {isRelatedLoading ? (
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"><ProductCardSkeleton /><ProductCardSkeleton /><ProductCardSkeleton /></div>
@@ -889,14 +897,21 @@ export const ProductDetail = () => {
                 Trạm tủ nhận hàng ưu tiên
               </label>
               <span className="text-[11px] text-slate-500">
-                {activeLockers?.length || 0} trạm khả dụng
+                {isLockersLoading
+                  ? 'Đang tải trạm tủ...'
+                  : isLockersError
+                    ? 'Lỗi tải trạm tủ'
+                    : `${activeLockers?.length || 0} trạm khả dụng`}
               </span>
             </div>
 
-            <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
-              <div
+            <div role="radiogroup" aria-label="Trạm tủ nhận hàng ưu tiên" className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
+              <button
+                type="button"
+                role="radio"
+                aria-checked={preferredLockerId === null}
                 onClick={() => setPreferredLockerId(null)}
-                className={`p-2.5 rounded-xl border text-xs cursor-pointer transition flex items-center justify-between ${preferredLockerId === null
+                className={`w-full text-left p-2.5 rounded-xl border text-xs cursor-pointer transition flex items-center justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${preferredLockerId === null
                   ? 'border-blue-600 bg-blue-50/60 ring-1 ring-blue-600'
                   : 'border-slate-200 hover:bg-slate-50'
                   }`}
@@ -908,59 +923,80 @@ export const ProductDetail = () => {
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800 shrink-0">
                   Khuyến nghị
                 </span>
-              </div>
+              </button>
 
-              {activeLockers?.map((l) => {
-                const available = l.availableCompartments ?? 0;
-                const total = l.totalCompartments ?? 0;
-                const isFull = available === 0;
-                const isSelected = preferredLockerId === l.id;
-
-                return (
-                  <div
-                    key={l.id}
-                    onClick={() => {
-                      if (!isFull) setPreferredLockerId(l.id);
-                    }}
-                    className={`p-2.5 rounded-xl border text-xs transition flex items-center justify-between gap-2 ${isFull
-                      ? 'opacity-50 cursor-not-allowed bg-slate-50 border-slate-200'
-                      : isSelected
-                        ? 'border-blue-600 bg-blue-50/60 ring-1 ring-blue-600 cursor-pointer'
-                        : 'border-slate-200 hover:bg-slate-50 cursor-pointer'
-                      }`}
+              {isLockersLoading ? (
+                <div className="p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-500 text-center">
+                  Đang tải danh sách trạm Smart Locker...
+                </div>
+              ) : isLockersError ? (
+                <div className="p-2.5 rounded-xl border border-rose-200 bg-rose-50 text-xs text-rose-700 flex items-center justify-between gap-2">
+                  <span>Không thể tải danh sách trạm tủ.</span>
+                  <button
+                    type="button"
+                    onClick={() => refetchLockers()}
+                    className="px-2 py-1 rounded-lg bg-white border border-rose-200 text-rose-700 font-semibold hover:bg-rose-100 transition shrink-0"
                   >
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-1.5">
-                        <span className="font-bold text-slate-900 truncate">{l.name}</span>
-                        <span className="font-mono text-[10px] text-slate-500">({l.code})</span>
-                        {product.locker?.id === l.id && (
-                          <span className="px-1.5 py-0.2 rounded text-[9px] font-semibold bg-emerald-100 text-emerald-800">
-                            Gợi ý
+                    Thử lại
+                  </button>
+                </div>
+              ) : (
+                activeLockers?.map((l) => {
+                  const available = l.availableCompartments ?? 0;
+                  const total = l.totalCompartments ?? 0;
+                  const isFull = available === 0;
+                  const isSelected = preferredLockerId === l.id;
+
+                  return (
+                    <button
+                      key={l.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={isSelected}
+                      disabled={isFull}
+                      onClick={() => {
+                        if (!isFull) setPreferredLockerId(l.id);
+                      }}
+                      className={`w-full text-left p-2.5 rounded-xl border text-xs transition flex items-center justify-between gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${isFull
+                        ? 'opacity-50 cursor-not-allowed bg-slate-50 border-slate-200'
+                        : isSelected
+                          ? 'border-blue-600 bg-blue-50/60 ring-1 ring-blue-600 cursor-pointer'
+                          : 'border-slate-200 hover:bg-slate-50 cursor-pointer'
+                        }`}
+                    >
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-1.5">
+                          <span className="font-bold text-slate-900 truncate">{l.name}</span>
+                          <span className="font-mono text-[10px] text-slate-500">({l.code})</span>
+                          {product.locker?.id === l.id && (
+                            <span className="px-1.5 py-0.2 rounded text-[9px] font-semibold bg-emerald-100 text-emerald-800">
+                              Gợi ý
+                            </span>
+                          )}
+                        </div>
+                        <div className="text-[10px] text-slate-500 flex items-center gap-1 truncate mt-0.5">
+                          <MapPin size={10} className="text-blue-600 shrink-0" />
+                          <span className="truncate">{l.location}</span>
+                        </div>
+                      </div>
+                      <div className="shrink-0 text-right">
+                        {isFull ? (
+                          <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200">
+                            Hết ngăn
+                          </span>
+                        ) : (
+                          <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold border ${available <= 2
+                            ? 'bg-amber-50 text-amber-700 border-amber-200'
+                            : 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                            }`}>
+                            {available}/{total} trống
                           </span>
                         )}
                       </div>
-                      <div className="text-[10px] text-slate-500 flex items-center gap-1 truncate mt-0.5">
-                        <MapPin size={10} className="text-blue-600 shrink-0" />
-                        <span className="truncate">{l.location}</span>
-                      </div>
-                    </div>
-                    <div className="shrink-0 text-right">
-                      {isFull ? (
-                        <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200">
-                          Hết ngăn
-                        </span>
-                      ) : (
-                        <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold border ${available <= 2
-                          ? 'bg-amber-50 text-amber-700 border-amber-200'
-                          : 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                          }`}>
-                          {available}/{total} trống
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
+                    </button>
+                  );
+                })
+              )}
             </div>
           </div>
 
@@ -1076,15 +1112,22 @@ export const ProductDetail = () => {
                 Chọn trạm tủ nhận hàng ưu tiên
               </label>
               <span className="text-[11px] text-slate-500">
-                {activeLockers?.length || 0} trạm khả dụng
+                {isLockersLoading
+                  ? 'Đang tải trạm tủ...'
+                  : isLockersError
+                    ? 'Lỗi tải trạm tủ'
+                    : `${activeLockers?.length || 0} trạm khả dụng`}
               </span>
             </div>
 
-            <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
+            <div role="radiogroup" aria-label="Chọn trạm tủ nhận hàng ưu tiên" className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
               {/* Default Auto Option */}
-              <div
+              <button
+                type="button"
+                role="radio"
+                aria-checked={preferredLockerId === null}
                 onClick={() => setPreferredLockerId(null)}
-                className={`p-2.5 rounded-xl border text-xs cursor-pointer transition flex items-center justify-between ${preferredLockerId === null
+                className={`w-full text-left p-2.5 rounded-xl border text-xs cursor-pointer transition flex items-center justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 ${preferredLockerId === null
                   ? 'border-emerald-600 bg-emerald-50/60 ring-1 ring-emerald-600'
                   : 'border-slate-200 hover:bg-slate-50'
                   }`}
@@ -1098,63 +1141,84 @@ export const ProductDetail = () => {
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 shrink-0">
                   Khuyến nghị
                 </span>
-              </div>
+              </button>
 
               {/* Locker station cards */}
-              {activeLockers?.map((l) => {
-                const available = l.availableCompartments ?? 0;
-                const total = l.totalCompartments ?? 0;
-                const isFull = available === 0;
-                const isSelected = preferredLockerId === l.id;
-
-                return (
-                  <div
-                    key={l.id}
-                    onClick={() => {
-                      if (!isFull) setPreferredLockerId(l.id);
-                    }}
-                    className={`p-2.5 rounded-xl border text-xs transition flex items-center justify-between gap-2 ${isFull
-                      ? 'opacity-50 cursor-not-allowed bg-slate-50 border-slate-200'
-                      : isSelected
-                        ? 'border-emerald-600 bg-emerald-50/60 ring-1 ring-emerald-600 cursor-pointer'
-                        : 'border-slate-200 hover:bg-slate-50 cursor-pointer'
-                      }`}
+              {isLockersLoading ? (
+                <div className="p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-500 text-center">
+                  Đang tải danh sách trạm Smart Locker...
+                </div>
+              ) : isLockersError ? (
+                <div className="p-2.5 rounded-xl border border-rose-200 bg-rose-50 text-xs text-rose-700 flex items-center justify-between gap-2">
+                  <span>Không thể tải danh sách trạm tủ.</span>
+                  <button
+                    type="button"
+                    onClick={() => refetchLockers()}
+                    className="px-2 py-1 rounded-lg bg-white border border-rose-200 text-rose-700 font-semibold hover:bg-rose-100 transition shrink-0"
                   >
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-1.5">
-                        <span className="font-bold text-slate-900 truncate">{l.name}</span>
-                        <span className="font-mono text-[10px] text-slate-500">({l.code})</span>
-                        {product.locker?.id === l.id && (
-                          <span className="px-1.5 py-0.2 rounded text-[9px] font-semibold bg-emerald-100 text-emerald-800">
-                            Gợi ý
+                    Thử lại
+                  </button>
+                </div>
+              ) : (
+                activeLockers?.map((l) => {
+                  const available = l.availableCompartments ?? 0;
+                  const total = l.totalCompartments ?? 0;
+                  const isFull = available === 0;
+                  const isSelected = preferredLockerId === l.id;
+
+                  return (
+                    <button
+                      key={l.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={isSelected}
+                      disabled={isFull}
+                      onClick={() => {
+                        if (!isFull) setPreferredLockerId(l.id);
+                      }}
+                      className={`w-full text-left p-2.5 rounded-xl border text-xs transition flex items-center justify-between gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 ${isFull
+                        ? 'opacity-50 cursor-not-allowed bg-slate-50 border-slate-200'
+                        : isSelected
+                          ? 'border-emerald-600 bg-emerald-50/60 ring-1 ring-emerald-600 cursor-pointer'
+                          : 'border-slate-200 hover:bg-slate-50 cursor-pointer'
+                        }`}
+                    >
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-1.5">
+                          <span className="font-bold text-slate-900 truncate">{l.name}</span>
+                          <span className="font-mono text-[10px] text-slate-500">({l.code})</span>
+                          {product.locker?.id === l.id && (
+                            <span className="px-1.5 py-0.2 rounded text-[9px] font-semibold bg-emerald-100 text-emerald-800">
+                              Gợi ý
+                            </span>
+                          )}
+                        </div>
+                        <div className="text-[10px] text-slate-500 flex items-center gap-1 truncate mt-0.5">
+                          <MapPin size={10} className="text-emerald-600 shrink-0" />
+                          <span className="truncate">{l.location}</span>
+                        </div>
+                      </div>
+
+                      <div className="shrink-0 text-right">
+                        {isFull ? (
+                          <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200">
+                            Hết ngăn
+                          </span>
+                        ) : (
+                          <span
+                            className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold border ${available <= 2
+                              ? 'bg-amber-50 text-amber-700 border-amber-200'
+                              : 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                              }`}
+                          >
+                            {available}/{total} trống
                           </span>
                         )}
                       </div>
-                      <div className="text-[10px] text-slate-500 flex items-center gap-1 truncate mt-0.5">
-                        <MapPin size={10} className="text-emerald-600 shrink-0" />
-                        <span className="truncate">{l.location}</span>
-                      </div>
-                    </div>
-
-                    <div className="shrink-0 text-right">
-                      {isFull ? (
-                        <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200">
-                          Hết ngăn
-                        </span>
-                      ) : (
-                        <span
-                          className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold border ${available <= 2
-                            ? 'bg-amber-50 text-amber-700 border-amber-200'
-                            : 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                            }`}
-                        >
-                          {available}/{total} trống
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
+                    </button>
+                  );
+                })
+              )}
             </div>
           </div>
 

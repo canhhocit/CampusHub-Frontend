@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { axiosInstance } from '../../api/axios';
+import { getMediaUrl } from '../../api/cloudinary';
 import type { UserManagementItem, AdminUserStatus } from '../../types/admin';
 import type { PageResponse } from '../../types/marketplace';
 import {
@@ -583,12 +584,12 @@ export const UserManagement = () => {
                 {selectedCccdUser.idCardFrontUrl ? (
                   <div className="relative rounded-xl border border-gray-200 overflow-hidden bg-gray-100 group">
                     <img
-                      src={selectedCccdUser.idCardFrontUrl}
+                      src={getMediaUrl(selectedCccdUser.idCardFrontUrl)}
                       alt="Mặt trước CCCD"
                       className="w-full h-48 object-cover"
                     />
                     <a
-                      href={selectedCccdUser.idCardFrontUrl}
+                      href={getMediaUrl(selectedCccdUser.idCardFrontUrl)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="absolute bottom-2 right-2 px-2.5 py-1 bg-black/70 text-white rounded-lg text-xs font-medium flex items-center gap-1 hover:bg-black transition"
@@ -610,12 +611,12 @@ export const UserManagement = () => {
                   </span>
                   <div className="relative rounded-xl border border-gray-200 overflow-hidden bg-gray-100 group">
                     <img
-                      src={selectedCccdUser.idCardBackUrl}
+                      src={getMediaUrl(selectedCccdUser.idCardBackUrl)}
                       alt="Mặt sau CCCD"
                       className="w-full h-48 object-cover"
                     />
                     <a
-                      href={selectedCccdUser.idCardBackUrl}
+                      href={getMediaUrl(selectedCccdUser.idCardBackUrl)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="absolute bottom-2 right-2 px-2.5 py-1 bg-black/70 text-white rounded-lg text-xs font-medium flex items-center gap-1 hover:bg-black transition"

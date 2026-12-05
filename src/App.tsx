@@ -12,6 +12,7 @@ import { ForgotPassword } from './pages/auth/ForgotPassword';
 import { ResetPassword } from './pages/auth/ResetPassword';
 import { MarketplaceList } from './pages/marketplace/MarketplaceList';
 import { AboutGuide } from './pages/AboutGuide';
+import { NotFound } from './pages/NotFound';
 import { UserLayout } from './components/UserLayout';
 import { AdminLayout } from './components/AdminLayout';
 
@@ -107,7 +108,7 @@ function App() {
               </Route>
 
               {/* Catch all */}
-              <Route path="*" element={<Navigate to="/" replace />} />
+              <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
         </ErrorBoundary>

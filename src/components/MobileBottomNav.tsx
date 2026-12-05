@@ -11,6 +11,11 @@ export const MobileBottomNav = () => {
 
   const pathname = location.pathname;
 
+  // Hide global bottom navigation on Product Detail pages so the sticky Buy/Rent CTA bar isn't overlapped on mobile
+  if (/^\/marketplace\/\d+$/.test(pathname)) {
+    return null;
+  }
+
   const isMarketplace = pathname === '/' || pathname === '/marketplace';
   const isBuying = pathname.startsWith('/orders/buying');
   const isWallet = pathname.startsWith('/wallet');

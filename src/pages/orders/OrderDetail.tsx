@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { axiosInstance } from '../../api/axios';
+import { getMediaUrl } from '../../api/cloudinary';
 import { useAuth } from '../../contexts/AuthContext';
 import type { OrderDetail as OrderDetailType, OrderStatus, PaymentResponse } from '../../types/order';
 import {
@@ -655,7 +656,7 @@ export const OrderDetail = () => {
               <div className="flex gap-4 items-center">
                 {order.productImageUrl ? (
                   <img
-                    src={order.productImageUrl}
+                    src={getMediaUrl(order.productImageUrl)}
                     alt={order.productTitle}
                     className="w-20 h-20 object-cover rounded-xl border border-slate-200 shrink-0"
                   />

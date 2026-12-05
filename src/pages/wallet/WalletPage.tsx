@@ -92,7 +92,7 @@ export const WalletPage = () => {
     queryKey: ['wallet-payout-requests', payoutPage],
     queryFn: () =>
       axiosInstance
-        .get(`/api/v1/wallet/payout-requests?page=${payoutPage}&size=10`)
+        .get(`/api/v1/wallet/withdrawals?page=${payoutPage}&size=10`)
         .then((res) => res.data),
   });
 

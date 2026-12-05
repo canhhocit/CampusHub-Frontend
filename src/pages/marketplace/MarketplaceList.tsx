@@ -16,6 +16,7 @@ import { ProductCard } from '../../components/ProductCard';
 import { ProductCardSkeleton } from '../../components/common/Skeleton';
 import { EmptyState } from '../../components/common/EmptyState';
 import { SavedSearchPanel } from '../../components/SavedSearchPanel';
+import { getCategoryLabel } from '../../utils/categoryLabel';
 
 export const MarketplaceList = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -317,7 +318,7 @@ export const MarketplaceList = () => {
                         : 'border-transparent text-slate-600 hover:text-primary hover:border-slate-300'
                     }`}
                   >
-                    {cat.name}
+                    {getCategoryLabel(cat)}
                   </button>
                 );
               })}
@@ -585,7 +586,7 @@ export const MarketplaceList = () => {
                 )}
                 {activeCategory && (
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-slate-200 text-slate-700 font-medium">
-                    {activeCategory.name}
+                    {getCategoryLabel(activeCategory)}
                     <button type="button" onClick={() => handleCategorySelect('')} className="text-slate-400 hover:text-rose-600">
                       <X size={12} />
                     </button>

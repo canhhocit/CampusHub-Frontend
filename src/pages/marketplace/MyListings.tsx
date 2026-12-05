@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { axiosInstance } from '../../api/axios';
+import { getMediaUrl } from '../../api/cloudinary';
+import { getCategoryLabel } from '../../utils/categoryLabel';
 import type { PageResponse, Product, ProductStatus } from '../../types/marketplace';
 import { useSearchParams, Link } from 'react-router-dom';
 import {
@@ -281,7 +283,7 @@ export const MyListings = () => {
                           {p.imageUrl ? (
                             <img
                               className="h-12 w-12 rounded-xl object-cover border border-slate-200 shrink-0"
-                              src={p.imageUrl}
+                              src={getMediaUrl(p.imageUrl)}
                               alt={p.title}
                             />
                           ) : (
@@ -297,7 +299,7 @@ export const MyListings = () => {
                               {p.title}
                             </Link>
                             <span className="text-[11px] text-slate-500">
-                              {p.category?.name || 'Khác'}
+                              {getCategoryLabel(p.category)}
                             </span>
                           </div>
                         </div>

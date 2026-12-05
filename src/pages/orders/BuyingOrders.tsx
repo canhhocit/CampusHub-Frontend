@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { axiosInstance } from '../../api/axios';
+import { getMediaUrl } from '../../api/cloudinary';
 import type { Order, OrderStatus } from '../../types/order';
 import type { PageResponse } from '../../types/marketplace';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -138,10 +139,15 @@ export const BuyingOrders = () => {
   const rawOrders = pageData?.content || [];
   const filteredOrders = rawOrders.filter((o) => {
     if (filterGroup === 'ACTIVE') {
-      return o.status === 'PENDING_SELLER' || o.status === 'AWAITING_DEPOSIT';
+      return (
+        o.status === 'PENDING_SELLER' ||
+        o.status === 'AWAITING_DEPOSIT' ||
+        o.status === 'RENTING' ||
+        o.status === 'AWAITING_RETURN_DEPOSIT'
+      );
     }
     if (filterGroup === 'READY') {
-      return o.status === 'READY_FOR_PICKUP';
+      return o.status === 'READY_FOR_PICKUP' || o.status === 'READY_FOR_RETURN_PICKUP';
     }
     if (filterGroup === 'DONE') {
       return o.status === 'COMPLETED' || o.status === 'CANCELLED' || o.status === 'REJECTED' || o.status === 'EXPIRED';
@@ -308,7 +314,7 @@ export const BuyingOrders = () => {
                     <div className="md:col-span-5 flex items-center gap-3.5">
                       {order.productImageUrl ? (
                         <img
-                          src={order.productImageUrl}
+                          src={getMediaUrl(order.productImageUrl)}
                           alt={order.productTitle}
                           className="w-16 h-16 object-cover rounded-xl border border-slate-200 shrink-0"
                         />
@@ -328,7 +334,11 @@ export const BuyingOrders = () => {
                           Người bán: <span className="font-medium text-slate-700">{order.sellerFullName}</span> (@{order.sellerUsername})
                         </p>
                         <p className="text-sm font-bold text-slate-900 mt-1">
-                          {formatPrice(order.priceSnapshot)}
+                          {formatPrice(
+                            order.orderType === 'RENTAL' && order.totalAmount != null
+                              ? order.totalAmount
+                              : order.priceSnapshot
+                          )}
                         </p>
                       </div>
                     </div>

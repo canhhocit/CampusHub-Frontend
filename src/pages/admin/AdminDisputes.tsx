@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { axiosInstance } from '../../api/axios';
+import { getMediaUrl } from '../../api/cloudinary';
 import type { DisputeResponse, DisputeStatus, DisputeReason } from '../../types/dispute';
 import type { PageResponse } from '../../types/marketplace';
 import {
@@ -30,7 +31,7 @@ export const AdminDisputes = () => {
 
   const releaseCompartmentMutation = useMutation({
     mutationFn: ({ lockerId, compartmentId }: { lockerId: number; compartmentId: number }) =>
-      axiosInstance.patch(`/api/v1/admin/lockers/${lockerId}/compartments/${compartmentId}/status`, {
+      axiosInstance.patch(`/api/v1/lockers/${lockerId}/compartments/${compartmentId}/status`, {
         status: 'AVAILABLE',
       }),
     onSuccess: () => {
@@ -307,11 +308,11 @@ export const AdminDisputes = () => {
                       <td className="px-4 py-3.5">
                         {dispute.proofImageUrl ? (
                           <button
-                            onClick={() => setPreviewImage(dispute.proofImageUrl!)}
+                            onClick={() => setPreviewImage(getMediaUrl(dispute.proofImageUrl))}
                             className="relative group block w-14 h-14 rounded-md overflow-hidden border border-slate-200 hover:border-emerald-500 transition"
                           >
                             <img
-                              src={dispute.proofImageUrl}
+                              src={getMediaUrl(dispute.proofImageUrl)}
                               alt="Bằng chứng"
                               className="w-full h-full object-cover"
                             />

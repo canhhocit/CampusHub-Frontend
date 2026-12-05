@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import type { Product } from '../types/marketplace';
 import { ImageOff, ShieldCheck, MapPin } from 'lucide-react';
+import { getCategoryLabel } from '../utils/categoryLabel';
 
 interface ProductCardProps {
   product: Product;
@@ -95,7 +96,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
             {product.category?.name && (
               <>
                 <span className="text-slate-300">·</span>
-                <span className="max-w-[120px] truncate text-slate-500">{product.category.name}</span>
+                <span className="max-w-[120px] truncate text-slate-500">{getCategoryLabel(product.category)}</span>
               </>
             )}
           </div>

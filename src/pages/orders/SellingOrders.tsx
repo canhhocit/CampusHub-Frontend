@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { axiosInstance } from '../../api/axios';
+import { getMediaUrl } from '../../api/cloudinary';
 import type { Order, OrderStatus } from '../../types/order';
 import type { PageResponse } from '../../types/marketplace';
 import type { Locker } from '../../types/locker';
@@ -17,11 +18,11 @@ import {
   ImageOff,
   ArrowRight,
   Plus,
-  X,
   Radio,
 } from 'lucide-react';
 import { UserNavTabs } from '../../components/UserNavTabs';
 import { ConfirmDialog } from '../../components/common/ConfirmDialog';
+import { Modal } from '../../components/common/Modal';
 
 const statusConfig: Record<
   OrderStatus,
@@ -135,7 +136,12 @@ export const SellingOrders = () => {
   });
 
   // Fetch active lockers for selection
-  const { data: activeLockers } = useQuery<Locker[]>({
+  const {
+    data: activeLockers,
+    isLoading: isLockersLoading,
+    isError: isLockersError,
+    refetch: refetchLockers,
+  } = useQuery<Locker[]>({
     queryKey: ['active-lockers-dropdown'],
     queryFn: () =>
       axiosInstance
@@ -213,12 +219,16 @@ export const SellingOrders = () => {
       return pageData.content.filter((o) => o.status === 'PENDING_SELLER');
     }
     if (filterGroup === 'DEPOSIT') {
-      return pageData.content.filter((o) => o.status === 'AWAITING_DEPOSIT');
+      return pageData.content.filter(
+        (o) => o.status === 'AWAITING_DEPOSIT' || o.status === 'AWAITING_RETURN_DEPOSIT'
+      );
     }
     if (filterGroup === 'DONE') {
       return pageData.content.filter(
         (o) =>
           o.status === 'READY_FOR_PICKUP' ||
+          o.status === 'RENTING' ||
+          o.status === 'READY_FOR_RETURN_PICKUP' ||
           o.status === 'COMPLETED' ||
           o.status === 'CANCELLED' ||
           o.status === 'REJECTED' ||
@@ -383,7 +393,7 @@ export const SellingOrders = () => {
                     <div className="md:col-span-5 flex items-center gap-3.5">
                       {order.productImageUrl ? (
                         <img
-                          src={order.productImageUrl}
+                          src={getMediaUrl(order.productImageUrl)}
                           alt={order.productTitle}
                           className="w-16 h-16 object-cover rounded-xl border border-slate-200 shrink-0"
                         />
@@ -403,7 +413,11 @@ export const SellingOrders = () => {
                           Người mua: <span className="font-medium text-slate-700">{order.buyerFullName}</span> (@{order.buyerUsername})
                         </p>
                         <p className="text-sm font-bold text-slate-900 mt-1">
-                          {formatPrice(order.priceSnapshot)}
+                          {formatPrice(
+                            order.orderType === 'RENTAL' && order.totalAmount != null
+                              ? order.totalAmount
+                              : order.priceSnapshot
+                          )}
                         </p>
                       </div>
                     </div>
@@ -508,20 +522,15 @@ export const SellingOrders = () => {
         )}
 
         {/* Modal: Accept Order */}
-        {acceptModalOrder && (
-          <div className="fixed inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-            <div className="bg-white rounded-lg max-w-lg w-full p-6 shadow-2xl border border-slate-200 animate-in fade-in max-h-[90vh] overflow-y-auto">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-                <h3 className="text-base font-extrabold text-slate-900">Chấp nhận đơn hàng</h3>
-                <button
-                  onClick={() => setAcceptModalOrder(null)}
-                  className="text-slate-400 hover:text-slate-600"
-                >
-                  <X size={18} />
-                </button>
-              </div>
-
-              <p className="text-xs text-slate-600 my-4 leading-relaxed">
+        <Modal
+          isOpen={!!acceptModalOrder}
+          onClose={() => setAcceptModalOrder(null)}
+          title="Chấp nhận đơn hàng"
+          maxWidth="lg"
+        >
+          {acceptModalOrder && (
+            <div>
+              <p className="text-xs text-slate-600 mb-4 leading-relaxed">
                 Bạn đang xác nhận đơn cho sản phẩm:{' '}
                 <strong className="text-slate-900">{acceptModalOrder.productTitle}</strong>.
                 Hệ thống sẽ giữ ngăn tủ sẵn sàng để bạn đến gửi hàng.
@@ -533,15 +542,22 @@ export const SellingOrders = () => {
                     Chọn trạm tủ gửi hàng
                   </label>
                   <span className="text-[11px] text-slate-500">
-                    {activeLockers?.length || 0} trạm đang hoạt động
+                    {isLockersLoading
+                      ? 'Đang tải trạm tủ...'
+                      : isLockersError
+                        ? 'Lỗi tải trạm tủ'
+                        : `${activeLockers?.length || 0} trạm đang hoạt động`}
                   </span>
                 </div>
 
-                <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
+                <div role="radiogroup" aria-label="Chọn trạm tủ gửi hàng" className="space-y-2 max-h-56 overflow-y-auto pr-1">
                   {/* Default Auto Option */}
-                  <div
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={selectedLockerId === ''}
                     onClick={() => setSelectedLockerId('')}
-                    className={`p-3 rounded-xl border text-xs cursor-pointer transition flex items-center justify-between ${
+                    className={`w-full text-left p-3 rounded-xl border text-xs cursor-pointer transition flex items-center justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 ${
                       selectedLockerId === ''
                         ? 'border-emerald-600 bg-emerald-50/60 ring-1 ring-emerald-600'
                         : 'border-slate-200 hover:bg-slate-50'
@@ -556,58 +572,78 @@ export const SellingOrders = () => {
                     <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 shrink-0">
                       Khuyến nghị
                     </span>
-                  </div>
+                  </button>
 
-                  {/* Explicit Locker Station Cards */}
-                  {activeLockers?.map((l) => {
-                    const available = l.availableCompartments ?? 0;
-                    const total = l.totalCompartments ?? 0;
-                    const isFull = available === 0;
-                    const isSelected = selectedLockerId === l.id;
-
-                    return (
-                      <div
-                        key={l.id}
-                        onClick={() => {
-                          if (!isFull) setSelectedLockerId(l.id);
-                        }}
-                        className={`p-3 rounded-xl border text-xs transition flex items-center justify-between gap-3 ${
-                          isFull
-                            ? 'opacity-50 cursor-not-allowed bg-slate-50 border-slate-200'
-                            : isSelected
-                            ? 'border-emerald-600 bg-emerald-50/60 ring-1 ring-emerald-600 cursor-pointer'
-                            : 'border-slate-200 hover:bg-slate-50 cursor-pointer'
-                        }`}
+                  {isLockersLoading ? (
+                    <div className="p-3 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-500 text-center">
+                      Đang tải danh sách trạm Smart Locker...
+                    </div>
+                  ) : isLockersError ? (
+                    <div className="p-3 rounded-xl border border-rose-200 bg-rose-50 text-xs text-rose-700 flex items-center justify-between gap-2">
+                      <span>Không thể tải danh sách trạm tủ.</span>
+                      <button
+                        type="button"
+                        onClick={() => refetchLockers()}
+                        className="px-2.5 py-1 rounded-lg bg-white border border-rose-200 text-rose-700 font-semibold hover:bg-rose-100 transition shrink-0"
                       >
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-center gap-1.5">
-                            <span className="font-bold text-slate-900 truncate">{l.name}</span>
-                            <span className="font-mono text-[10px] text-slate-500">({l.code})</span>
-                          </div>
-                          <div className="text-[11px] text-slate-500 flex items-center gap-1 mt-0.5 truncate">
-                            <MapPin size={11} className="text-emerald-600 shrink-0" />
-                            <span className="truncate">{l.location}</span>
-                          </div>
-                        </div>
+                        Thử lại
+                      </button>
+                    </div>
+                  ) : (
+                    activeLockers?.map((l) => {
+                      const available = l.availableCompartments ?? 0;
+                      const total = l.totalCompartments ?? 0;
+                      const isFull = available === 0;
+                      const isSelected = selectedLockerId === l.id;
 
-                        <div className="shrink-0 text-right">
-                          {isFull ? (
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200">
-                              Hết ngăn (0/{total})
-                            </span>
-                          ) : (
-                            <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
-                              available <= 2
-                                ? 'bg-amber-50 text-amber-700 border-amber-200'
-                                : 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                            }`}>
-                              {available}/{total} ngăn trống
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                    );
-                  })}
+                      return (
+                        <button
+                          key={l.id}
+                          type="button"
+                          role="radio"
+                          aria-checked={isSelected}
+                          disabled={isFull}
+                          onClick={() => {
+                            if (!isFull) setSelectedLockerId(l.id);
+                          }}
+                          className={`w-full text-left p-3 rounded-xl border text-xs transition flex items-center justify-between gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 ${
+                            isFull
+                              ? 'opacity-50 cursor-not-allowed bg-slate-50 border-slate-200'
+                              : isSelected
+                              ? 'border-emerald-600 bg-emerald-50/60 ring-1 ring-emerald-600 cursor-pointer'
+                              : 'border-slate-200 hover:bg-slate-50 cursor-pointer'
+                          }`}
+                        >
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center gap-1.5">
+                              <span className="font-bold text-slate-900 truncate">{l.name}</span>
+                              <span className="font-mono text-[10px] text-slate-500">({l.code})</span>
+                            </div>
+                            <div className="text-[11px] text-slate-500 flex items-center gap-1 mt-0.5 truncate">
+                              <MapPin size={11} className="text-emerald-600 shrink-0" />
+                              <span className="truncate">{l.location}</span>
+                            </div>
+                          </div>
+
+                          <div className="shrink-0 text-right">
+                            {isFull ? (
+                              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200">
+                                Hết ngăn (0/{total})
+                              </span>
+                            ) : (
+                              <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+                                available <= 2
+                                  ? 'bg-amber-50 text-amber-700 border-amber-200'
+                                  : 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                              }`}>
+                                {available}/{total} ngăn trống
+                              </span>
+                            )}
+                          </div>
+                        </button>
+                      );
+                    })
+                  )}
                 </div>
 
                 <p className="text-[11px] text-slate-400">
@@ -619,12 +655,14 @@ export const SellingOrders = () => {
 
               <div className="flex justify-end gap-2.5">
                 <button
+                  type="button"
                   onClick={() => setAcceptModalOrder(null)}
                   className="px-4 py-2 bg-slate-100 hover:bg-slate-200 rounded-xl text-xs font-medium text-slate-700 transition"
                 >
                   Hủy
                 </button>
                 <button
+                  type="button"
                   disabled={acceptMutation.isPending}
                   onClick={() =>
                     acceptMutation.mutate({
@@ -638,30 +676,28 @@ export const SellingOrders = () => {
                 </button>
               </div>
             </div>
-          </div>
-        )}
+          )}
+        </Modal>
 
         {/* Modal: Reject Order */}
-        {rejectModalOrder && (
-          <div className="fixed inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-            <div className="bg-white rounded-lg max-w-md w-full p-6 shadow-2xl border border-slate-200 animate-in fade-in max-h-[90vh] overflow-y-auto">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-                <h3 className="text-base font-extrabold text-slate-900">Từ chối đơn hàng</h3>
-                <button
-                  onClick={() => setRejectModalOrder(null)}
-                  className="text-slate-400 hover:text-slate-600"
-                >
-                  <X size={18} />
-                </button>
-              </div>
-
-              <p className="text-xs text-slate-600 my-4 leading-relaxed">
+        <Modal
+          isOpen={!!rejectModalOrder}
+          onClose={() => setRejectModalOrder(null)}
+          title="Từ chối đơn hàng"
+          maxWidth="md"
+        >
+          {rejectModalOrder && (
+            <div>
+              <p className="text-xs text-slate-600 mb-4 leading-relaxed">
                 Vui lòng cung cấp lý do bạn không thể bàn giao món đồ này cho người mua:
               </p>
 
               <div className="mb-6 space-y-1">
-                <label className="text-xs font-bold text-slate-700 block">Lý do từ chối</label>
+                <label htmlFor="reject-order-reason" className="text-xs font-bold text-slate-700 block">
+                  Lý do từ chối
+                </label>
                 <textarea
+                  id="reject-order-reason"
                   rows={3}
                   value={rejectReason}
                   onChange={(e) => setRejectReason(e.target.value)}
@@ -672,12 +708,14 @@ export const SellingOrders = () => {
 
               <div className="flex justify-end gap-2.5">
                 <button
+                  type="button"
                   onClick={() => setRejectModalOrder(null)}
                   className="px-4 py-2 border border-slate-300 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-50"
                 >
                   Hủy
                 </button>
                 <button
+                  type="button"
                   disabled={rejectMutation.isPending}
                   onClick={() =>
                     rejectMutation.mutate({
@@ -691,28 +729,26 @@ export const SellingOrders = () => {
                 </button>
               </div>
             </div>
-          </div>
-        )}
+          )}
+        </Modal>
 
         {/* Modal: Smart Locker Deposit Simulator */}
-        {depositModalOrder && (
-          <div className="fixed inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-            <div className="bg-white rounded-lg max-w-md w-full p-6 shadow-2xl border border-slate-200 animate-in fade-in max-h-[90vh] overflow-y-auto">
+        <Modal
+          isOpen={!!depositModalOrder}
+          onClose={() => setDepositModalOrder(null)}
+          title="Bàn giao Smart Locker IoT"
+          description="Mô phỏng thao tác đặt đồ vào ngăn tủ vật lý"
+          maxWidth="md"
+        >
+          {depositModalOrder && (
+            <div>
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-12 rounded-lg bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-700">
-                  <Radio size={24} />
+                <div className="w-11 h-11 rounded-lg bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-700 shrink-0">
+                  <Radio size={22} />
                 </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <h3 className="text-base font-extrabold text-slate-900">
-                      Bàn giao Smart Locker IoT
-                    </h3>
-                    <span className="px-2 py-0.5 text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200 rounded-md">
-                      MÔ PHỎNG
-                    </span>
-                  </div>
-                  <p className="text-xs text-slate-500">Mô phỏng thao tác đặt đồ vào ngăn tủ vật lý</p>
-                </div>
+                <span className="px-2 py-0.5 text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200 rounded-md">
+                  MÔ PHỎNG
+                </span>
               </div>
 
               <div className="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2 mb-4 text-xs">
@@ -746,12 +782,14 @@ export const SellingOrders = () => {
 
               <div className="flex justify-end gap-2.5">
                 <button
+                  type="button"
                   onClick={() => setDepositModalOrder(null)}
                   className="px-4 py-2 bg-slate-100 hover:bg-slate-200 rounded-xl text-xs font-medium text-slate-700 transition"
                 >
                   Hủy
                 </button>
                 <button
+                  type="button"
                   disabled={depositMutation.isPending}
                   onClick={() => depositMutation.mutate(depositModalOrder.id)}
                   className="px-5 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-medium disabled:opacity-50 transition flex items-center gap-1.5 shadow-2xs"
@@ -766,8 +804,8 @@ export const SellingOrders = () => {
                 </button>
               </div>
             </div>
-          </div>
-        )}
+          )}
+        </Modal>
 
         {/* Accessible Notice Dialog */}
         <ConfirmDialog
