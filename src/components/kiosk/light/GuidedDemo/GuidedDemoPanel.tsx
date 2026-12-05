@@ -1,4 +1,4 @@
-import type { ScenarioId } from '../../../types/locker/simulation';
+import type { ScenarioId } from '../../../../types/locker/simulation';
 import { scenarioLabel, colors } from './tokens';
 import type { useGuidedDemo } from './useGuidedDemo';
 

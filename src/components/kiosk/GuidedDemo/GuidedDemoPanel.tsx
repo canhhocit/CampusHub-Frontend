@@ -1,6 +1,6 @@
-import type { ScenarioId } from '../../types/locker/simulation';
-import { scenarioLabel } from '../../features/locker-simulation/demoState';
-import type { useGuidedDemo } from '../../features/locker-simulation/guidedDemo/useGuidedDemo';
+import type { ScenarioId } from '../../../types/locker/simulation';
+import { scenarioLabel } from '../../../features/locker-simulation/demoState';
+import type { useGuidedDemo } from '../../../features/locker-simulation/guidedDemo/useGuidedDemo';
 
 type GuidedDemoState = ReturnType<typeof useGuidedDemo>;
 

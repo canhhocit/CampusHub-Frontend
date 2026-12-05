@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import type { ScenarioId } from '../../../types/locker/simulation';
-import { guidedScenarios, type GuideContext } from './guidedDemoConfig';
+import type { ScenarioId } from '../../../../types/locker/simulation';
+import { guidedScenarios, type GuideContext, type GuideStep } from './guidedDemoConfig';
 
 export const useGuidedDemo = (scenario: ScenarioId, context: Omit<GuideContext, 'sensorFaultObserved'>) => {
-  const steps = guidedScenarios[scenario];
+  const steps = (guidedScenarios as Record<ScenarioId, GuideStep[]>)[scenario];
   const [active, setActive] = useState(false);
   const [index, setIndex] = useState(0);
   const [sensorFaultObserved, setSensorFaultObserved] = useState(false);
