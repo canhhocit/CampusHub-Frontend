@@ -1,15 +1,12 @@
 name: Deploy Frontend
 
 on:
-  push:
+  workflow_run:
+    workflows: ["CampusHub Frontend CI"]
+    types:
+      - completed
     branches: [main]
-    paths:
-      - 'src/**'
-      - 'public/**'
-      - 'index.html'
-      - 'package.json'
-      - 'vite.config.ts'
-      - 'tailwind.config.js'
+  workflow_dispatch:
 
 concurrency:
   group: deploy-frontend
@@ -18,31 +15,44 @@ concurrency:
 jobs:
   deploy:
     name: Build & Deploy on Server
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
     runs-on: [self-hosted, linux, x64]
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
       - name: Pull latest code
         run: |
           cd /opt/campushub
-          git -C CampusHub-Frontend pull origin main
+          git -C CampusHub-Frontend fetch origin main
+          git -C CampusHub-Frontend checkout -f main
+          git -C CampusHub-Frontend reset --hard origin/main
 
       - name: Build frontend
         env:
-          VITE_API_BASE_URL: https://campushub.taila64513.ts.net/api
+          VITE_API_BASE_URL: https://campushub.taila64513.ts.net
           VITE_GOOGLE_CLIENT_ID: ${{ secrets.VITE_GOOGLE_CLIENT_ID }}
         run: |
-          cd /opt/campushub/CampusHub-Frontend
-          npm ci
-          npm run build
+          docker run --rm \
+            -u "$(id -u):$(id -g)" \
+            -e HOME=/tmp \
+            -e VITE_API_BASE_URL \
+            -e VITE_GOOGLE_CLIENT_ID \
+            -v /opt/campushub/CampusHub-Frontend:/app \
+            -w /app \
+            node:22-alpine \
+            sh -c "npm ci --no-audit --no-fund && npm run build"
 
-      - name: Copy dist into nginx volume
+      - name: Copy dist into nginx volume & reload
         run: |
           docker run --rm \
             -v /opt/campushub/CampusHub-Frontend/dist:/src:ro \
             -v campushub_frontend_dist:/dst \
             alpine sh -c "rm -rf /dst/* && cp -r /src/. /dst/"
           docker compose -f /opt/campushub/docker-compose.yml exec -T nginx nginx -s reload
-          echo "Frontend deployed"
+
+      - name: Health check
+        run: |
+          curl -sf http://localhost/nginx-health | grep -qi "ok"
+          curl -sf -o /dev/null http://localhost/
+          echo "Frontend deployed & healthy"
