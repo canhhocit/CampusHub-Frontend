@@ -6,12 +6,19 @@ import { colors } from './tokens';
 
 interface SmartLockerHeaderProps {
   mode: SimMode;
+  compartmentCount: number;
   soundEnabled: boolean;
   onModeChange: (mode: SimMode) => void;
   onToggleSound: () => void;
 }
 
-export const SmartLockerHeader = ({ mode, soundEnabled, onModeChange, onToggleSound }: SmartLockerHeaderProps) => (
+export const SmartLockerHeader = ({
+  mode,
+  compartmentCount,
+  soundEnabled,
+  onModeChange,
+  onToggleSound,
+}: SmartLockerHeaderProps) => (
   <header className="sticky top-0 z-40 border-b bg-white">
     <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
       <div className="flex items-center gap-3">
@@ -26,7 +33,11 @@ export const SmartLockerHeader = ({ mode, soundEnabled, onModeChange, onToggleSo
         <BrandMark size="sm" tone="dark" />
         <div>
           <h1 className="text-base font-semibold text-slate-900">Tủ thông minh</h1>
-          <p className="text-sm text-slate-500">Bản sao vận hành 12 ngăn</p>
+          <p className="text-sm text-slate-500">
+            {mode === 'DEMO'
+              ? `Bản sao vận hành ${compartmentCount} ngăn`
+              : `Dữ liệu thật · ${compartmentCount} ngăn`}
+          </p>
         </div>
       </div>
 
@@ -55,7 +66,7 @@ export const SmartLockerHeader = ({ mode, soundEnabled, onModeChange, onToggleSo
               mode === 'LIVE' ? 'bg-slate-900 text-white' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            Backend
+            Dữ liệu thật
           </button>
         </div>
         <button

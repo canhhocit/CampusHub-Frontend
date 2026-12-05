@@ -60,6 +60,7 @@ export const SmartLockerSimulator = () => {
     <div className="min-h-screen bg-slate-50 font-sans">
       <SmartLockerHeader
         mode={sim.simMode}
+        compartmentCount={counts.total}
         soundEnabled={sim.soundEnabled}
         onModeChange={sim.handleSwitchMode}
         onToggleSound={() => sim.setSoundEnabled((value) => !value)}
@@ -69,7 +70,7 @@ export const SmartLockerSimulator = () => {
           <SmartLockerOverview
             stationName={stationName}
             location={stationLocation}
-            modeLabel={sim.simMode === 'DEMO' ? 'Mô phỏng' : 'Backend'}
+            modeLabel={sim.simMode === 'DEMO' ? 'Mô phỏng' : 'Dữ liệu thật'}
             items={[
               { label: 'Tổng ngăn', value: counts.total },
               { label: 'Trống', value: counts.available },
