@@ -1,6 +1,6 @@
-# CampusHub Frontend (Web & PWA)
+# CampusHub Frontend — System Architecture
 
-> Giao diện Web và Progressive Web App (PWA) cho nền tảng mua bán, cho thuê đồ dùng sinh viên P2P tích hợp thanh toán PayOS QR, định danh eKYC và bàn giao qua Smart Locker 24/7.
+> **React 19 + TypeScript + Vite PWA** client providing the student P2P marketplace, escrow order tracking, eKYC capture flow, admin governance console, and Smart Locker Digital Twin / Kiosk interfaces.
 
 [![CampusHub Frontend CI](https://github.com/canhhocit/CampusHub-Frontend/actions/workflows/ci.yml/badge.svg)](https://github.com/canhhocit/CampusHub-Frontend/actions/workflows/ci.yml)
 [![React](https://img.shields.io/badge/React-19-61dafb.svg)](https://react.dev/)
@@ -8,159 +8,93 @@
 [![Vite](https://img.shields.io/badge/Vite-8.3-646cff.svg)](https://vite.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-v4-38bdf8.svg)](https://tailwindcss.com/)
 
-**Hệ sinh thái CampusHub:** **CampusHub-Frontend** | [CampusHub-Backend](https://github.com/canhhocit/CampusHub-Backend) | [CampusHub-OCR](https://github.com/canhhocit/CampusHub-OCR)
+**CampusHub Ecosystem:** **CampusHub-Frontend** · [CampusHub-Backend](https://github.com/canhhocit/CampusHub-Backend) · [CampusHub-OCR](https://github.com/canhhocit/CampusHub-OCR)
 
 ---
 
-## Mục lục
+## 1. System Context & Runtime Delivery
 
-- [Tổng quan](#tổng-quan)
-- [Tính năng chính](#tính-năng-chính)
-- [Tech Stack](#tech-stack)
-- [Cấu trúc thư mục & Tuyến trang](#cấu-trúc-thư-mục--tuyến-trang)
-- [Cài đặt và chạy cục bộ](#cài-đặt-và-chạy-cục-bộ)
-- [Progressive Web App (PWA)](#progressive-web-app-pwa)
-- [Kiểm thử, Linter và CI](#kiểm-thử-linter-và-ci)
-- [Lưu ý mô phỏng Smart Locker](#lưu-ý-mô-phỏng-smart-locker)
+`CampusHub-Frontend` is compiled into static SPA/PWA assets and served directly by **Nginx** from a shared Docker volume (`campushub_frontend_dist`). It holds **no server secrets** (Cloudinary, PayOS, and OCR credentials stay exclusively on `CampusHub-Backend`).
 
----
-
-## Tổng quan
-
-**CampusHub Frontend** là ứng dụng đơn trang (SPA) hỗ trợ cài đặt như ứng dụng gốc trên di động/desktop (**PWA**). Ứng dụng kết nối trực tiếp tới `CampusHub-Backend` qua REST API với cơ chế tự động làm mới JWT Access Token khi hết hạn và lazy-loading theo từng nhóm trang để tối ưu tốc độ tải trên mạng di động.
+```mermaid
+flowchart LR
+    USER["Student / Admin<br/>Desktop & Mobile PWA"] -->|HTTPS| EDGE["Tailscale Funnel"]
+    EDGE -->|HTTP :80| NGINX["Nginx 1.27 Alpine"]
+    NGINX -->|"/* (SPA fallback + immutable assets)"| DIST[("Volume: frontend_dist<br/>HTML / JS / CSS / SW")]
+    NGINX -->|"/api/*"| BE["CampusHub-Backend (:8080)"]
+    USER -.->|"OAuth Popup (Public Web Client ID)"| GIS["Google Identity Services"]
+```
 
 ---
 
-## Tính năng chính
+## 2. Frontend Architecture & Module Boundaries
 
-### Sinh viên (Buyer / Seller)
-- **Marketplace mua bán & cho thuê:** Tìm kiếm, lọc theo danh mục, khoảng giá, hình thức giao dịch (Mua / Thuê theo ngày), phương thức bàn giao (Smart Locker / Gặp trực tiếp) và bản đồ vị trí tủ đồ (Leaflet).
-- **Quản lý tin đăng & Lưu sản phẩm:** Đăng tin mới (`/marketplace/new`), chỉnh sửa (`/marketplace/edit/:id`), tải đa ảnh/video qua API upload an toàn của Backend, và đánh dấu lưu sản phẩm với hiệu ứng phản hồi mượt trên cả Web & PWA.
-- **Định danh sinh viên eKYC (`/verify-identity`):**
-  - Quét nhanh mã QR trên CCCD (client-side `jsqr`) hoặc chụp ảnh mặt trước/sau.
-  - Hướng dẫn quay đầu kiểm tra thực thể sống (Active Liveness + Passive Anti-Spoofing) qua webcam trước khi gửi về Backend đối soát với `CampusHub-OCR`.
-- **Đơn hàng, Thanh toán PayOS & Đánh giá:**
-  - Theo dõi đơn mua (`/orders/buying`), đơn bán (`/orders/selling`) và chi tiết từng bước (`/orders/:id`).
-  - Quét mã QR PayOS để thanh toán trực tiếp, theo dõi trạng thái giải ngân và gửi khiếu nại/đánh giá khi phát sinh sự cố.
-- **Ví cá nhân (`/wallet`) & Hồ sơ (`/profile`):**
-  - Xem số dư khả dụng, lịch sử biến động, liên kết tài khoản ngân hàng và gửi yêu cầu rút tiền.
-
-### Kiosk Tủ đồ (`/kiosk`)
-- Giao diện độc lập mô phỏng màn hình cảm ứng tại trạm Smart Locker để người bán gửi hàng và người mua nhập mã PIN 6 chữ số nhận đồ.
-
-### Quản trị viên (`/admin/*`)
-- **Dashboard (`/admin/dashboard`):** Theo dõi doanh thu phí sàn, tăng trưởng người dùng và đơn hàng.
-- **Quản lý người dùng & Duyệt eKYC (`/admin/users`):** Xem hồ sơ CCCD, khóa/mở tài khoản.
-- **Quản lý Smart Locker (`/admin/lockers`):** Tạo trạm tủ mới, cấu hình tọa độ bản đồ, giám sát trạng thái từng ngăn tủ (`AVAILABLE`, `OCCUPIED`, `MAINTENANCE`).
-- **Xử lý rút tiền & Khiếu nại (`/admin/payouts`, `/admin/disputes`):** Phê duyệt lệnh chi và giải quyết tranh chấp.
-- **Nhật ký hệ thống (`/admin/audit`):** Truy vết sự kiện bảo mật và giao dịch.
-
----
-
-## Tech Stack
-
-| Thành phần | Công nghệ / Thư viện | Phiên bản |
-|---|---|---|
-| Core UI | React + TypeScript | React `19.2`, TypeScript `~6.0` |
-| Build & PWA | Vite + `vite-plugin-pwa` (Workbox) | Vite `8.3`, `vite-plugin-pwa` `2.0` |
-| Styling | Tailwind CSS + PostCSS + Lucide React | Tailwind `v4.3` |
-| Data Fetching | TanStack React Query + Axios | React Query `5.104`, Axios `1.20` |
-| Routing | React Router DOM | `7.18` |
-| Form & Validation | React Hook Form + Zod | RHF `7.89`, Zod `4.6` |
-| Tiện ích chuyên biệt | `leaflet` (bản đồ tủ), `jsqr` (quét QR CCCD) | `leaflet` `1.9.4`, `jsqr` `1.4.0` |
-| Chất lượng mã & Test | Oxlint + Node.js Native Test Runner | `oxlint` `1.81` |
-
----
-
-## Cấu trúc thư mục & Tuyến trang
+The application separates **server state**, **authentication/session state**, **domain features**, and **reusable UI primitives**:
 
 ```text
-CampusHub-Frontend/
-├── .github/workflows/ci.yml        # CI: oxlint + node tests + vite build
-├── .env.example                    # VITE_API_BASE_URL
-├── vite.config.ts                  # Cấu hình Vite + Manifest & Workbox PWA
-├── package.json
-├── public/                         # Icons & tài nguyên tĩnh PWA
-├── tests/                          # Empirical & Auth refresh tests (*.test.mjs)
-└── src/
-    ├── api/                        # Axios interceptors, identityApi, userApi, upload
-    ├── components/                 # Layout, Navbar, MobileBottomNav, Admin, Dispute, Review
-    ├── contexts/                   # AuthContext (trạng thái đăng nhập & session refresh)
-    ├── hooks/                      # Custom hooks (usePendingSellingOrders, ...)
-    ├── pages/                      # admin/, auth/, kiosk/, marketplace/, orders/, profile/, wallet/
-    ├── types/                      # TypeScript interfaces theo từng module nghiệp vụ
-    └── utils/                      # cccdQrParser & helpers
+src/
+├── api/            # Axios client, single-flight refresh interceptor, typed API adapters
+├── contexts/       # AuthContext (session bootstrap, token rotation, role guards)
+├── features/       # Complex self-contained domain logic (e.g., locker-simulation engine)
+├── hooks/          # Shared React Query & domain hooks
+├── components/     # Layouts (UserLayout, AdminLayout), Navbar, MobileBottomNav,
+│   │               # ProductCard, Kiosk Light Design System, Accessible Modals/Dialogs
+├── pages/          # Route-level views (lazy-loaded by domain)
+│   ├── auth/       # Login (Email + Google GIS), Register, VerifyEmail, VerifyIdentity (eKYC)
+│   ├── marketplace/# MarketplaceList, ProductDetail, ProductForm, MyListings, OfferCenter
+│   ├── orders/     # BuyingOrders, SellingOrders, OrderDetail (PayOS QR, PIN, Chat, Return)
+│   ├── wallet/     # WalletPage (Ledger, Bank Accounts, Withdrawals)
+│   ├── kiosk/      # SmartLockerSimulator (Digital Twin) & LockerKiosk (2-phase touch terminal)
+│   ├── admin/      # Dashboard, Users/eKYC, Lockers, Payouts, Disputes, AuditLogs
+│   └── NotFound    # Explicit 404 recovery route
+├── types/          # Domain TypeScript contracts mirroring Backend DTOs
+└── utils/          # Client-side helpers (CCCD QR parser, category localization)
 ```
 
 ---
 
-## Cài đặt và chạy cục bộ
+## 3. Key Architectural Patterns
 
-### Yêu cầu môi trường
+### 3.1 Single-Flight Token Refresh & Session Rotation
+To prevent race conditions when multiple React Query requests expire simultaneously, `src/api/axios.ts` enforces a **shared refresh promise** (`refreshPromise`) with a monotonic `tokenVersion` counter:
 
-- **Node.js `22.x`** (khớp với cờ `--experimental-strip-types` của `npm test` và môi trường CI)
-- **Backend API:** `CampusHub-Backend` đang chạy (mặc định tại `http://localhost:8080`)
+```mermaid
+sequenceDiagram
+    participant Q as Concurrent Queries (A, B, C)
+    participant AX as Axios Interceptor
+    participant BE as Backend /api/v1/auth/refresh
 
-### Cấu hình và khởi chạy
-
-```bash
-git clone https://github.com/canhhocit/CampusHub-Frontend.git
-cd CampusHub-Frontend
-cp .env.example .env
-npm ci
-npm run dev
+    Q->>AX: 401 Unauthorized (A, B, C fail together)
+    AX->>BE: Single POST /refresh (HttpOnly Cookie)
+    Note over AX: B & C await same refreshPromise
+    BE-->>AX: New short-lived Access Token
+    AX->>Q: Retry A, B, C with rotated Bearer token
 ```
 
-- Ứng dụng khả dụng tại: `http://localhost:5173`
-- Biến môi trường duy nhất cần khai báo trong `.env`:
+### 3.2 Route-Based Code Splitting & PWA Caching
+- **Lazy Route Chunks:** Public shell (`MarketplaceList`, `Login`, `UserLayout`) loads eagerly; heavy domains (`ProductDetail`, `OrderDetail`, `Admin*`, `SmartLockerSimulator`, `Leaflet` maps) load on demand via `React.lazy` + `Suspense`.
+- **Workbox Service Worker (`vite-plugin-pwa`):** Precaches versioned static bundles (`assets/*` with `Cache-Control: public, immutable` in Nginx) while keeping API traffic network-driven.
 
-```env
-VITE_API_BASE_URL=http://localhost:8080
-```
+### 3.3 State Architecture
+- **Server State (`TanStack React Query`):** Owns caching, background refetching, pagination, and cross-view invalidation after mutations (e.g., accepting an order invalidates `selling-orders`, `lockers`, `product`, and badge counts).
+- **Form & Schema State (`React Hook Form` + `Zod`):** Enforces client-side validation aligned with backend constraints (integer VND amounts, file limits, identity rules).
+- **Simulation State (`features/locker-simulation`):** Decouples Smart Locker Digital Twin state from UI components, supporting seamless switching between offline `DEMO` scenarios and `LIVE` backend Kiosk APIs.
 
-> Lưu ý: Frontend không giữ API key bí mật của Cloudinary hay OCR; mọi tác vụ tải ảnh và eKYC đều đi qua API có xác thực tại `CampusHub-Backend`.
+### 3.4 Responsive & Accessibility Architecture
+- **Adaptive Navigation:** Desktop top `Navbar` + mobile `MobileBottomNav` (automatically hidden on `/marketplace/:id` so the sticky Purchase/Rental CTA bar owns `bottom-0` cleanly without overlap).
+- **Accessible Primitives:** Shared `Modal` / `ConfirmDialog` (`role="dialog"`, `aria-modal`, Escape handling), `role="radiogroup"` keyboard-navigable locker selectors, and ≥ 44px touch targets (`64px` on Kiosk keypad).
 
 ---
 
-## Progressive Web App (PWA)
+## 4. CI/CD & Static Delivery Pipeline
 
-Cấu hình trong [`vite.config.ts`](vite.config.ts) tích hợp `vite-plugin-pwa` với chế độ `registerType: 'autoUpdate'`:
+Production builds run inside an ephemeral `node:22-alpine` container on the self-hosted runner only after GitHub CI passes (`oxlint`, 65 automated/empirical tests, and `tsc -b && vite build`).
 
-- Tự động sinh Web App Manifest (`CampusHub`, `display: standalone`, icon `192x192` & `512x512` `any maskable`) và Service Worker (`Workbox`) cho phép cài đặt lên màn hình chính điện thoại/desktop.
-- Precache tài nguyên tĩnh (`js, css, html, ico, png, svg, woff, woff2`) và cache font qua `CacheFirst`.
-- Kiểm thử bản build PWA cục bộ:
-
-```bash
-npm run build
-npm run preview
+```mermaid
+flowchart LR
+    PUSH["git push → main"] --> CI["GitHub Actions (ubuntu-latest)<br/>oxlint → npm test (65 tests) → vite build"]
+    CI -->|workflow_run: success| CD["Self-Hosted Runner (Ubuntu VM)<br/>git fetch & reset --hard origin/main"]
+    CD --> BUILD["Docker node:22-alpine<br/>npm ci && npm run build<br/>(inject VITE_* env vars)"]
+    BUILD --> SYNC["Atomic copy dist/ → volume frontend_dist<br/>nginx -s reload"]
+    SYNC --> HC["Health Check<br/>GET /nginx-health & GET /"]
 ```
-
----
-
-## Kiểm thử, Linter và CI
-
-```bash
-# Kiểm tra lint với Oxlint
-npm run lint
-
-# Chạy bộ test tự động (Node native test runner)
-npm test
-
-# Kiểm tra TypeScript (tsc -b) và build production + PWA bundle
-npm run build
-```
-
-Workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) chạy lần lượt `npm ci` -> `npm run lint` -> `npm test` -> `npm run build` trên `ubuntu-latest` (Node.js 22) mỗi khi `push` hoặc mở `pull_request` vào nhánh `main`.
-
----
-
-## Lưu ý mô phỏng Smart Locker
-
-- Ở giai đoạn hiện tại, giao diện Kiosk (`/kiosk`) và các thao tác mở ngăn tủ/gửi hàng trong khu vực Admin tương tác với **Mock Device Simulation** từ Backend. Các nút thao tác phần cứng đều được gắn nhãn `[MÔ PHỎNG / SIMULATED]` để tách biệt rõ ràng với kết nối phần cứng IoT thực tế.
-
----
-
-## Tác giả
-
-- **Dự án:** CampusHub
-- **Phát triển:** Phạm Hữu Cảnh
