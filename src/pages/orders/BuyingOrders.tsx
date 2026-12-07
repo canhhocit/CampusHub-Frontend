@@ -170,30 +170,33 @@ export const BuyingOrders = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 py-6 sm:py-8 font-sans">
-      <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+    <div className="min-h-screen bg-background py-6 sm:py-8 font-sans">
+      <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         {/* Unified Hub Navigation Tabs */}
         <UserNavTabs />
 
         {/* Page Header */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-accent-700 block mb-1">
+              BUYER LEDGER · SMART LOCKER
+            </span>
+            <h1 className="font-display text-xl sm:text-2xl font-extrabold text-[#0B0D10] tracking-tight">
               Đơn mua của tôi
             </h1>
             <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-              Theo dõi tiến độ nhận hàng và lấy mã PIN mở tủ Smart Locker
+              Theo dõi tiến độ ký quỹ và lấy mã PIN mở tủ Smart Locker
             </p>
           </div>
 
           {/* Quick Filter Tabs */}
-          <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl text-xs font-medium overflow-x-auto">
+          <div className="flex items-center gap-1 bg-white border border-[#E5E1D8] p-1 rounded-xl text-xs font-medium overflow-x-auto shadow-[var(--shadow-card)]">
             <button
               onClick={() => setFilterGroup('ALL')}
               className={`px-3 py-1.5 rounded-lg transition whitespace-nowrap ${
                 filterGroup === 'ALL'
-                  ? 'bg-white text-slate-900 shadow-2xs font-semibold'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-[#0B0D10] text-white font-semibold'
+                  : 'text-slate-600 hover:text-[#0B0D10]'
               }`}
             >
               Tất cả ({pageData?.content?.length || 0})
@@ -202,8 +205,8 @@ export const BuyingOrders = () => {
               onClick={() => setFilterGroup('ACTIVE')}
               className={`px-3 py-1.5 rounded-lg transition whitespace-nowrap ${
                 filterGroup === 'ACTIVE'
-                  ? 'bg-white text-slate-900 shadow-2xs font-semibold'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-[#0B0D10] text-white font-semibold'
+                  : 'text-slate-600 hover:text-[#0B0D10]'
               }`}
             >
               Đang chờ gửi
@@ -212,8 +215,8 @@ export const BuyingOrders = () => {
               onClick={() => setFilterGroup('READY')}
               className={`px-3 py-1.5 rounded-lg transition whitespace-nowrap ${
                 filterGroup === 'READY'
-                  ? 'bg-white text-slate-900 shadow-2xs font-semibold'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-[#0B0D10] text-white font-semibold'
+                  : 'text-slate-600 hover:text-[#0B0D10]'
               }`}
             >
               Sẵn sàng lấy
@@ -222,8 +225,8 @@ export const BuyingOrders = () => {
               onClick={() => setFilterGroup('DONE')}
               className={`px-3 py-1.5 rounded-lg transition whitespace-nowrap ${
                 filterGroup === 'DONE'
-                  ? 'bg-white text-slate-900 shadow-2xs font-semibold'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-[#0B0D10] text-white font-semibold'
+                  : 'text-slate-600 hover:text-[#0B0D10]'
               }`}
             >
               Lịch sử / Đã đóng

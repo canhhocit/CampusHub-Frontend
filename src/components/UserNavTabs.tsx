@@ -17,7 +17,7 @@ export const UserNavTabs = () => {
   ];
 
   return (
-    <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 border-b border-slate-200/90 pb-3">
+    <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 rounded-2xl bg-white border border-[#E5E1D8] p-2 shadow-[var(--shadow-card)]">
       <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
         {tabs.map((tab) => {
           const Icon = tab.icon;
@@ -26,18 +26,18 @@ export const UserNavTabs = () => {
             <Link
               key={tab.to}
               to={tab.to}
-              className={`shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-[13px] font-medium transition-colors ${
+              className={`shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-[13px] font-medium transition-all ${
                 isActive
-                  ? 'bg-slate-900 text-white font-semibold'
-                  : 'text-slate-600 hover:text-slate-950 hover:bg-slate-100'
+                  ? 'bg-[#0B0D10] text-white font-semibold shadow-xs'
+                  : 'text-slate-600 hover:text-[#0B0D10] hover:bg-[#F5F3EE]'
               }`}
             >
-              <Icon size={15} className={isActive ? 'text-emerald-400' : 'text-slate-400'} />
+              <Icon size={15} className={isActive ? 'text-[#D8FF4E]' : 'text-slate-400'} />
               <span>{tab.label}</span>
               {Boolean(tab.badge && tab.badge > 0) && (
                 <span
                   className={`flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-bold leading-none tabular-nums ${
-                    isActive ? 'bg-emerald-500 text-slate-950' : 'bg-rose-600 text-white'
+                    isActive ? 'bg-[#D8FF4E] text-[#0B0D10]' : 'bg-rose-600 text-white'
                   }`}
                   title={`${tab.badge} đơn bán chờ xác nhận`}
                 >
@@ -51,9 +51,10 @@ export const UserNavTabs = () => {
 
       <Link
         to="/marketplace/new"
-        className="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-[13px] font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors"
+        className="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-[13px] font-semibold bg-[#0B0D10] hover:bg-[#1E232B] text-white transition-colors"
       >
-        <Plus size={15} />
+        <span className="w-1.5 h-1.5 rounded-full bg-[#D8FF4E]" aria-hidden="true" />
+        <Plus size={14} />
         <span>Đăng tin mới</span>
       </Link>
     </div>

@@ -91,16 +91,16 @@ export const Dashboard = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] py-6 sm:py-8 px-4 sm:px-6 lg:px-8 font-sans">
-      <div className="w-full max-w-[1280px] mx-auto space-y-6">
+    <div className="min-h-screen bg-background py-6 sm:py-8 px-4 sm:px-6 lg:px-8 font-sans">
+      <div className="w-full max-w-[1400px] mx-auto space-y-6">
         <UserNavTabs />
 
         {/* Account Summary Header */}
-        <section className="bg-white rounded-2xl border border-slate-200/85 p-6 sm:p-8 shadow-[var(--shadow-card)] space-y-6">
+        <section className="bg-white rounded-2xl border border-[#E5E1D8] p-6 sm:p-8 shadow-[var(--shadow-card)] space-y-6">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
             <div className="flex items-center gap-4">
               <div className="relative">
-                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-slate-900 text-white font-semibold flex items-center justify-center text-xl shrink-0">
+                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#0B0D10] text-[#D8FF4E] font-mono font-bold flex items-center justify-center text-xl shrink-0">
                   {user?.fullName?.charAt(0) || user?.username?.charAt(0).toUpperCase() || 'U'}
                 </div>
                 {user?.identityVerified && (
@@ -115,7 +115,7 @@ export const Dashboard = () => {
 
               <div className="space-y-1">
                 <div className="flex items-center gap-2.5 flex-wrap">
-                  <h1 className="font-display text-xl sm:text-2xl font-bold text-slate-950 tracking-tight">
+                  <h1 className="font-display text-xl sm:text-2xl font-extrabold text-[#0B0D10] tracking-tight">
                     {user?.fullName || user?.username}
                   </h1>
                   {user?.identityReviewStatus === 'APPROVED' || user?.identityVerified ? (

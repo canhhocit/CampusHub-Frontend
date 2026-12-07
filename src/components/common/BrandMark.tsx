@@ -8,28 +8,30 @@ interface BrandMarkProps {
 
 export const BrandMark: React.FC<BrandMarkProps> = ({
   size = 'md',
-  tone = 'emerald',
+  tone = 'dark',
   className = '',
 }) => {
   const dimensions =
     size === 'sm'
-      ? 'w-8 h-8 rounded-lg'
+      ? 'w-8 h-8 rounded-[9px]'
       : size === 'lg'
         ? 'w-11 h-11 rounded-xl'
-        : 'w-9 h-9 rounded-lg';
+        : 'w-9 h-9 rounded-[10px]';
 
   const iconSize = size === 'sm' ? 16 : size === 'lg' ? 22 : 18;
 
   const surface =
     tone === 'dark'
-      ? 'bg-slate-900 text-white ring-1 ring-white/10'
+      ? 'bg-[#0B0D10] text-white ring-1 ring-white/15 shadow-xs'
       : tone === 'light'
-        ? 'bg-white text-slate-900 ring-1 ring-slate-200/90'
-        : 'bg-emerald-600 text-white shadow-xs';
+        ? 'bg-white text-[#0B0D10] ring-1 ring-[#E5E1D8]'
+        : 'bg-[#0f7a59] text-white shadow-xs ring-1 ring-emerald-400/30';
+
+  const ledColor = tone === 'light' ? '#0f7a59' : '#D8FF4E';
 
   return (
     <div
-      className={`${dimensions} ${surface} inline-flex items-center justify-center shrink-0 ${className}`}
+      className={`${dimensions} ${surface} relative inline-flex items-center justify-center shrink-0 ${className}`}
       aria-hidden="true"
     >
       <svg
@@ -40,31 +42,28 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
         xmlns="http://www.w3.org/2000/svg"
       >
         <rect
-          x="3.5"
-          y="4.5"
-          width="17"
-          height="15"
+          x="3"
+          y="4"
+          width="18"
+          height="16"
           rx="2.5"
           stroke="currentColor"
-          strokeWidth="2"
+          strokeWidth="1.9"
         />
+        <path d="M10 4V20" stroke="currentColor" strokeWidth="1.75" />
         <path
-          d="M9.5 4.5V19.5"
+          d="M14 10H17.2"
           stroke="currentColor"
-          strokeWidth="1.75"
-        />
-        <path
-          d="M14.5 10.5H16.5"
-          stroke="currentColor"
-          strokeWidth="2"
+          strokeWidth="1.9"
           strokeLinecap="round"
         />
         <path
-          d="M14.5 13.5H16.5"
+          d="M14 14H17.2"
           stroke="currentColor"
-          strokeWidth="2"
+          strokeWidth="1.9"
           strokeLinecap="round"
         />
+        <circle cx="6.5" cy="8.5" r="1.35" fill={ledColor} />
       </svg>
     </div>
   );

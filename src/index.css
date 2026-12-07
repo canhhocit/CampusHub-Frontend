@@ -1,12 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #171a1f;
-  --color-primary-hover: #2b3037;
+  --color-primary: #0B0D10;
+  --color-primary-hover: #1E232B;
   --color-primary-foreground: #ffffff;
-  --color-background: #f5f6f7;
-  --color-surface: #ffffff;
-  --color-border: #e8edf0;
+  --color-background: #F5F3EE;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #EFECE5;
+  --color-border: #E5E1D8;
+  --color-obsidian: #0B0D10;
+  --color-obsidian-elevated: #14181F;
+  --color-volt: #D8FF4E;
 
   --color-accent-50: #edf7f3;
   --color-accent-100: #d7eee5;
@@ -37,19 +41,22 @@
   --color-brand-700: #0b674b;
   --color-brand-900: #064734;
 
-  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-display: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Be Vietnam Pro', 'Space Grotesk', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-  --radius-control: 0.5rem;
-  --radius-surface: 0.75rem;
+  --radius-control: 0.625rem;
+  --radius-surface: 0.875rem;
 
-  --shadow-card: 0 1px 3px rgba(23, 26, 31, 0.05);
-  --shadow-card-hover: 0 4px 12px rgba(23, 26, 31, 0.08);
-  --shadow-dialog: 0 16px 40px rgba(23, 26, 31, 0.16);
+  --shadow-card: 0 1px 2px rgba(11, 13, 16, 0.04), 0 4px 12px rgba(11, 13, 16, 0.03);
+  --shadow-card-hover: 0 12px 28px -8px rgba(11, 13, 16, 0.12), 0 2px 6px rgba(11, 13, 16, 0.05);
+  --shadow-dialog: 0 24px 48px -12px rgba(11, 13, 16, 0.24);
 }
 
 :root {
+  --vault-canvas: #F5F3EE;
+  --vault-obsidian: #0B0D10;
+  --vault-volt: #D8FF4E;
   font-family: var(--font-sans);
   color: var(--color-primary);
   background: var(--color-background);
@@ -75,12 +82,60 @@
   scrollbar-width: none;
 }
 
-.auth-mesh {
-  background-color: #0b1120;
+/* Obsidian Vault x Warm Editorial Signature Surfaces */
+.vault-obsidian {
+  background-color: #0B0D10;
   background-image:
-    radial-gradient(circle at 20% 18%, rgba(16, 185, 129, 0.16) 0%, transparent 45%),
-    radial-gradient(circle at 85% 85%, rgba(14, 165, 233, 0.1) 0%, transparent 45%),
-    linear-gradient(180deg, #0d1526 0%, #090e1a 100%);
+    radial-gradient(ellipse 80% 70% at 12% 0%, rgba(15, 122, 89, 0.24) 0%, transparent 58%),
+    radial-gradient(ellipse 60% 60% at 96% 100%, rgba(216, 255, 78, 0.08) 0%, transparent 52%),
+    linear-gradient(165deg, #11151B 0%, #0B0D10 60%, #07090C 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.vault-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.vault-paper-grid {
+  background-image:
+    linear-gradient(to right, rgba(11, 13, 16, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 13, 16, 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.vault-metallic-card {
+  background-color: #0B0D10;
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.01) 36%, rgba(15, 122, 89, 0.22) 72%, rgba(216, 255, 78, 0.14) 100%),
+    radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.28) 0%, transparent 55%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 22px 44px -16px rgba(11, 13, 16, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.vault-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E5E1D8;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.22s ease;
+}
+
+.vault-card:hover {
+  border-color: #0B0D10;
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+.auth-mesh {
+  background-color: #0B0D10;
+  background-image:
+    radial-gradient(circle at 18% 15%, rgba(15, 122, 89, 0.26) 0%, transparent 48%),
+    radial-gradient(circle at 88% 88%, rgba(216, 255, 78, 0.1) 0%, transparent 46%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: auto, auto, 32px 32px, 32px 32px;
 }
 
 * {

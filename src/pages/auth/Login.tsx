@@ -61,82 +61,94 @@ export const Login = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white grid grid-cols-1 lg:grid-cols-12 font-sans">
-      {/* Left Brand Column (Obsidian Editorial Panel) */}
+    <div className="min-h-screen bg-[#FAF8F4] grid grid-cols-1 lg:grid-cols-12 font-sans">
+      {/* Left Brand Column (Obsidian Vault Editorial Panel) */}
       <div className="hidden lg:flex lg:col-span-5 xl:col-span-5 auth-mesh text-white p-10 xl:p-14 flex-col justify-between relative overflow-hidden">
-        <div className="relative z-10">
+        <div className="relative z-10 flex items-center justify-between">
           <Link to="/" className="inline-flex items-center gap-3 group">
             <BrandMark size="md" tone="emerald" />
             <div>
-              <span className="font-display font-bold text-lg tracking-tight text-white block leading-none">
-                CampusHub
-              </span>
-              <span className="text-[11px] text-slate-400">Chợ sinh viên &amp; Smart Locker</span>
+              <div className="flex items-center gap-1.5">
+                <span className="font-display font-extrabold text-lg tracking-tight text-white leading-none">
+                  CampusHub
+                </span>
+                <span className="px-1.5 py-0.5 rounded bg-white/10 text-[#D8FF4E] font-mono text-[9px] font-bold tracking-widest uppercase">
+                  VAULT
+                </span>
+              </div>
+              <span className="text-[11px] font-mono text-slate-400">DIGITAL COMMERCE &amp; SMART LOCKER</span>
             </div>
           </Link>
         </div>
 
         <div className="relative z-10 space-y-6 max-w-md">
           <div className="space-y-3">
-            <h2 className="font-display text-3xl font-bold tracking-tight leading-tight text-white">
-              Trao đổi đồ học tập minh bạch trong khuôn viên trường.
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-white/10 font-mono text-[10px] font-bold uppercase tracking-widest text-[#D8FF4E]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#D8FF4E]" />
+              SECURE ACCESS
+            </span>
+            <h2 className="font-display text-3xl font-extrabold tracking-tight leading-tight text-white">
+              Thương mại số minh bạch trong khuôn viên trường.
             </h2>
             <p className="text-sm text-slate-400 leading-relaxed">
-              Mọi đơn hàng đều được bảo vệ qua cơ chế ký quỹ trung gian và bàn giao linh hoạt 24/7 tại trạm tủ Smart Locker.
+              Mọi đơn hàng đều được bảo vệ qua cơ chế ký quỹ PayOS và bàn giao chủ động 24/7 tại hệ thống Smart Locker.
             </p>
           </div>
 
-          <div className="space-y-3.5 pt-2 border-t border-white/10">
+          <div className="space-y-3.5 pt-3 border-t border-white/10">
             <div className="flex items-start gap-3">
-              <div className="w-8 h-8 rounded-lg bg-white/[0.06] border border-white/10 flex items-center justify-center text-emerald-400 shrink-0 mt-0.5">
+              <div className="w-8 h-8 rounded-lg bg-white/[0.06] border border-white/10 flex items-center justify-center text-[#D8FF4E] shrink-0 mt-0.5">
                 <ShieldCheck size={16} />
               </div>
               <div>
-                <p className="text-xs font-semibold text-slate-100">Định danh sinh viên eKYC</p>
+                <p className="text-xs font-bold text-slate-100">Định danh sinh viên eKYC</p>
                 <p className="text-xs text-slate-400 mt-0.5">Xác thực CCCD và khuôn mặt để hạn chế tối đa tài khoản ảo.</p>
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <div className="w-8 h-8 rounded-lg bg-white/[0.06] border border-white/10 flex items-center justify-center text-emerald-400 shrink-0 mt-0.5">
+              <div className="w-8 h-8 rounded-lg bg-white/[0.06] border border-white/10 flex items-center justify-center text-[#D8FF4E] shrink-0 mt-0.5">
                 <CreditCard size={16} />
               </div>
               <div>
-                <p className="text-xs font-semibold text-slate-100">Ký quỹ PayOS an toàn</p>
+                <p className="text-xs font-bold text-slate-100">Ký quỹ PayOS 0% phí</p>
                 <p className="text-xs text-slate-400 mt-0.5">Tiền chỉ giải ngân khi người mua đã kiểm tra và nhận đồ tại tủ.</p>
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <div className="w-8 h-8 rounded-lg bg-white/[0.06] border border-white/10 flex items-center justify-center text-emerald-400 shrink-0 mt-0.5">
+              <div className="w-8 h-8 rounded-lg bg-white/[0.06] border border-white/10 flex items-center justify-center text-[#D8FF4E] shrink-0 mt-0.5">
                 <Lock size={16} />
               </div>
               <div>
-                <p className="text-xs font-semibold text-slate-100">Nhận hàng bằng mã PIN 6 số</p>
+                <p className="text-xs font-bold text-slate-100">Nhận hàng bằng mã PIN 6 số</p>
                 <p className="text-xs text-slate-400 mt-0.5">Không cần hẹn giờ gặp mặt, chủ động gửi và lấy bất cứ lúc nào.</p>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="relative z-10 text-xs text-slate-500">
-          © 2026 CampusHub Platform
+        <div className="relative z-10 font-mono text-[11px] text-slate-500">
+          © 2026 CAMPUSHUB VAULT PLATFORM
         </div>
       </div>
 
       {/* Right Form Column */}
-      <div className="lg:col-span-7 xl:col-span-7 flex flex-col justify-center px-6 py-10 sm:px-12 lg:px-16 bg-[#f8fafc] lg:bg-white">
-        <div className="w-full max-w-md mx-auto space-y-7 bg-white p-7 sm:p-9 lg:p-0 rounded-2xl lg:rounded-none border border-slate-200/85 lg:border-0 shadow-xs lg:shadow-none">
+      <div className="lg:col-span-7 xl:col-span-7 flex flex-col justify-center px-6 py-10 sm:px-12 lg:px-16 bg-[#F5F3EE] lg:bg-[#FAF8F4]">
+        <div className="w-full max-w-md mx-auto space-y-7 bg-white p-7 sm:p-9 rounded-3xl border border-[#E5E1D8] shadow-[var(--shadow-card)]">
           <div className="space-y-2">
             <Link to="/" className="lg:hidden inline-flex items-center gap-2 mb-2">
               <BrandMark size="sm" tone="dark" />
-              <span className="font-display font-bold text-slate-900 text-base tracking-tight">
-                Campus<span className="text-emerald-600">Hub</span>
+              <span className="font-display font-extrabold text-[#0B0D10] text-base tracking-tight">
+                CampusHub <span className="font-mono text-[10px] text-accent-700">VAULT</span>
               </span>
             </Link>
-            <h1 className="font-display text-2xl font-bold tracking-tight text-slate-950">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-accent-700 block">
+              MEMBER AUTHENTICATION
+            </span>
+            <h1 className="font-display text-2xl font-extrabold tracking-tight text-[#0B0D10]">
               Đăng nhập tài khoản
             </h1>
             <p className="text-sm text-slate-500">
-              Nhập thông tin tài khoản sinh viên của bạn để tiếp tục.
+              Nhập thông tin tài khoản sinh viên của bạn để tiếp tục giao dịch.
             </p>
           </div>
 
