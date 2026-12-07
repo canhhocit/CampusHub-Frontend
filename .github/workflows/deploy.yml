@@ -13,14 +13,17 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # ============================================================================
+  # Active target: Nodaroo Cloud VPS (Native Node 22 + Nginx /var/www/campushub)
+  # ============================================================================
   deploy:
-    name: Build & Deploy on Server
+    name: Build & Deploy on Nodaroo VPS
     if: >-
       github.event_name == 'workflow_dispatch' ||
       (github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.event == 'push' &&
       !contains(github.event.workflow_run.head_commit.message, '[skip cd]'))
-    runs-on: [self-hosted, linux, x64]
+    runs-on: [self-hosted, linux, x64, nodaroo]
 
     steps:
       - name: Pull latest code
@@ -32,29 +35,66 @@ jobs:
 
       - name: Build frontend
         env:
-          VITE_API_BASE_URL: https://campushub.taila64513.ts.net
+          VITE_API_BASE_URL: /
           VITE_GOOGLE_CLIENT_ID: ${{ secrets.VITE_GOOGLE_CLIENT_ID }}
         run: |
-          docker run --rm \
-            -u "$(id -u):$(id -g)" \
-            -e HOME=/tmp \
-            -e VITE_API_BASE_URL \
-            -e VITE_GOOGLE_CLIENT_ID \
-            -v /opt/campushub/CampusHub-Frontend:/app \
-            -w /app \
-            node:22-alpine \
-            sh -c "npm ci --no-audit --no-fund && npm run build"
+          cd /opt/campushub/CampusHub-Frontend
+          npm ci --no-audit --no-fund
+          npm run build
 
-      - name: Copy dist into nginx volume & reload
+      - name: Sync dist to Nginx & reload
         run: |
-          docker run --rm \
-            -v /opt/campushub/CampusHub-Frontend/dist:/src:ro \
-            -v campushub_frontend_dist:/dst \
-            alpine sh -c "rm -rf /dst/* && cp -r /src/. /dst/"
-          docker compose -f /opt/campushub/docker-compose.yml exec -T nginx nginx -s reload
+          rm -rf /var/www/campushub/*
+          cp -r /opt/campushub/CampusHub-Frontend/dist/. /var/www/campushub/
+          nginx -s reload
 
       - name: Health check
         run: |
-          curl -sf http://localhost/nginx-health | grep -qi "ok"
-          curl -sf -o /dev/null http://localhost/
-          echo "Frontend deployed & healthy"
+          curl -sf http://127.0.0.1:8088/nginx-health | grep -qi "ok"
+          curl -sf -o /dev/null http://127.0.0.1:8088/
+          echo "Frontend deployed & healthy on Nodaroo VPS"
+
+  # ============================================================================
+  # Backup target: VirtualBox Ubuntu VM (Docker Compose) — tạm comment lại
+  # Để chuyển lại VirtualBox: comment job `deploy` ở trên và bỏ comment khối dưới
+  # ============================================================================
+  # deploy-virtualbox:
+  #   name: Build & Deploy on VirtualBox Server
+  #   if: >-
+  #     github.event_name == 'workflow_dispatch' ||
+  #     (github.event.workflow_run.conclusion == 'success' &&
+  #     github.event.workflow_run.event == 'push' &&
+  #     !contains(github.event.workflow_run.head_commit.message, '[skip cd]'))
+  #   runs-on: [self-hosted, linux, x64]
+  #   steps:
+  #     - name: Pull latest code
+  #       run: |
+  #         cd /opt/campushub
+  #         git -C CampusHub-Frontend fetch origin main
+  #         git -C CampusHub-Frontend checkout -f main
+  #         git -C CampusHub-Frontend reset --hard origin/main
+  #     - name: Build frontend
+  #       env:
+  #         VITE_API_BASE_URL: https://campushub.taila64513.ts.net
+  #         VITE_GOOGLE_CLIENT_ID: ${{ secrets.VITE_GOOGLE_CLIENT_ID }}
+  #       run: |
+  #         docker run --rm \
+  #           -u "$(id -u):$(id -g)" \
+  #           -e HOME=/tmp \
+  #           -e VITE_API_BASE_URL \
+  #           -e VITE_GOOGLE_CLIENT_ID \
+  #           -v /opt/campushub/CampusHub-Frontend:/app \
+  #           -w /app \
+  #           node:22-alpine \
+  #           sh -c "npm ci --no-audit --no-fund && npm run build"
+  #     - name: Copy dist into nginx volume & reload
+  #       run: |
+  #         docker run --rm \
+  #           -v /opt/campushub/CampusHub-Frontend/dist:/src:ro \
+  #           -v campushub_frontend_dist:/dst \
+  #           alpine sh -c "rm -rf /dst/* && cp -r /src/. /dst/"
+  #         docker compose -f /opt/campushub/docker-compose.yml exec -T nginx nginx -s reload
+  #     - name: Health check
+  #       run: |
+  #         curl -sf http://localhost/nginx-health | grep -qi "ok"
+  #         curl -sf -o /dev/null http://localhost/
