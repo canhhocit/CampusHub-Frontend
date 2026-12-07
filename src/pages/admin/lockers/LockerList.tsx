@@ -169,7 +169,7 @@ export const LockerList = () => {
                     {/* Map Section (Rendered in 'map' or 'split' view) */}
                     {(viewMode === 'map' || viewMode === 'split') && (
                         <div className="bg-white p-4 rounded-xl shadow-2xs border border-slate-200">
-                            <div className="flex items-center justify-between mb-3">
+                            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                                 <div>
                                     <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
                                         <MapIcon size={16} className="text-emerald-600" />

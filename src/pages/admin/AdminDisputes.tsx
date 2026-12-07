@@ -152,7 +152,7 @@ export const AdminDisputes = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-6">
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-slate-200">
         <div>
@@ -192,7 +192,7 @@ export const AdminDisputes = () => {
                 setStatusFilter(tab.id);
                 setPage(0);
               }}
-              className={`px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md whitespace-nowrap transition ${
+              className={`px-3 py-1.5 min-h-[44px] text-xs sm:text-sm font-medium rounded-md whitespace-nowrap transition ${
                 statusFilter === tab.id
                   ? 'bg-emerald-600 text-white font-semibold shadow-2xs'
                   : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'

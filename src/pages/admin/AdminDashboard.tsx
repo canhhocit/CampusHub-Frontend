@@ -789,7 +789,7 @@ export const AdminDashboard = () => {
                 </button>
               </div>
 
-              <div className="grid grid-cols-3 gap-3 text-center">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
                 <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200/70 space-y-0.5">
                   <span className="text-[11px] font-medium text-slate-500 uppercase tracking-wider block">
                     Ảnh tối đa

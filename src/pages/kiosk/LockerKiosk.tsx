@@ -454,11 +454,11 @@ export const LockerKiosk = () => {
             </div>
 
             {/* PIN Display */}
-            <div className="flex justify-center gap-2 sm:gap-2.5 py-1">
+            <div className="flex justify-center gap-1.5 sm:gap-2.5 py-1">
               {[0, 1, 2, 3, 4, 5].map((idx) => (
                 <div
                   key={idx}
-                  className={`w-12 h-14 rounded-xl border-2 flex items-center justify-center font-mono text-2xl font-bold transition-all ${
+                  className={`w-10 h-12 sm:w-12 sm:h-14 rounded-xl border-2 flex items-center justify-center font-mono text-xl sm:text-2xl font-bold transition-all ${
                     pinCode[idx]
                       ? 'border-emerald-600 bg-emerald-50 text-emerald-800'
                       : 'border-slate-200 bg-slate-50 text-slate-300'

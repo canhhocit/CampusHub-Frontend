@@ -170,10 +170,10 @@ export const MyListings = () => {
           </div>
 
           {/* Status Filter Tabs */}
-          <div className="flex items-center gap-1 bg-white p-1 rounded-xl border border-slate-200 shadow-2xs text-xs font-bold">
+          <div className="flex items-center gap-1 bg-white p-1 rounded-xl border border-slate-200 shadow-2xs text-xs font-bold overflow-x-auto no-scrollbar max-w-full">
             <button
               onClick={() => changeStatusTab('ALL')}
-              className={`px-3 py-1.5 rounded-lg transition ${
+              className={`px-3 py-1.5 min-h-[40px] rounded-lg whitespace-nowrap shrink-0 transition ${
                 statusTab === 'ALL'
                   ? 'bg-emerald-600 text-white shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
@@ -183,7 +183,7 @@ export const MyListings = () => {
             </button>
             <button
               onClick={() => changeStatusTab('ACTIVE')}
-              className={`px-3 py-1.5 rounded-lg transition ${
+              className={`px-3 py-1.5 min-h-[40px] rounded-lg whitespace-nowrap shrink-0 transition ${
                 statusTab === 'ACTIVE'
                   ? 'bg-emerald-600 text-white shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
@@ -193,7 +193,7 @@ export const MyListings = () => {
             </button>
             <button
               onClick={() => changeStatusTab('HIDDEN')}
-              className={`px-3 py-1.5 rounded-lg transition ${
+              className={`px-3 py-1.5 min-h-[40px] rounded-lg whitespace-nowrap shrink-0 transition ${
                 statusTab === 'HIDDEN'
                   ? 'bg-emerald-600 text-white shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
@@ -203,7 +203,7 @@ export const MyListings = () => {
             </button>
             <button
               onClick={() => changeStatusTab('SOLD')}
-              className={`px-3 py-1.5 rounded-lg transition ${
+              className={`px-3 py-1.5 min-h-[40px] rounded-lg whitespace-nowrap shrink-0 transition ${
                 statusTab === 'SOLD'
                   ? 'bg-emerald-600 text-white shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'

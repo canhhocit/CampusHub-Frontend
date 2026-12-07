@@ -65,7 +65,7 @@ export const SmartLockerSimulator = () => {
         onModeChange={sim.handleSwitchMode}
         onToggleSound={() => sim.setSoundEnabled((value) => !value)}
       />
-      <main className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 lg:grid lg:grid-cols-[minmax(0,1.4fr)_minmax(320px,0.8fr)] lg:gap-6">
+      <main className="mx-auto flex flex-col gap-6 max-w-[1440px] px-4 py-6 sm:px-6 lg:grid lg:grid-cols-[minmax(0,1.4fr)_minmax(320px,0.8fr)] lg:gap-6">
         <div className="space-y-6">
           <SmartLockerOverview
             stationName={stationName}

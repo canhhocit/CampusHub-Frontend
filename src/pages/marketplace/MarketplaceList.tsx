@@ -642,7 +642,7 @@ export const MarketplaceList = () => {
                   <button
                     type="button"
                     onClick={() => setMobileFilterOpen(!mobileFilterOpen)}
-                    className="lg:hidden inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#0B0D10] text-white rounded-xl text-xs font-semibold"
+                    className="lg:hidden inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] bg-[#0B0D10] text-white rounded-xl text-xs font-semibold"
                   >
                     <SlidersHorizontal size={13} />
                     <span>Bộ lọc</span>
@@ -666,13 +666,39 @@ export const MarketplaceList = () => {
                       const [s, d] = e.target.value.split('-');
                       handleSortChange(s, d);
                     }}
-                    className="px-3 py-1.5 rounded-xl border border-[#E5E1D8] bg-[#FAF8F4] text-xs font-semibold text-[#0B0D10] hover:border-[#0B0D10] focus:outline-hidden focus:border-[#0B0D10] cursor-pointer"
+                    className="px-3 py-2 min-h-[44px] rounded-xl border border-[#E5E1D8] bg-[#FAF8F4] text-xs font-semibold text-[#0B0D10] hover:border-[#0B0D10] focus:outline-hidden focus:border-[#0B0D10] cursor-pointer"
                   >
                     <option value="createdAt-desc">Mới niêm yết nhất</option>
                     <option value="price-asc">Giá: Thấp đến cao</option>
                     <option value="price-desc">Giá: Cao đến thấp</option>
                   </select>
                 </div>
+              </div>
+
+              {/* Quick Keyword Suggestions */}
+              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                <span className="text-[11px] font-mono text-slate-400 shrink-0 mr-1">Gợi ý:</span>
+                {quickKeywords.map((kw) => (
+                  <button
+                    key={kw}
+                    type="button"
+                    onClick={() => {
+                      setSearchInput(kw);
+                      setSearchParams((prev) => {
+                        prev.set('search', kw);
+                        prev.set('page', '0');
+                        return prev;
+                      });
+                    }}
+                    className={`px-3 py-1.5 rounded-full text-xs font-medium border shrink-0 transition-colors ${
+                      search === kw
+                        ? 'bg-[#0B0D10] text-[#D8FF4E] border-[#0B0D10]'
+                        : 'bg-white text-slate-600 border-[#E5E1D8] hover:border-[#0B0D10] hover:text-[#0B0D10]'
+                    }`}
+                  >
+                    {kw}
+                  </button>
+                ))}
               </div>
 
               {/* Active Filters Row */}
@@ -785,7 +811,7 @@ export const MarketplaceList = () => {
                         return prev;
                       })
                     }
-                    className="px-3.5 py-2 border border-[#E5E1D8] rounded-xl text-xs font-semibold bg-white text-slate-700 hover:border-[#0B0D10] hover:text-[#0B0D10] disabled:opacity-40 disabled:cursor-not-allowed transition"
+                    className="px-3.5 py-2 min-h-[44px] border border-[#E5E1D8] rounded-xl text-xs font-semibold bg-white text-slate-700 hover:border-[#0B0D10] hover:text-[#0B0D10] disabled:opacity-40 disabled:cursor-not-allowed transition"
                   >
                     Trước
                   </button>
@@ -806,7 +832,7 @@ export const MarketplaceList = () => {
                               return prev;
                             })
                           }
-                          className={`min-w-9 h-9 rounded-xl text-xs font-bold font-mono tabular-nums transition ${
+                          className={`min-w-[44px] min-h-[44px] rounded-xl text-xs font-bold font-mono tabular-nums transition ${
                             page === idx
                               ? 'bg-[#0B0D10] text-[#D8FF4E]'
                               : 'bg-white border border-[#E5E1D8] text-slate-700 hover:border-[#0B0D10]'
@@ -834,7 +860,7 @@ export const MarketplaceList = () => {
                         return prev;
                       })
                     }
-                    className="px-3.5 py-2 border border-[#E5E1D8] rounded-xl text-xs font-semibold bg-white text-slate-700 hover:border-[#0B0D10] hover:text-[#0B0D10] disabled:opacity-40 disabled:cursor-not-allowed transition"
+                    className="px-3.5 py-2 min-h-[44px] border border-[#E5E1D8] rounded-xl text-xs font-semibold bg-white text-slate-700 hover:border-[#0B0D10] hover:text-[#0B0D10] disabled:opacity-40 disabled:cursor-not-allowed transition"
                   >
                     Sau
                   </button>

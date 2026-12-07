@@ -827,16 +827,16 @@ export const OrderDetail = () => {
               )}
 
               {/* Counterparties */}
-              <div className="pt-4 border-t border-slate-100 grid grid-cols-2 gap-4 text-xs">
-                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div className="pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 min-w-0">
                   <span className="text-[11px] text-slate-400 block">Người bán</span>
-                  <strong className="text-slate-900 font-semibold block">{order.sellerFullName}</strong>
-                  <span className="text-slate-500 font-mono text-[11px]">@{order.sellerUsername}</span>
+                  <strong className="text-slate-900 font-semibold block truncate">{order.sellerFullName}</strong>
+                  <span className="text-slate-500 font-mono text-[11px] block truncate">@{order.sellerUsername}</span>
                 </div>
-                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 min-w-0">
                   <span className="text-[11px] text-slate-400 block">Người mua</span>
-                  <strong className="text-slate-900 font-semibold block">{order.buyerFullName}</strong>
-                  <span className="text-slate-500 font-mono text-[11px]">@{order.buyerUsername}</span>
+                  <strong className="text-slate-900 font-semibold block truncate">{order.buyerFullName}</strong>
+                  <span className="text-slate-500 font-mono text-[11px] block truncate">@{order.buyerUsername}</span>
                 </div>
               </div>
             </div>
@@ -935,7 +935,7 @@ export const OrderDetail = () => {
               </div>
             ) : isBuyer ? (
               <div className="bg-white rounded-lg border border-slate-200 p-6 shadow-2xs space-y-5">
-                <div className="flex items-start justify-between">
+                <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
                       <CreditCard size={20} />
@@ -968,7 +968,7 @@ export const OrderDetail = () => {
 
                 {/* 2-Stream Selector Tabs */}
                 {isSimulationAllowed ? (
-                  <div className="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-xl">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-xl">
                     <button
                       type="button"
                       onClick={() => setSelectedPaymentMethod('PAYOS')}
@@ -1177,7 +1177,7 @@ export const OrderDetail = () => {
                       <span className="text-[11px] text-slate-400 font-medium uppercase tracking-wider block mb-1">
                         Mã PIN lấy đồ bảo mật
                       </span>
-                      <div className="flex items-center justify-center gap-3">
+                      <div className="flex flex-wrap items-center justify-center gap-3">
                         <span className="text-4xl font-mono tracking-widest font-extrabold text-emerald-400 select-all">
                           {order.pickupCode}
                         </span>
@@ -1437,7 +1437,7 @@ export const OrderDetail = () => {
                       <span className="text-[11px] text-slate-400 font-medium uppercase tracking-wider block mb-1">
                         Mã PIN lấy lại đồ (6 chữ số)
                       </span>
-                      <div className="flex items-center justify-center gap-3">
+                      <div className="flex flex-wrap items-center justify-center gap-3">
                         <span className="text-4xl font-mono tracking-widest font-extrabold text-emerald-400 select-all">
                           {order.pickupCode || order.returnPickupCode}
                         </span>
@@ -1732,7 +1732,7 @@ export const OrderDetail = () => {
       {/* Return Locker Selection Modal */}
       {isReturnModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl max-w-lg w-full p-6 shadow-xl border border-slate-200 space-y-5 animate-in fade-in duration-150">
+          <div className="bg-white rounded-xl max-w-lg w-full p-6 shadow-xl border border-slate-200 space-y-5 animate-in fade-in duration-150 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center">

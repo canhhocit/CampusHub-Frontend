@@ -437,7 +437,7 @@ export const ProductDetail = () => {
 
                 {/* Thumbnails Gallery Selector */}
                 {hasMultipleMedia && (
-                  <div className="flex items-center gap-2.5 overflow-x-auto pb-1 scrollbar-thin">
+                  <div className="flex items-center gap-2.5 overflow-x-auto pb-1 no-scrollbar">
                     {/* Images thumbnails */}
                     {allImages.map((imgUrl, idx) => {
                       const isActive = currentMedia?.type === 'IMAGE' && currentMedia.url === imgUrl;

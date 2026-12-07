@@ -148,7 +148,7 @@ export const AdminPayouts = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-6">
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-slate-200">
         <div>
@@ -161,7 +161,7 @@ export const AdminPayouts = () => {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => {
               setConfigAmount(String(withdrawalConfig?.minWithdrawalAmount || 50000));
@@ -203,7 +203,7 @@ export const AdminPayouts = () => {
                 setStatusFilter(tab.id);
                 setPage(0);
               }}
-              className={`px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md whitespace-nowrap transition ${
+              className={`px-3 py-1.5 min-h-[44px] text-xs sm:text-sm font-medium rounded-md whitespace-nowrap transition ${
                 statusFilter === tab.id
                   ? 'bg-emerald-600 text-white font-semibold shadow-2xs'
                   : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
@@ -475,7 +475,7 @@ export const AdminPayouts = () => {
                 />
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="text-xs text-slate-400">Gợi ý nhanh:</span>
                 {[20000, 50000, 100000, 200000].map((preset) => (
                   <button

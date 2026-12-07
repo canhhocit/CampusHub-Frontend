@@ -3,6 +3,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { userApi, type UserProfile } from '../../api/userApi';
 import { PasswordInput } from '../../components/common/PasswordInput';
+import { UserNavTabs } from '../../components/UserNavTabs';
 import {
   User,
   Shield,
@@ -156,6 +157,7 @@ export const ProfilePage: React.FC = () => {
 
   return (
     <div className="max-w-4xl mx-auto py-8 px-4 sm:px-6 space-y-7 font-sans">
+      <UserNavTabs />
       {/* Page Title & Breadcrumb */}
       <div className="space-y-1">
         <div className="flex items-center gap-2 text-xs text-slate-500">
@@ -259,7 +261,7 @@ export const ProfilePage: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 animate-in fade-in duration-150">
           {/* Identity Verification Card (4-State AGENTS.md compliant) */}
           <div className="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-xs space-y-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center">
                   <Shield size={18} />
