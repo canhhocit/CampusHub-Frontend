@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import type { Product } from '../types/marketplace';
-import { ImageOff, ShieldCheck, MapPin, ArrowUpRight } from 'lucide-react';
+import { ImageOff, ShieldCheck, MapPin } from 'lucide-react';
 import { getCategoryLabel } from '../utils/categoryLabel';
 
 interface ProductCardProps {
@@ -29,113 +29,94 @@ export const ProductCard = ({ product }: ProductCardProps) => {
   return (
     <Link
       to={`/marketplace/${product.id}`}
-      className="vault-card group relative flex h-full flex-col overflow-hidden rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-600"
+      className="vault-card group relative flex h-full flex-col overflow-hidden rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700"
     >
-      {/* Editorial Media Frame */}
-      <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-[#EFECE5]">
+      {/* Product Media */}
+      <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-slate-100">
         {product.imageUrl ? (
           <img
             src={product.imageUrl}
             alt={product.title}
-            className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
+            className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-[1.02]"
             loading="lazy"
           />
         ) : (
-          <div className="flex flex-col items-center justify-center gap-1.5 p-4 text-center text-slate-500">
-            <ImageOff size={22} className="text-slate-400" aria-hidden="true" />
-            <span className="text-xs font-mono">NO MEDIA</span>
+          <div className="flex flex-col items-center justify-center gap-1.5 p-4 text-center text-slate-400">
+            <ImageOff size={22} aria-hidden="true" />
+            <span className="text-xs">Chưa có ảnh</span>
           </div>
         )}
 
-        {/* Top-left Listing Type Pill */}
         {(product.listingType === 'BOTH' || product.listingType === 'RENT') && (
-          <div className="absolute top-2.5 left-2.5 pointer-events-none">
-            <span className="inline-flex items-center gap-1 rounded-lg bg-[#0B0D10]/90 backdrop-blur-md px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#D8FF4E] ring-1 ring-white/10">
-              {product.listingType === 'RENT' ? 'Cho thuê' : 'Bán & Cho thuê'}
+          <div className="absolute top-2 left-2 pointer-events-none">
+            <span className="inline-flex items-center rounded bg-slate-900/90 px-2 py-0.5 text-[11px] font-semibold text-white">
+              {product.listingType === 'RENT' ? 'Cho thuê' : 'Bán & thuê'}
             </span>
           </div>
         )}
 
-        {/* Top-right Hover Quick Arrow */}
-        <div className="absolute top-2.5 right-2.5 opacity-0 -translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 pointer-events-none">
-          <span className="w-7 h-7 rounded-lg bg-[#0B0D10] text-[#D8FF4E] flex items-center justify-center shadow-md">
-            <ArrowUpRight size={14} strokeWidth={2.5} />
-          </span>
-        </div>
-
-        {/* Bottom-left Smart Locker Station Overlay Tag */}
-        <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between gap-1.5 pointer-events-none">
-          <span className="inline-flex items-center gap-1 max-w-full rounded-md bg-[#0B0D10]/78 backdrop-blur-md px-2 py-0.5 text-[10px] font-mono text-white/95 truncate">
-            <MapPin size={10} className="text-[#D8FF4E] shrink-0" />
-            <span className="truncate">{product.locker?.name || 'Smart Locker KTX'}</span>
-          </span>
-        </div>
-
         {product.status === 'SOLD' && (
-          <div className="absolute inset-0 flex items-center justify-center bg-[#0B0D10]/65 backdrop-blur-[1px]">
-            <span className="rounded-lg bg-[#0B0D10] border border-white/20 px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-widest text-white">
+          <div className="absolute inset-0 flex items-center justify-center bg-slate-900/60">
+            <span className="rounded bg-white px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-slate-900">
               Đã bán
             </span>
           </div>
         )}
         {product.status === 'HIDDEN' && (
-          <div className="absolute inset-0 flex items-center justify-center bg-[#0B0D10]/55 backdrop-blur-[1px]">
-            <span className="rounded-lg bg-[#0B0D10] border border-white/20 px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-widest text-white">
+          <div className="absolute inset-0 flex items-center justify-center bg-slate-900/50">
+            <span className="rounded bg-white px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-slate-900">
               Tạm ẩn
             </span>
           </div>
         )}
       </div>
 
-      {/* Editorial Commerce Metadata */}
-      <div className="flex flex-1 flex-col justify-between gap-3 p-3.5 sm:p-4">
-        <div className="space-y-2">
-          {/* StockX-grade Price & Lot Row */}
-          <div className="flex items-start justify-between gap-2">
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
-                <span className="font-mono text-[15px] sm:text-base font-extrabold tabular-nums tracking-tight text-[#0B0D10]">
-                  {primaryPrice == null ? 'Chưa cập nhật giá thuê' : formatPrice(primaryPrice)}
-                </span>
-                {isRentOnly && product.rentPricePerDay != null && (
-                  <span className="font-mono text-[11px] text-slate-500">/ngày</span>
-                )}
-              </div>
-              {product.listingType === 'BOTH' && product.rentPricePerDay != null && (
-                <span className="inline-block mt-0.5 font-mono text-[11px] font-semibold tabular-nums text-accent-700">
-                  Thuê {formatPrice(product.rentPricePerDay)}/ngày
-                </span>
+      {/* Product Metadata */}
+      <div className="flex flex-1 flex-col justify-between gap-2.5 p-3 sm:p-3.5">
+        <div className="space-y-1.5">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-baseline gap-x-1">
+              <span className="text-base font-bold tabular-nums tracking-tight text-slate-900">
+                {primaryPrice == null ? 'Chưa cập nhật giá' : formatPrice(primaryPrice)}
+              </span>
+              {isRentOnly && product.rentPricePerDay != null && (
+                <span className="text-xs text-slate-500">/ngày</span>
               )}
             </div>
-            <span className="hidden sm:inline-block shrink-0 font-mono text-[10px] font-medium text-slate-400 pt-0.5">
-              #{product.id}
-            </span>
+            {product.listingType === 'BOTH' && product.rentPricePerDay != null && (
+              <span className="block text-xs font-medium tabular-nums text-teal-700">
+                Thuê {formatPrice(product.rentPricePerDay)}/ngày
+              </span>
+            )}
           </div>
 
-          <h3 className="line-clamp-2 font-display text-[13px] sm:text-[14px] font-semibold leading-snug text-[#0B0D10] transition-colors group-hover:text-accent-700">
+          <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-slate-900 group-hover:text-teal-700 transition-colors">
             {product.title}
           </h3>
 
-          {product.category?.name && (
-            <div className="flex items-center gap-1.5 pt-0.5">
-              <span className="inline-block max-w-[120px] truncate rounded-md bg-[#F5F3EE] border border-[#E5E1D8] px-2 py-0.5 text-[10px] font-medium text-slate-600">
-                {getCategoryLabel(product.category)}
-              </span>
-            </div>
-          )}
+          <div className="flex items-center gap-1.5 text-xs text-slate-500 pt-0.5">
+            <MapPin size={12} className="text-slate-400 shrink-0" />
+            <span className="truncate">{product.locker?.name || 'Smart Locker KTX'}</span>
+            {product.category?.name && (
+              <>
+                <span className="text-slate-300">·</span>
+                <span className="truncate max-w-[120px]">{getCategoryLabel(product.category)}</span>
+              </>
+            )}
+          </div>
         </div>
 
-        {/* Seller & Timestamp Footer */}
-        <div className="flex items-center justify-between gap-2 border-t border-[#EFECE5] pt-2.5 text-xs text-slate-500">
+        {/* Seller & Timestamp */}
+        <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-2 text-xs text-slate-500">
           <div className="flex items-center gap-1.5 min-w-0">
-            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#0B0D10] font-mono text-[10px] font-bold text-[#D8FF4E]">
+            <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded bg-slate-200 text-[10px] font-bold text-slate-700">
               {product.owner?.fullName?.charAt(0) || product.owner?.username?.charAt(0) || 'U'}
             </div>
-            <span className="truncate text-[12px] font-medium text-slate-700">
+            <span className="truncate font-medium text-slate-700">
               {product.owner?.fullName || product.owner?.username || 'Sinh viên'}
             </span>
             {product.owner?.identityVerified && (
-              <span title="Đã xác thực CCCD" className="text-emerald-600 shrink-0">
+              <span title="Đã xác thực CCCD" className="text-teal-700 shrink-0">
                 <ShieldCheck size={13} />
               </span>
             )}

@@ -1,23 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #0B0D10;
-  --color-primary-hover: #1E232B;
+  --color-primary: #202223;
+  --color-primary-hover: #303030;
   --color-primary-foreground: #ffffff;
-  --color-background: #F5F3EE;
+  --color-background: #F8F9FA;
   --color-surface: #FFFFFF;
-  --color-surface-muted: #EFECE5;
-  --color-border: #E5E1D8;
-  --color-obsidian: #0B0D10;
-  --color-obsidian-elevated: #14181F;
-  --color-volt: #D8FF4E;
+  --color-surface-muted: #F1F5F9;
+  --color-border: #E2E8F0;
 
-  --color-accent-50: #edf7f3;
-  --color-accent-100: #d7eee5;
-  --color-accent-500: #16a078;
-  --color-accent-600: #0f7a59;
-  --color-accent-700: #0b674b;
-  --color-accent-900: #064734;
+  --color-accent-50: #f0fdfa;
+  --color-accent-100: #ccfbf1;
+  --color-accent-500: #0d9488;
+  --color-accent-600: #0f766e;
+  --color-accent-700: #115e59;
+  --color-accent-900: #134e4a;
 
   --color-success-50: #edf7f1;
   --color-success-100: #d3ebdc;
@@ -45,12 +42,12 @@
   --font-display: 'Be Vietnam Pro', 'Space Grotesk', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-  --radius-control: 0.625rem;
-  --radius-surface: 0.875rem;
+  --radius-control: 0.25rem;
+  --radius-surface: 0.375rem;
 
-  --shadow-card: 0 1px 2px rgba(11, 13, 16, 0.04), 0 4px 12px rgba(11, 13, 16, 0.03);
-  --shadow-card-hover: 0 12px 28px -8px rgba(11, 13, 16, 0.12), 0 2px 6px rgba(11, 13, 16, 0.05);
-  --shadow-dialog: 0 24px 48px -12px rgba(11, 13, 16, 0.24);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-card-hover: 0 4px 10px -2px rgba(0, 0, 0, 0.08);
+  --shadow-dialog: 0 12px 28px -8px rgba(0, 0, 0, 0.16);
 }
 
 :root {
@@ -87,60 +84,16 @@
   scrollbar-color: rgba(15, 23, 42, 0.2) transparent;
 }
 
-/* Obsidian Vault x Warm Editorial Signature Surfaces */
-.vault-obsidian {
-  background-color: #0B0D10;
-  background-image:
-    radial-gradient(ellipse 80% 70% at 12% 0%, rgba(15, 122, 89, 0.24) 0%, transparent 58%),
-    radial-gradient(ellipse 60% 60% at 96% 100%, rgba(216, 255, 78, 0.08) 0%, transparent 52%),
-    linear-gradient(165deg, #11151B 0%, #0B0D10 60%, #07090C 100%);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-}
-
-.vault-grid-pattern {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 28px 28px;
-}
-
-.vault-paper-grid {
-  background-image:
-    linear-gradient(to right, rgba(11, 13, 16, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(11, 13, 16, 0.035) 1px, transparent 1px);
-  background-size: 32px 32px;
-}
-
-.vault-metallic-card {
-  background-color: #0B0D10;
-  background-image:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.01) 36%, rgba(15, 122, 89, 0.22) 72%, rgba(216, 255, 78, 0.14) 100%),
-    radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.28) 0%, transparent 55%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 22px 44px -16px rgba(11, 13, 16, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-}
-
 .vault-card {
   background-color: #FFFFFF;
-  border: 1px solid #E5E1D8;
+  border: 1px solid #E2E8F0;
   box-shadow: var(--shadow-card);
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.22s ease;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .vault-card:hover {
-  border-color: #0B0D10;
+  border-color: #94A3B8;
   box-shadow: var(--shadow-card-hover);
-  transform: translateY(-2px);
-}
-
-.auth-mesh {
-  background-color: #0B0D10;
-  background-image:
-    radial-gradient(circle at 18% 15%, rgba(15, 122, 89, 0.26) 0%, transparent 48%),
-    radial-gradient(circle at 88% 88%, rgba(216, 255, 78, 0.1) 0%, transparent 46%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: auto, auto, 32px 32px, 32px 32px;
 }
 
 * {

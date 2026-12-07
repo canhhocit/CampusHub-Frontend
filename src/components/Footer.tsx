@@ -1,109 +1,103 @@
 import { Link } from 'react-router-dom';
 import { BrandMark } from './common/BrandMark';
-import { Lock, ShieldCheck, CreditCard, ArrowUpRight } from 'lucide-react';
+import { Lock, ShieldCheck, CreditCard } from 'lucide-react';
 
 export const Footer = () => {
   return (
-    <footer className="vault-obsidian vault-grid-pattern text-slate-300 font-sans mt-auto border-t border-white/10">
-      <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
-          {/* Brand Editorial Column */}
-          <div className="lg:col-span-5 space-y-5">
-            <Link to="/" className="inline-flex items-center gap-3 group">
-              <BrandMark size="md" tone="emerald" />
+    <footer className="bg-white text-slate-600 font-sans mt-auto border-t border-slate-200">
+      <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8">
+          {/* Brand Column */}
+          <div className="lg:col-span-5 space-y-4">
+            <Link to="/" className="inline-flex items-center gap-2.5">
+              <BrandMark size="md" tone="dark" />
               <div>
-                <div className="flex items-center gap-2">
-                  <span className="font-display font-extrabold text-white text-lg tracking-tight">
-                    CampusHub
-                  </span>
-                  <span className="px-1.5 py-0.5 rounded bg-white/10 text-[#D8FF4E] font-mono text-[9px] font-bold tracking-widest uppercase">
-                    VAULT
-                  </span>
-                </div>
-                <span className="text-[11px] font-mono text-slate-400">
-                  DIGITAL COMMERCE &amp; SMART LOCKER INFRASTRUCTURE
+                <span className="font-display font-bold text-slate-900 text-base tracking-tight block">
+                  CampusHub
+                </span>
+                <span className="text-xs text-slate-500 block">
+                  Chợ sinh viên &amp; Smart Locker 24/7
                 </span>
               </div>
             </Link>
 
-            <p className="text-[13px] text-slate-400 leading-relaxed max-w-md">
-              Nền tảng thương mại số thế hệ mới cho cộng đồng sinh viên. Mọi giao dịch mua bán và cho thuê đều được bảo vệ qua cơ chế ký quỹ PayOS và bàn giao tự động 24/7 tại trạm Smart Locker.
+            <p className="text-sm text-slate-600 leading-relaxed max-w-md">
+              Nền tảng mua bán và cho thuê đồ dùng sinh viên P2P. Giao dịch được bảo vệ qua ký quỹ PayOS và bàn giao tự động tại các trạm tủ Smart Locker trong khuôn viên trường.
             </p>
 
-            <div className="flex flex-wrap items-center gap-2.5 pt-1 text-[11px] font-mono">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/10 text-emerald-300">
-                <ShieldCheck size={13} />
-                ESCROW 0% PHÍ
+            <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-slate-100 text-slate-700 font-medium">
+                <ShieldCheck size={13} className="text-teal-700" />
+                Ký quỹ 0% phí
               </span>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/10 text-slate-200">
-                <Lock size={13} className="text-[#D8FF4E]" />
-                SMART LOCKER 24/7
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-slate-100 text-slate-700 font-medium">
+                <Lock size={13} className="text-slate-700" />
+                Smart Locker 24/7
               </span>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/10 text-slate-200">
-                <CreditCard size={13} className="text-sky-400" />
-                VIETQR PAYOS
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-slate-100 text-slate-700 font-medium">
+                <CreditCard size={13} className="text-slate-700" />
+                VietQR PayOS
               </span>
             </div>
           </div>
 
           {/* Platform Links */}
-          <div className="lg:col-span-2 space-y-3.5">
-            <h4 className="font-mono text-[11px] font-bold text-[#D8FF4E] uppercase tracking-widest">
-              01 / Giao dịch
+          <div className="lg:col-span-2 space-y-3">
+            <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+              Giao dịch
             </h4>
-            <ul className="space-y-2.5 text-[13px]">
+            <ul className="space-y-2 text-sm">
               <li>
-                <Link to="/marketplace" className="text-slate-400 hover:text-white transition-colors">
+                <Link to="/marketplace" className="text-slate-600 hover:text-slate-900 transition-colors">
                   Sàn thương mại
                 </Link>
               </li>
               <li>
-                <Link to="/marketplace?listingType=RENT" className="text-slate-400 hover:text-white transition-colors">
+                <Link to="/marketplace?listingType=RENT" className="text-slate-600 hover:text-slate-900 transition-colors">
                   Thiết bị cho thuê
                 </Link>
               </li>
               <li>
-                <Link to="/marketplace/new" className="text-slate-400 hover:text-white transition-colors">
-                  Đăng tin niêm yết
+                <Link to="/marketplace/new" className="text-slate-600 hover:text-slate-900 transition-colors">
+                  Đăng tin mới
                 </Link>
               </li>
               <li>
-                <Link to="/smart-locker" className="inline-flex items-center gap-1 text-slate-300 hover:text-[#D8FF4E] transition-colors">
-                  <span>Mô phỏng tủ 3D</span>
-                  <ArrowUpRight size={13} />
+                <Link to="/smart-locker" className="text-slate-600 hover:text-slate-900 transition-colors">
+                  Mô phỏng tủ 3D
                 </Link>
               </li>
               <li>
-                <Link to="/kiosk" className="text-slate-400 hover:text-white transition-colors">
-                  Màn hình Kiosk tủ đồ
+                <Link to="/kiosk" className="text-slate-600 hover:text-slate-900 transition-colors">
+                  Màn hình Kiosk
                 </Link>
               </li>
             </ul>
           </div>
 
           {/* Support Links */}
-          <div className="lg:col-span-2 space-y-3.5">
-            <h4 className="font-mono text-[11px] font-bold text-[#D8FF4E] uppercase tracking-widest">
-              02 / Hạ tầng
+          <div className="lg:col-span-2 space-y-3">
+            <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+              Hỗ trợ
             </h4>
-            <ul className="space-y-2.5 text-[13px]">
+            <ul className="space-y-2 text-sm">
               <li>
-                <Link to="/about-guide" className="text-slate-400 hover:text-white transition-colors">
+                <Link to="/about-guide" className="text-slate-600 hover:text-slate-900 transition-colors">
                   Tổng quan nền tảng
                 </Link>
               </li>
               <li>
-                <Link to="/about-guide#how-it-works" className="text-slate-400 hover:text-white transition-colors">
+                <Link to="/about-guide#how-it-works" className="text-slate-600 hover:text-slate-900 transition-colors">
                   Quy trình Smart Locker
                 </Link>
               </li>
               <li>
-                <Link to="/verify-identity" className="text-slate-400 hover:text-white transition-colors">
+                <Link to="/verify-identity" className="text-slate-600 hover:text-slate-900 transition-colors">
                   Xác thực CCCD eKYC
                 </Link>
               </li>
               <li>
-                <Link to="/about-guide#faq" className="text-slate-400 hover:text-white transition-colors">
+                <Link to="/about-guide#faq" className="text-slate-600 hover:text-slate-900 transition-colors">
                   Câu hỏi thường gặp
                 </Link>
               </li>
@@ -111,30 +105,29 @@ export const Footer = () => {
           </div>
 
           {/* Trust & Protection Box */}
-          <div className="lg:col-span-3 space-y-3.5">
-            <h4 className="font-mono text-[11px] font-bold text-[#D8FF4E] uppercase tracking-widest">
-              03 / Bảo vệ người mua
+          <div className="lg:col-span-3 space-y-3">
+            <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+              Bảo vệ người mua
             </h4>
-            <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/10 space-y-2.5 text-xs text-slate-300">
-              <div className="flex items-center gap-2 font-mono text-[10px] text-emerald-400 uppercase tracking-wider">
-                <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                <span>Escrow Protection Active</span>
+            <div className="p-4 rounded-md bg-slate-50 border border-slate-200 space-y-2 text-xs text-slate-600">
+              <div className="font-semibold text-teal-700">
+                Cơ chế ký quỹ an toàn
               </div>
-              <p className="leading-relaxed text-slate-300">
-                Tiền giao dịch được ký quỹ an toàn và chỉ giải ngân khi người mua xác nhận đã mở tủ nhận đúng hàng.
+              <p className="leading-relaxed">
+                Tiền giao dịch được giữ hộ an toàn và chỉ giải ngân khi người mua xác nhận đã mở tủ nhận đúng hàng.
               </p>
-              <p className="text-[11px] font-mono text-slate-400 pt-1 border-t border-white/10">
-                SUPPORT: <span className="text-white">support@campushub.vn</span>
+              <p className="text-xs text-slate-500 pt-2 border-t border-slate-200">
+                Hỗ trợ: <span className="font-medium text-slate-900">support@campushub.vn</span>
               </p>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="border-t border-white/10 bg-black/30 py-4">
-        <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] font-mono text-slate-400">
-          <span>CAMPUSHUB VAULT — STUDENT DIGITAL COMMERCE &amp; SMART LOCKER</span>
-          <span>© 2026 CAMPUSHUB PLATFORM</span>
+      <div className="border-t border-slate-200 bg-slate-50 py-3.5">
+        <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+          <span>CampusHub — Nền tảng thương mại sinh viên &amp; Smart Locker</span>
+          <span>© 2026 CampusHub</span>
         </div>
       </div>
     </footer>
