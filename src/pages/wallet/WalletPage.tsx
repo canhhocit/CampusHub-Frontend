@@ -188,29 +188,24 @@ export const WalletPage = () => {
       <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <UserNavTabs />
 
-        {/* 1. Header & Fintech Vault Balance Cards */}
+        {/* 1. Header & Balance Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {/* Card 1: Obsidian Titanium Virtual Wallet Card */}
-          <div className="vault-metallic-card rounded-2xl p-6 text-white space-y-4 flex flex-col justify-between relative overflow-hidden">
+          {/* Card 1: Available Balance */}
+          <div className="bg-white rounded-md border border-slate-200 p-5 shadow-[var(--shadow-card)] space-y-3 flex flex-col justify-between">
             <div className="flex items-center justify-between">
-              <div>
-                <span className="font-mono text-[10px] font-bold text-[#D8FF4E] uppercase tracking-widest block">
-                  CAMPUSHUB VAULT CARD
-                </span>
-                <span className="text-xs font-medium text-slate-300">
-                  Số dư khả dụng
-                </span>
-              </div>
-              <div className="w-9 h-9 rounded-xl bg-white/10 border border-white/15 text-[#D8FF4E] flex items-center justify-center">
-                <Wallet size={17} />
+              <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                Số dư khả dụng
+              </span>
+              <div className="w-8 h-8 rounded bg-emerald-50 text-[#0f7a59] flex items-center justify-center border border-emerald-200">
+                <Wallet size={16} />
               </div>
             </div>
             <div>
-              <div className="font-mono text-2xl sm:text-3xl font-extrabold text-white tracking-tight tabular-nums">
+              <div className="font-mono text-2xl sm:text-3xl font-bold text-[#0f7a59] tracking-tight tabular-nums">
                 {isWalletLoading ? '...' : formatVND(wallet?.balance || 0)}
               </div>
-              <span className="text-[11px] text-slate-300/80 mt-1 block">
-                Tiền bán hàng &amp; cọc đã hoàn tất ký quỹ
+              <span className="text-[11px] text-slate-500 mt-1 block">
+                Tiền bán hàng &amp; cọc đã hoàn tất
               </span>
             </div>
             <button
@@ -219,41 +214,41 @@ export const WalletPage = () => {
                 setWithdrawModalOpen(true);
               }}
               disabled={!wallet || wallet.balance < 50000 || bankAccounts.length === 0}
-              className="w-full py-2.5 bg-[#D8FF4E] hover:bg-[#c8f236] disabled:opacity-40 disabled:cursor-not-allowed text-[#0B0D10] text-xs font-bold rounded-xl transition flex items-center justify-center gap-1.5"
+              className="w-full py-2 bg-[#0f7a59] hover:bg-[#0b674b] disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-semibold rounded transition flex items-center justify-center gap-1.5"
             >
-              <ArrowDownLeft size={14} strokeWidth={2.5} />
+              <ArrowDownLeft size={14} />
               <span>Rút tiền về ngân hàng</span>
             </button>
           </div>
 
           {/* Card 2: Frozen Balance */}
-          <div className="bg-white rounded-2xl border border-[#E5E1D8] p-6 shadow-[var(--shadow-card)] space-y-4 flex flex-col justify-between">
+          <div className="bg-white rounded-md border border-slate-200 p-5 shadow-[var(--shadow-card)] space-y-3 flex flex-col justify-between">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[11px] font-bold text-slate-500 uppercase tracking-widest">
+              <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
                 Đang xử lý rút
               </span>
-              <div className="w-9 h-9 rounded-xl bg-[#F5F3EE] border border-[#E5E1D8] text-[#0B0D10] flex items-center justify-center">
+              <div className="w-8 h-8 rounded bg-slate-100 text-slate-600 flex items-center justify-center border border-slate-200">
                 <Clock size={16} />
               </div>
             </div>
             <div>
-              <div className="font-mono text-2xl sm:text-3xl font-extrabold text-[#0B0D10] tracking-tight tabular-nums">
+              <div className="font-mono text-2xl sm:text-3xl font-bold text-[#111315] tracking-tight tabular-nums">
                 {isWalletLoading ? '...' : formatVND(wallet?.frozenBalance || 0)}
               </div>
               <span className="text-[11px] text-slate-500 mt-1 block">
                 Yêu cầu rút đang chờ đối soát duyệt chi
               </span>
             </div>
-            <div className="text-[11px] text-slate-600 bg-[#FAF8F4] p-2.5 rounded-xl border border-[#E5E1D8] flex items-center gap-1.5">
-              <ShieldCheck size={13} className="text-accent-700 shrink-0" />
+            <div className="text-[11px] text-slate-600 bg-[#f8f9fa] p-2.5 rounded border border-slate-200 flex items-center gap-1.5">
+              <ShieldCheck size={13} className="text-[#0f7a59] shrink-0" />
               <span>Tự động hoàn lại nếu lệnh rút bị hủy</span>
             </div>
           </div>
 
           {/* Card 3: Bank Accounts Widget */}
-          <div className="bg-white rounded-2xl border border-[#E5E1D8] p-6 shadow-[var(--shadow-card)] space-y-3 flex flex-col justify-between">
+          <div className="bg-white rounded-md border border-slate-200 p-5 shadow-[var(--shadow-card)] space-y-3 flex flex-col justify-between">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[11px] font-bold text-slate-500 uppercase tracking-widest">
+              <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
                 Tài khoản ngân hàng
               </span>
               <button
@@ -261,7 +256,7 @@ export const WalletPage = () => {
                   setErrorMessage(null);
                   setBankModalOpen(true);
                 }}
-                className="text-xs font-bold text-accent-700 hover:text-accent-900 flex items-center gap-1"
+                className="text-xs font-semibold text-[#0f7a59] hover:text-[#0b674b] flex items-center gap-1"
               >
                 <Plus size={13} /> Thêm mới
               </button>

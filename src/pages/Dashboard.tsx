@@ -96,26 +96,26 @@ export const Dashboard = () => {
         <UserNavTabs />
 
         {/* Account Summary Header */}
-        <section className="bg-white rounded-2xl border border-[#E5E1D8] p-6 sm:p-8 shadow-[var(--shadow-card)] space-y-6">
+        <section className="bg-white rounded-md border border-slate-200 p-6 sm:p-7 shadow-[var(--shadow-card)] space-y-6">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
             <div className="flex items-center gap-4">
               <div className="relative">
-                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#0B0D10] text-[#D8FF4E] font-mono font-bold flex items-center justify-center text-xl shrink-0">
+                <div className="w-14 h-14 rounded-md bg-[#111315] text-white font-semibold flex items-center justify-center text-xl shrink-0">
                   {user?.fullName?.charAt(0) || user?.username?.charAt(0).toUpperCase() || 'U'}
                 </div>
                 {user?.identityVerified && (
                   <span
-                    className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center ring-2 ring-white"
+                    className="absolute -bottom-1 -right-1 w-5 h-5 rounded bg-[#0f7a59] text-white flex items-center justify-center ring-2 ring-white"
                     title="Đã xác thực CCCD"
                   >
-                    <ShieldCheck size={13} strokeWidth={2.5} />
+                    <ShieldCheck size={12} strokeWidth={2.5} />
                   </span>
                 )}
               </div>
 
               <div className="space-y-1">
                 <div className="flex items-center gap-2.5 flex-wrap">
-                  <h1 className="font-display text-xl sm:text-2xl font-extrabold text-[#0B0D10] tracking-tight">
+                  <h1 className="text-xl sm:text-2xl font-bold text-[#111315] tracking-tight">
                     {user?.fullName || user?.username}
                   </h1>
                   {user?.identityReviewStatus === 'APPROVED' || user?.identityVerified ? (

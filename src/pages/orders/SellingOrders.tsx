@@ -261,10 +261,7 @@ export const SellingOrders = () => {
         {/* Page Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
           <div>
-            <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-accent-700 block mb-1">
-              SELLER FULFILLMENT · SMART LOCKER
-            </span>
-            <h1 className="font-display text-xl sm:text-2xl font-extrabold text-[#0B0D10] tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-bold text-[#111315] tracking-tight">
               Đơn bán của tôi
             </h1>
             <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
@@ -273,43 +270,43 @@ export const SellingOrders = () => {
           </div>
 
           {/* Filter Tabs */}
-          <div className="flex items-center gap-1 bg-white border border-[#E5E1D8] p-1 rounded-xl text-xs font-medium overflow-x-auto shadow-[var(--shadow-card)]">
+          <div className="flex items-center gap-0.5 bg-white border border-slate-200 p-0.5 rounded text-xs font-medium overflow-x-auto">
             <button
               onClick={() => setFilterGroup('ALL')}
-              className={`px-3 py-1.5 rounded-lg transition whitespace-nowrap ${
+              className={`px-3 py-1.5 rounded-sm transition whitespace-nowrap ${
                 filterGroup === 'ALL'
-                  ? 'bg-[#0B0D10] text-white font-semibold'
-                  : 'text-slate-600 hover:text-[#0B0D10]'
+                  ? 'bg-[#111315] text-white font-semibold'
+                  : 'text-slate-600 hover:text-[#111315]'
               }`}
             >
               Tất cả ({pageData?.content?.length || 0})
             </button>
             <button
               onClick={() => setFilterGroup('PENDING')}
-              className={`px-3 py-1.5 rounded-lg transition whitespace-nowrap ${
+              className={`px-3 py-1.5 rounded-sm transition whitespace-nowrap ${
                 filterGroup === 'PENDING'
-                  ? 'bg-[#0B0D10] text-white font-semibold'
-                  : 'text-slate-600 hover:text-[#0B0D10]'
+                  ? 'bg-[#111315] text-white font-semibold'
+                  : 'text-slate-600 hover:text-[#111315]'
               }`}
             >
               Cần xác nhận
             </button>
             <button
               onClick={() => setFilterGroup('DEPOSIT')}
-              className={`px-3 py-1.5 rounded-lg transition whitespace-nowrap ${
+              className={`px-3 py-1.5 rounded-sm transition whitespace-nowrap ${
                 filterGroup === 'DEPOSIT'
-                  ? 'bg-[#0B0D10] text-white font-semibold'
-                  : 'text-slate-600 hover:text-[#0B0D10]'
+                  ? 'bg-[#111315] text-white font-semibold'
+                  : 'text-slate-600 hover:text-[#111315]'
               }`}
             >
               Cần gửi tủ đồ
             </button>
             <button
               onClick={() => setFilterGroup('DONE')}
-              className={`px-3 py-1.5 rounded-lg transition whitespace-nowrap ${
+              className={`px-3 py-1.5 rounded-sm transition whitespace-nowrap ${
                 filterGroup === 'DONE'
-                  ? 'bg-[#0B0D10] text-white font-semibold'
-                  : 'text-slate-600 hover:text-[#0B0D10]'
+                  ? 'bg-[#111315] text-white font-semibold'
+                  : 'text-slate-600 hover:text-[#111315]'
               }`}
             >
               Đang chờ lấy / Đã xong

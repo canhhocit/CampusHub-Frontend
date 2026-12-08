@@ -428,35 +428,35 @@ export const OrderDetail = () => {
   return (
     <div className="min-h-screen bg-background py-6 sm:py-8 font-sans">
       <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-        <p role="status" className="rounded-xl border border-[#E5E1D8] bg-white p-3 text-xs text-slate-600 shadow-[var(--shadow-card)]">
+        <p role="status" className="rounded border border-slate-200 bg-white p-3 text-xs text-slate-600">
           Chế độ mô phỏng Smart Locker: thao tác gửi và nhận hàng chưa điều khiển thiết bị vật lý.
         </p>
 
         {/* Breadcrumb Navigation */}
         <nav className="flex items-center gap-2 text-xs text-slate-500">
-          <Link to="/" className="hover:text-[#0B0D10] font-medium transition">
+          <Link to="/" className="hover:text-[#111315] font-medium transition">
             Trang chủ
           </Link>
           <span>/</span>
           <Link
             to={isSeller ? '/orders/selling' : '/orders/buying'}
-            className="hover:text-[#0B0D10] font-medium transition"
+            className="hover:text-[#111315] font-medium transition"
           >
             {isSeller ? 'Đơn bán' : 'Đơn mua'}
           </Link>
           <span>/</span>
-          <span className="text-[#0B0D10] font-mono font-bold">{order.orderNumber}</span>
+          <span className="text-[#111315] font-mono font-semibold">{order.orderNumber}</span>
         </nav>
 
         {/* Header Info Banner */}
-        <div className="bg-white rounded-2xl border border-[#E5E1D8] p-6 shadow-[var(--shadow-card)] space-y-6">
+        <div className="bg-white rounded-md border border-slate-200 p-6 shadow-[var(--shadow-card)] space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2.5 flex-wrap">
-                <h1 className="font-display text-xl sm:text-2xl font-extrabold text-[#0B0D10] tracking-tight">
+                <h1 className="text-xl sm:text-2xl font-bold text-[#111315] tracking-tight">
                   Chi tiết đơn hàng
                 </h1>
-                <span className="font-mono text-xs bg-[#0B0D10] text-[#D8FF4E] px-2.5 py-1 rounded-lg font-bold">
+                <span className="font-mono text-xs bg-slate-100 text-[#111315] border border-slate-200 px-2.5 py-1 rounded font-semibold">
                   {order.orderNumber}
                 </span>
               </div>

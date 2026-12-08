@@ -333,46 +333,43 @@ export const ProductDetail = () => {
   const hasMultipleMedia = allImages.length > 1 || Boolean(product.videoUrl && allImages.length > 0);
 
   return (
-    <div
-      className="min-h-screen bg-slate-50 pt-6 pb-24 sm:py-8 font-sans"
-      style={{ backgroundColor: 'var(--vault-canvas)' }}
-    >
-      <div className="w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-        {/* Editorial Breadcrumb Navigation */}
-        <nav className="flex items-center justify-between gap-3 flex-wrap">
+    <div className="min-h-screen bg-slate-50 pt-6 pb-24 sm:py-8 font-sans">
+      <div className="w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+        {/* Breadcrumb Navigation */}
+        <nav className="flex items-center justify-between gap-3 flex-wrap" aria-label="Đường dẫn trang">
           <div className="flex items-center gap-2 text-xs text-slate-500 flex-wrap">
-            <Link to="/" className="hover:text-[#0B0D10] font-medium transition-colors">
+            <Link to="/" className="hover:text-[#111315] font-medium transition-colors">
               Trang chủ
             </Link>
             <span className="text-slate-300">/</span>
-            <Link to="/marketplace" className="hover:text-[#0B0D10] font-medium transition-colors">
-              Sàn giao dịch
+            <Link to="/marketplace" className="hover:text-[#111315] font-medium transition-colors">
+              Chợ sinh viên
             </Link>
             <span className="text-slate-300">/</span>
             <Link
               to={product.category?.id ? `/marketplace?categoryId=${product.category.id}` : '/marketplace'}
-              className="hover:text-[#0B0D10] font-medium transition-colors"
+              className="hover:text-[#111315] font-medium transition-colors"
             >
               {getCategoryLabel(product.category)}
             </Link>
             <span className="text-slate-300">/</span>
-            <span className="text-[#0B0D10] font-semibold truncate max-w-50 sm:max-w-md">
+            <span className="text-[#111315] font-medium truncate max-w-50 sm:max-w-md">
               {product.title}
             </span>
           </div>
-          <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-[#E5E1D8] font-mono text-[11px] font-semibold text-slate-600">
-            LOT #{product.id}
+          <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded bg-white border border-slate-200 font-mono text-[11px] text-slate-500">
+            #{product.id}
           </span>
         </nav>
 
         {/* Main Product Details Card */}
-        <div className="bg-white rounded-3xl border border-[#E5E1D8] shadow-[var(--shadow-card)] overflow-hidden">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 divide-y lg:divide-y-0 lg:divide-x divide-[#EFECE5]">
+        <div className="bg-white rounded-md border border-slate-200 shadow-[var(--shadow-card)] overflow-hidden">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
             {/* Left Column: Product Imagery (lg:col-span-6) */}
-            <div className="lg:col-span-6 p-5 sm:p-8 flex flex-col justify-between bg-[#FAF8F4] space-y-4">
-              <div className="space-y-4">
+            <div className="lg:col-span-6 p-4 sm:p-6 flex flex-col justify-between bg-[#f8f9fa] space-y-4">
+              <div className="space-y-3">
                 {/* Main Media Viewer */}
-                <div className="aspect-square bg-[#EFECE5] rounded-2xl border border-[#E5E1D8] overflow-hidden relative flex items-center justify-center">
+                <div className="aspect-square bg-slate-100 rounded border border-slate-200 overflow-hidden relative flex items-center justify-center">
                   {currentMedia?.type === 'VIDEO' ? (
                     <video
                       src={getMediaUrl(currentMedia.url)}
@@ -394,17 +391,17 @@ export const ProductDetail = () => {
                   )}
 
                   {/* Status Badges Overlay */}
-                  <div className="absolute top-3 left-3 flex flex-col gap-1.5 items-start pointer-events-none">
-                    <span className="px-2.5 py-1 rounded-lg font-mono text-[11px] font-bold uppercase tracking-wider bg-[#0B0D10]/88 backdrop-blur-md text-white ring-1 ring-white/15">
+                  <div className="absolute top-2.5 left-2.5 flex flex-col gap-1 items-start pointer-events-none">
+                    <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#111315]/85 text-white">
                       {getCategoryLabel(product.category)}
                     </span>
                     {product.listingType === 'RENT' && (
-                      <span className="px-2.5 py-0.5 rounded-md font-mono text-[10px] font-bold uppercase tracking-wider bg-[#0B0D10] text-[#D8FF4E] ring-1 ring-white/10">
+                      <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#0f7a59] text-white">
                         Cho thuê
                       </span>
                     )}
                     {product.listingType === 'BOTH' && (
-                      <span className="px-2.5 py-0.5 rounded-md font-mono text-[10px] font-bold uppercase tracking-wider bg-[#0B0D10] text-[#D8FF4E] ring-1 ring-white/10">
+                      <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#0f7a59] text-white">
                         Bán &amp; Cho thuê
                       </span>
                     )}
@@ -488,26 +485,26 @@ export const ProductDetail = () => {
             <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-6">
               <div className="space-y-6">
                 {/* Title & Metadata */}
-                <div className="space-y-2.5">
-                  <div className="flex items-center gap-2 font-mono text-[11px] text-slate-500 font-bold uppercase tracking-wider">
-                    <Tag size={12} className="text-accent-700" />
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
+                    <Tag size={13} className="text-slate-400" />
                     <span>{getCategoryLabel(product.category)}</span>
-                    <span className="text-slate-300">/</span>
-                    <span className="text-slate-400">LOT #{product.id}</span>
+                    <span className="text-slate-300">·</span>
+                    <span className="font-mono text-slate-400">#{product.id}</span>
                   </div>
 
-                  <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0B0D10] tracking-tight leading-tight">
+                  <h1 className="text-2xl sm:text-[26px] font-bold text-[#111315] tracking-tight leading-snug">
                     {product.title}
                   </h1>
 
                   <div className="flex flex-wrap items-center gap-2.5 text-xs text-slate-500 pt-0.5">
-                    <span className="flex items-center gap-1 font-mono text-[11px]">
-                      <Clock size={12} /> {formatDate(product.createdAt)}
+                    <span className="flex items-center gap-1">
+                      <Clock size={12} /> Đăng ngày {formatDate(product.createdAt)}
                     </span>
                     <span className="text-slate-300">·</span>
                     {product.locker ? (
-                      <span className="inline-flex items-center gap-1 text-[#0B0D10] font-semibold bg-[#F5F3EE] px-2.5 py-1 rounded-lg border border-[#E5E1D8]">
-                        <MapPin size={12} className="text-accent-700" /> {product.locker.name} ({product.locker.location})
+                      <span className="inline-flex items-center gap-1 text-[#0f7a59] font-medium bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                        <MapPin size={12} /> {product.locker.name} ({product.locker.location})
                       </span>
                     ) : (
                       <span className="inline-flex items-center gap-1 text-slate-700 font-medium">
@@ -517,44 +514,40 @@ export const ProductDetail = () => {
                   </div>
                 </div>
 
-                {/* Obsidian Vault Fintech Price Display */}
-                <div className="vault-obsidian vault-grid-pattern p-5 sm:p-6 rounded-2xl text-white space-y-4">
-                  {/* Purchase Price if applicable */}
+                {/* Clean Marketplace Price Box */}
+                <div className="p-4 sm:p-5 rounded-md bg-[#f8f9fa] border border-slate-200 space-y-3.5">
                   {isForSale && (
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-slate-400 block mb-1">
-                          {product.listingType === 'BOTH' ? 'Giá mua đứt niêm yết' : 'Giá chuyển nhượng'}
+                        <span className="text-xs font-medium text-slate-500 block mb-0.5">
+                          {product.listingType === 'BOTH' ? 'Giá mua đứt' : 'Giá chuyển nhượng'}
                         </span>
-                        <span className="text-3xl sm:text-[34px] font-extrabold text-white font-mono tabular-nums tracking-tight leading-none">
+                        <span className="text-2xl sm:text-3xl font-bold text-[#111315] font-mono tabular-nums tracking-tight">
                           {formatPrice(product.price || 0)}
                         </span>
                       </div>
-                      <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 bg-[#D8FF4E] text-[#0B0D10] rounded-lg shrink-0">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 bg-white text-[#0f7a59] rounded border border-emerald-200 shrink-0">
                         <ShieldCheck size={12} />
                         Bảo vệ ký quỹ
                       </span>
                     </div>
                   )}
 
-                  {/* Rental Price if applicable */}
                   {isForRent && (
-                    <div className={`flex items-start justify-between gap-3 ${isForSale ? 'pt-4 border-t border-white/10' : ''}`}>
+                    <div className={`flex items-start justify-between gap-3 ${isForSale ? 'pt-3.5 border-t border-slate-200' : ''}`}>
                       <div>
-                        <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-slate-400 block mb-1">
-                          Đơn giá cho thuê
-                        </span>
+                        <span className="text-xs font-medium text-slate-500 block mb-0.5">Đơn giá cho thuê</span>
                         <div className="flex items-baseline gap-1.5">
-                          <span className="text-2xl sm:text-[26px] font-extrabold text-[#D8FF4E] font-mono tabular-nums tracking-tight">
+                          <span className="text-xl sm:text-2xl font-bold text-[#0f7a59] font-mono tabular-nums tracking-tight">
                             {formatPrice(product.rentPricePerDay || 0)}
                           </span>
-                          <span className="font-mono text-xs text-slate-400">/ ngày</span>
+                          <span className="text-xs text-slate-500">/ ngày</span>
                         </div>
-                        <span className="text-[11px] text-slate-300 block mt-1.5">
-                          Tiền cọc bảo đảm: <strong className="font-mono tabular-nums text-white">{formatPrice(product.depositAmount || 0)}</strong> (hoàn 100% khi trả đồ)
+                        <span className="text-[11px] text-slate-500 block mt-1">
+                          Tiền cọc bảo đảm: <strong className="font-mono tabular-nums text-[#111315]">{formatPrice(product.depositAmount || 0)}</strong> (hoàn 100% khi trả đồ)
                         </span>
                       </div>
-                      <span className="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 bg-white/10 text-white border border-white/15 rounded-lg shrink-0">
+                      <span className="text-[11px] font-medium px-2.5 py-1 bg-[#111315] text-white rounded shrink-0">
                         Cho thuê
                       </span>
                     </div>
@@ -562,36 +555,36 @@ export const ProductDetail = () => {
                 </div>
 
                 {/* Seller Profile Card */}
-                <div className="p-4 rounded-2xl border border-[#E5E1D8] bg-[#FAF8F4] space-y-3">
-                  <span className="font-mono text-[10px] font-bold text-slate-500 uppercase tracking-widest block">
-                    Người niêm yết
+                <div className="p-4 rounded-md border border-slate-200 bg-white space-y-2.5">
+                  <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">
+                    Thông tin người bán
                   </span>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <div className="w-11 h-11 rounded-xl bg-[#0B0D10] text-[#D8FF4E] font-mono font-bold flex items-center justify-center text-sm shadow-xs">
+                      <div className="w-10 h-10 rounded bg-[#111315] text-white font-semibold flex items-center justify-center text-sm shrink-0">
                         {product.owner?.fullName?.charAt(0) || product.owner?.username?.charAt(0) || 'U'}
                       </div>
                       <div>
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="font-display font-bold text-[#0B0D10] text-sm">
+                          <span className="font-semibold text-[#111315] text-sm">
                             {product.owner?.fullName || product.owner?.username}
                           </span>
                           {product.owner?.identityVerified && (
                             <span
-                              className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200/70"
+                              className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-[#0f7a59] border border-emerald-200"
                               title="Tài khoản đã xác minh CCCD"
                             >
-                              <ShieldCheck size={12} className="text-emerald-700" />
+                              <ShieldCheck size={12} />
                               Đã xác thực CCCD
                             </span>
                           )}
                         </div>
-                        <span className="text-xs font-mono text-slate-500">
+                        <span className="text-xs text-slate-500">
                           @{product.owner?.username || 'member'} · Sinh viên trong trường
                         </span>
                         {sellerRating && sellerRating.totalReviews > 0 ? (
                           <div className="flex items-center gap-1.5 mt-1 text-xs">
-                            <span className="flex items-center text-amber-600 font-mono font-bold">
+                            <span className="flex items-center text-amber-600 font-semibold">
                               <Star size={13} className="fill-amber-400 text-amber-500 mr-0.5" />
                               {Number(sellerRating.averageRating ?? 0).toFixed(1)} / 5.0
                             </span>
@@ -608,10 +601,10 @@ export const ProductDetail = () => {
 
                 {/* Description */}
                 <div className="space-y-2">
-                  <h3 className="font-mono text-[11px] font-bold text-slate-500 uppercase tracking-widest">
-                    Mô tả chi tiết từ người bán
+                  <h3 className="text-xs font-semibold text-[#111315] uppercase tracking-wider">
+                    Mô tả chi tiết
                   </h3>
-                  <div className="text-sm text-slate-700 leading-relaxed whitespace-pre-wrap bg-[#FAF8F4] p-4 rounded-2xl border border-[#E5E1D8] min-h-25">
+                  <div className="text-sm text-slate-700 leading-relaxed whitespace-pre-wrap bg-[#f8f9fa] p-4 rounded-md border border-slate-200 min-h-25">
                     {product.description || 'Người bán chưa cung cấp thêm mô tả chi tiết cho sản phẩm này.'}
                   </div>
                 </div>

@@ -11,24 +11,18 @@ import {
   MapPin,
   X,
   ArrowUpDown,
-  ArrowUpRight,
   ShieldCheck,
   Lock,
-  Box,
-  Plus,
 } from 'lucide-react';
 import { ProductCard } from '../../components/ProductCard';
 import { ProductCardSkeleton } from '../../components/common/Skeleton';
 import { EmptyState } from '../../components/common/EmptyState';
 import { SavedSearchPanel } from '../../components/SavedSearchPanel';
 import { getCategoryLabel } from '../../utils/categoryLabel';
-import { useAuth } from '../../contexts/AuthContext';
 
 export const MarketplaceList = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const { isAuthenticated } = useAuth();
 
-  // Query Params
   const rawPage = Number(searchParams.get('page') || 0);
   const page = Number.isSafeInteger(rawPage) && rawPage >= 0 ? rawPage : 0;
   const categoryId = searchParams.get('categoryId') || '';
@@ -40,7 +34,6 @@ export const MarketplaceList = () => {
   const sort = searchParams.get('sort') || 'createdAt';
   const direction = searchParams.get('direction') || 'desc';
 
-  // Local input states
   const [searchInput, setSearchInput] = useState(search);
   const [priceMinInput, setPriceMinInput] = useState(minPrice);
   const [priceMaxInput, setPriceMaxInput] = useState(maxPrice);
@@ -56,13 +49,11 @@ export const MarketplaceList = () => {
     setPriceMaxInput(maxPrice);
   }, [minPrice, maxPrice]);
 
-  // Fetch Categories
   const { data: categories } = useQuery<Category[]>({
     queryKey: ['categories'],
     queryFn: () => axiosInstance.get('/api/v1/categories').then((res) => res.data),
   });
 
-  // Fetch Lockers
   const { data: lockersPage } = useQuery<PageResponse<Locker>>({
     queryKey: ['lockers-filter'],
     queryFn: () => axiosInstance.get('/api/v1/lockers?size=50').then((res) => res.data),
@@ -79,7 +70,6 @@ export const MarketplaceList = () => {
     );
   });
 
-  // Fetch public active products
   const { data: productsPage, isLoading, isError, refetch } = useQuery<PageResponse<Product>>({
     queryKey: ['products', page, categoryId, search, minPrice, maxPrice, listingType, lockerId, sort, direction],
     queryFn: () =>
@@ -101,7 +91,6 @@ export const MarketplaceList = () => {
         .then((res) => res.data),
   });
 
-  // Handlers
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSearchParams((prev) => {
@@ -226,58 +215,36 @@ export const MarketplaceList = () => {
   const quickKeywords = ['Giáo trình', 'Casio', 'IELTS', 'Bàn phím', 'Tai nghe', 'Đèn bàn'];
 
   return (
-    <div className="min-h-screen bg-background font-sans text-slate-900">
-      {/* Clean Marketplace Masthead */}
+    <div className="min-h-screen bg-background font-sans text-primary">
+      {/* Compact Modern Marketplace Masthead */}
       <section className="border-b border-slate-200 bg-white">
-        <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-4 space-y-4">
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-3 border-b border-slate-100">
-            <div className="space-y-1.5 max-w-2xl">
-              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                <span className="inline-flex items-center gap-1 font-semibold text-teal-700">
-                  <ShieldCheck size={14} />
-                  Ký quỹ PayOS 0₫
-                </span>
-                <span aria-hidden="true">·</span>
-                <span>
-                  {lockers.length > 0 ? `${lockers.length} trạm Smart Locker 24/7` : 'Smart Locker 24/7'}
-                </span>
-                <span aria-hidden="true">·</span>
-                <span>
-                  <strong className="font-semibold text-slate-900 tabular-nums">{productsPage?.totalElements ?? 0}</strong> tin niêm yết
-                </span>
+        <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-0 space-y-4">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div className="space-y-1">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#111315]">
+                  Chợ sinh viên CampusHub
+                </h1>
+                <div className="hidden sm:inline-flex items-center gap-2 text-xs text-slate-500 border-l border-slate-200 pl-2.5">
+                  <span className="inline-flex items-center gap-1 text-[#0f7a59] font-medium">
+                    <ShieldCheck size={13} /> Ký quỹ 0đ
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <Link
+                    to="/smart-locker"
+                    className="inline-flex items-center gap-1 hover:text-[#111315] transition-colors"
+                  >
+                    <Lock size={12} /> {lockers.length > 0 ? `${lockers.length} điểm Smart Locker` : 'Smart Locker 24/7'}
+                  </Link>
+                </div>
               </div>
-
-              <h1 className="font-display text-2xl sm:text-[28px] font-bold tracking-tight leading-snug text-slate-900">
-                Chợ sinh viên CampusHub
-              </h1>
-
-              <p className="text-sm text-slate-600 leading-relaxed">
-                Mua đứt hoặc thuê thiết bị học tập từ cộng đồng đã xác thực CCCD. Tiền chỉ giải ngân khi bạn kiểm tra đúng hàng tại tủ.
+              <p className="text-xs sm:text-sm text-slate-600">
+                Mua bán &amp; cho thuê đồ dùng học tập trong khuôn viên trường — kiểm tra hàng tại tủ trước khi giải ngân.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-              <Link
-                to="/smart-locker"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 text-xs font-semibold min-h-[40px] transition"
-              >
-                <Box size={15} className="text-teal-700" />
-                <span>Trải nghiệm tủ 3D</span>
-                <ArrowUpRight size={14} className="text-slate-400" />
-              </Link>
-              <Link
-                to={isAuthenticated ? '/marketplace/new' : '/login'}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#202223] hover:bg-[#303030] text-white text-xs font-semibold min-h-[40px] transition"
-              >
-                <Plus size={15} />
-                <span>Đăng tin bán / cho thuê</span>
-              </Link>
-            </div>
-          </div>
-
-          {/* Listing Type Tabs */}
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="inline-flex max-w-full flex-wrap items-center rounded-md bg-slate-100 border border-slate-200 p-1">
+            {/* Listing Type Segmented Control */}
+            <div className="inline-flex max-w-full flex-wrap items-center self-start rounded border border-slate-200 bg-[#f8f9fa] p-0.5 md:self-auto">
               {[
                 { value: '', label: 'Tất cả' },
                 { value: 'SALE', label: 'Mua đứt' },
@@ -288,33 +255,29 @@ export const MarketplaceList = () => {
                   key={opt.value || 'all'}
                   type="button"
                   onClick={() => handleListingTypeSelect(opt.value)}
-                  className={`rounded px-3.5 py-1.5 text-xs font-semibold transition ${
+                  className={`rounded-sm px-3 py-1.5 text-xs font-medium transition-colors ${
                     listingType === opt.value
-                      ? 'bg-[#202223] text-white shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-white/70'
+                      ? 'bg-[#111315] text-white'
+                      : 'text-slate-600 hover:text-[#111315]'
                   }`}
                 >
                   {opt.label}
                 </button>
               ))}
             </div>
-
-            <div className="hidden sm:flex items-center gap-4 text-xs text-slate-500">
-              <span>Xác thực CCCD</span>
-              <span>Hoàn tiền 100% nếu sai mô tả</span>
-            </div>
           </div>
 
           {/* Mobile Search Bar (Navbar hides search on < md) */}
           <form onSubmit={handleSearchSubmit} className="md:hidden">
-            <div className="relative flex items-center overflow-hidden rounded-md border border-slate-200 bg-slate-50 transition-colors focus-within:border-slate-900 focus-within:bg-white">
-              <Search size={15} className="ml-3 text-slate-400 shrink-0" />
+            <div className="relative flex items-center overflow-hidden rounded border border-slate-300 bg-[#f8f9fa] transition-colors focus-within:bg-white focus-within:border-[#111315]">
+              <Search size={15} className="ml-3 text-slate-400 shrink-0" aria-hidden="true" />
               <input
-                type="text"
+                type="search"
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder="Tìm giáo trình, máy tính Casio, đồ KTX..."
-                className="w-full min-w-0 bg-transparent px-2.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-500 focus:outline-hidden"
+                aria-label="Tìm kiếm sản phẩm"
+                className="w-full min-w-0 bg-transparent px-2.5 py-2 text-sm text-[#111315] placeholder:text-slate-500 focus:outline-none"
               />
               {searchInput && (
                 <button
@@ -328,23 +291,23 @@ export const MarketplaceList = () => {
               )}
               <button
                 type="submit"
-                className="min-h-11 shrink-0 bg-[#202223] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#303030]"
+                className="min-h-11 shrink-0 bg-[#111315] px-4 text-sm font-semibold text-white transition-colors hover:bg-slate-800"
               >
                 Tìm
               </button>
             </div>
           </form>
 
-          {/* Horizontal Category Pill Rail */}
+          {/* Horizontal Category Tabs (Single Source of Truth) */}
           {categories && categories.length > 0 && (
-            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1">
+            <div className="h-scroller items-center gap-1 no-scrollbar -mb-px">
               <button
                 type="button"
                 onClick={() => handleCategorySelect('')}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-semibold shrink-0 transition border ${
+                className={`px-3 py-2.5 text-[13px] border-b-2 shrink-0 transition-colors ${
                   !categoryId
-                    ? 'bg-[#202223] text-white border-[#202223]'
-                    : 'bg-white text-slate-700 border-slate-200 hover:border-slate-400 hover:text-slate-900'
+                    ? 'border-[#0f7a59] text-[#111315] font-semibold'
+                    : 'border-transparent text-slate-600 hover:text-[#111315] hover:border-slate-300 font-medium'
                 }`}
               >
                 Tất cả danh mục
@@ -356,10 +319,10 @@ export const MarketplaceList = () => {
                     key={cat.id}
                     type="button"
                     onClick={() => handleCategorySelect(cat.id.toString())}
-                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-semibold shrink-0 transition border ${
+                    className={`px-3 py-2.5 text-[13px] border-b-2 shrink-0 transition-colors ${
                       isSelected
-                        ? 'bg-[#202223] text-white border-[#202223]'
-                        : 'bg-white text-slate-700 border-slate-200 hover:border-slate-400 hover:text-slate-900'
+                        ? 'border-[#0f7a59] text-[#111315] font-semibold'
+                        : 'border-transparent text-slate-600 hover:text-[#111315] hover:border-slate-300 font-medium'
                     }`}
                   >
                     {getCategoryLabel(cat)}
@@ -375,24 +338,24 @@ export const MarketplaceList = () => {
       <div className="bg-background py-4 font-sans sm:py-6">
         <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
           <SavedSearchPanel categories={categories ?? []} lockers={lockers} />
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
             {/* Left Sticky Filter Rail */}
             <aside
               className={`${
                 mobileFilterOpen ? 'block' : 'hidden'
-              } lg:sticky lg:top-32 lg:col-span-3 lg:block space-y-5 rounded-md border border-slate-200 bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.06)]`}
+              } lg:sticky lg:top-20 lg:col-span-3 lg:block space-y-5 rounded-md border border-slate-200 bg-white p-4 shadow-[var(--shadow-card)]`}
             >
-              <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-                <h2 className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
-                  <SlidersHorizontal size={13} className="text-teal-700" />
-                  Bộ lọc sàn
+              <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+                <h2 className="text-xs font-semibold text-[#111315] uppercase tracking-wider flex items-center gap-2">
+                  <SlidersHorizontal size={14} className="text-slate-500" />
+                  Bộ lọc
                 </h2>
                 <div className="flex items-center gap-2">
                   {hasActiveFilters && (
                     <button
                       type="button"
                       onClick={handleResetFilters}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-teal-700 hover:text-teal-900"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[#0f7a59] hover:text-[#0b674b]"
                     >
                       <RotateCcw size={12} /> Đặt lại
                     </button>
@@ -400,7 +363,7 @@ export const MarketplaceList = () => {
                   <button
                     type="button"
                     onClick={() => setMobileFilterOpen(false)}
-                    className="lg:hidden text-slate-400 hover:text-slate-900 p-1 rounded hover:bg-slate-100"
+                    className="lg:hidden text-slate-400 hover:text-[#111315] p-1 rounded hover:bg-slate-100"
                     aria-label="Đóng bộ lọc"
                   >
                     <X size={16} />
@@ -409,9 +372,9 @@ export const MarketplaceList = () => {
               </div>
 
               {/* Filter 1: Smart Locker Station */}
-              <div className="space-y-3">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-                  <MapPin size={12} className="text-teal-700" />
+              <div className="space-y-2.5">
+                <span className="text-xs font-semibold text-slate-800 flex items-center gap-1.5">
+                  <MapPin size={13} className="text-slate-400" />
                   Điểm tủ Smart Locker
                 </span>
 
@@ -422,15 +385,15 @@ export const MarketplaceList = () => {
                       value={lockerSearchTerm}
                       onChange={(e) => setLockerSearchTerm(e.target.value)}
                       placeholder="Tìm trạm tủ..."
-                      className="w-full pl-8 pr-7 py-2 text-xs border border-slate-200 rounded-md bg-slate-50 focus:bg-white focus:outline-hidden focus:border-slate-900"
+                      className="w-full pl-8 pr-7 py-1.5 text-xs border border-slate-300 rounded bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#111315]"
                       aria-label="Tìm kiếm trạm tủ locker"
                     />
-                    <Search size={13} className="absolute left-2.5 top-2.5 text-slate-400" />
+                    <Search size={13} className="absolute left-2.5 top-2 text-slate-400" />
                     {lockerSearchTerm && (
                       <button
                         type="button"
                         onClick={() => setLockerSearchTerm('')}
-                        className="absolute right-2 top-2.5 text-slate-400 hover:text-slate-900"
+                        className="absolute right-2 top-2 text-slate-400 hover:text-[#111315]"
                         aria-label="Xóa tìm kiếm trạm tủ"
                       >
                         <X size={12} />
@@ -439,14 +402,14 @@ export const MarketplaceList = () => {
                   </div>
                 )}
 
-                <div className="max-h-52 overflow-y-auto pr-1 space-y-1.5 text-xs scrollbar-thin">
+                <div className="max-h-52 overflow-y-auto pr-1 space-y-1.5 text-xs scrollbar-thin scrollable-region">
                   <button
                     type="button"
                     onClick={() => handleLockerSelect('')}
-                    className={`w-full text-left px-3 py-2 rounded-md flex items-center justify-between transition-colors ${
+                    className={`w-full text-left px-2.5 py-2 rounded flex items-center justify-between transition-colors ${
                       !lockerId
-                        ? 'bg-[#202223] text-white font-semibold'
-                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                        ? 'bg-[#111315] text-white font-medium'
+                        : 'text-slate-600 hover:bg-slate-100 hover:text-[#111315]'
                     }`}
                   >
                     <span>Tất cả trạm tủ</span>
@@ -464,15 +427,13 @@ export const MarketplaceList = () => {
                           type="button"
                           key={lk.id}
                           onClick={() => handleLockerSelect(lk.id.toString())}
-                          className={`w-full text-left px-3 py-2 rounded-md transition-colors ${
+                          className={`w-full text-left px-2.5 py-2 rounded transition-colors ${
                             isSelected
-                              ? 'bg-[#202223] text-white font-semibold'
-                              : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                              ? 'bg-[#111315] text-white font-medium'
+                              : 'text-slate-600 hover:bg-slate-100 hover:text-[#111315]'
                           }`}
                         >
-                          <div className="truncate flex items-center justify-between gap-2">
-                            <span className="truncate">{lk.name}</span>
-                          </div>
+                          <div className="truncate">{lk.name}</div>
                           {lk.location && (
                             <p
                               className={`text-[11px] truncate mt-0.5 ${
@@ -490,12 +451,12 @@ export const MarketplaceList = () => {
               </div>
 
               {/* Filter 2: Price Range */}
-              <div className="pt-4 border-t border-slate-100 space-y-3">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 block">
+              <div className="pt-4 border-t border-slate-200 space-y-2.5">
+                <span className="text-xs font-semibold text-slate-800 block">
                   Khoảng giá (VND)
                 </span>
 
-                <form onSubmit={handleApplyPriceFilter} className="space-y-2.5">
+                <form onSubmit={handleApplyPriceFilter} className="space-y-2">
                   <div className="grid grid-cols-2 gap-2">
                     <input
                       type="number"
@@ -504,7 +465,7 @@ export const MarketplaceList = () => {
                       placeholder="Từ"
                       value={priceMinInput}
                       onChange={(e) => setPriceMinInput(e.target.value)}
-                      className="w-full px-2.5 py-2 border border-slate-200 rounded-md text-xs font-mono tabular-nums bg-slate-50 focus:bg-white focus:outline-hidden focus:border-slate-900"
+                      className="w-full px-2.5 py-1.5 border border-slate-300 rounded text-xs font-mono tabular-nums bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#111315]"
                     />
                     <input
                       type="number"
@@ -513,12 +474,12 @@ export const MarketplaceList = () => {
                       placeholder="Đến"
                       value={priceMaxInput}
                       onChange={(e) => setPriceMaxInput(e.target.value)}
-                      className="w-full px-2.5 py-2 border border-slate-200 rounded-md text-xs font-mono tabular-nums bg-slate-50 focus:bg-white focus:outline-hidden focus:border-slate-900"
+                      className="w-full px-2.5 py-1.5 border border-slate-300 rounded text-xs font-mono tabular-nums bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#111315]"
                     />
                   </div>
                   <button
                     type="submit"
-                    className="w-full py-2.5 bg-[#202223] hover:bg-[#303030] text-white rounded-md text-xs font-semibold transition"
+                    className="w-full py-2 bg-[#111315] hover:bg-slate-800 text-white rounded text-xs font-semibold transition"
                   >
                     Áp dụng khoảng giá
                   </button>
@@ -535,10 +496,10 @@ export const MarketplaceList = () => {
                       key={preset.label}
                       type="button"
                       onClick={() => handleQuickPrice(preset.min, preset.max)}
-                      className={`w-full text-left px-3 py-1.5 rounded-md text-xs transition-colors ${
+                      className={`w-full text-left px-2.5 py-1.5 rounded transition-colors ${
                         preset.active
-                          ? 'bg-teal-50 text-teal-800 font-semibold border border-teal-200'
-                          : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                          ? 'bg-emerald-50 text-[#0f7a59] font-semibold border border-emerald-200'
+                          : 'text-slate-600 hover:bg-slate-100 hover:text-[#111315]'
                       }`}
                     >
                       {preset.label}
@@ -548,9 +509,9 @@ export const MarketplaceList = () => {
               </div>
 
               {/* Popular Keywords */}
-              <div className="pt-4 border-t border-slate-100 space-y-2.5">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 block">
-                  Từ khóa nổi bật
+              <div className="pt-4 border-t border-slate-200 space-y-2.5">
+                <span className="text-xs font-semibold text-slate-800 block">
+                  Từ khóa phổ biến
                 </span>
                 <div className="flex flex-wrap gap-1.5">
                   {quickKeywords.map((kw) => (
@@ -567,8 +528,8 @@ export const MarketplaceList = () => {
                       }}
                       className={`px-2.5 py-1 rounded text-[11px] font-medium transition-colors border ${
                         search === kw
-                          ? 'bg-[#202223] text-white border-[#202223]'
-                          : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'
+                          ? 'bg-[#111315] text-white border-[#111315]'
+                          : 'bg-[#f8f9fa] hover:bg-slate-100 text-slate-700 border-slate-200'
                       }`}
                     >
                       {kw}
@@ -576,37 +537,28 @@ export const MarketplaceList = () => {
                   ))}
                 </div>
               </div>
-
-              {/* Escrow Notice Footer inside Rail */}
-              <div className="pt-4 border-t border-slate-100">
-                <div className="p-3 rounded-md bg-slate-50 border border-slate-200 flex items-start gap-2.5">
-                  <Lock size={14} className="text-teal-700 shrink-0 mt-0.5" />
-                  <p className="text-[11px] text-slate-600 leading-relaxed">
-                    Mọi sản phẩm trên sàn đều giao nhận qua tủ khóa điện tử và bảo vệ thanh toán 100%.
-                  </p>
-                </div>
-              </div>
             </aside>
 
             {/* Right Column: Sort Bar & Product Grid */}
             <div className="lg:col-span-9 space-y-4">
-              {/* Catalog Toolbar */}
-              <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-md bg-white border border-slate-200 shadow-[0_1px_2px_rgba(0,0,0,0.06)]">
+              {/* Toolbar */}
+              <div className="flex flex-wrap items-center justify-between gap-3 px-3.5 py-2.5 rounded-md bg-white border border-slate-200 shadow-[var(--shadow-card)]">
                 <div className="flex items-center gap-2.5">
                   <button
                     type="button"
                     onClick={() => setMobileFilterOpen(!mobileFilterOpen)}
-                    className="lg:hidden inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] bg-[#202223] text-white rounded-md text-xs font-semibold"
+                    className="lg:hidden inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] bg-white border border-slate-300 rounded text-xs font-semibold text-[#111315] hover:bg-slate-50"
                   >
                     <SlidersHorizontal size={13} />
                     <span>Bộ lọc</span>
+                    {hasActiveFilters && <span className="w-1.5 h-1.5 rounded-full bg-[#0f7a59]" />}
                   </button>
-                  <p className="text-xs sm:text-[13px] text-slate-600">
-                    Đang hiển thị{' '}
-                    <strong className="font-semibold text-slate-900 tabular-nums">
+                  <p className="text-xs sm:text-[13px] text-slate-500">
+                    Hiển thị{' '}
+                    <strong className="font-semibold text-[#111315] font-mono tabular-nums">
                       {productsPage?.totalElements || 0}
                     </strong>{' '}
-                    sản phẩm trên sàn
+                    sản phẩm
                   </p>
                 </div>
 
@@ -619,84 +571,58 @@ export const MarketplaceList = () => {
                       const [s, d] = e.target.value.split('-');
                       handleSortChange(s, d);
                     }}
-                    className="px-3 py-2 min-h-[44px] rounded-md border border-slate-200 bg-white text-xs font-semibold text-slate-900 hover:border-slate-400 focus:outline-hidden focus:border-slate-900 cursor-pointer"
+                    className="px-3 py-1.5 rounded border border-slate-300 bg-white text-xs font-medium text-[#111315] hover:border-slate-400 focus:outline-none focus:border-[#111315] cursor-pointer"
                   >
-                    <option value="createdAt-desc">Mới niêm yết nhất</option>
+                    <option value="createdAt-desc">Mới đăng nhất</option>
                     <option value="price-asc">Giá: Thấp đến cao</option>
                     <option value="price-desc">Giá: Cao đến thấp</option>
                   </select>
                 </div>
               </div>
 
-              {/* Quick Keyword Suggestions */}
-              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-                <span className="text-[11px] text-slate-500 shrink-0 mr-1">Gợi ý:</span>
-                {quickKeywords.map((kw) => (
-                  <button
-                    key={kw}
-                    type="button"
-                    onClick={() => {
-                      setSearchInput(kw);
-                      setSearchParams((prev) => {
-                        prev.set('search', kw);
-                        prev.set('page', '0');
-                        return prev;
-                      });
-                    }}
-                    className={`px-3 py-1.5 rounded text-xs font-medium border shrink-0 transition-colors ${
-                      search === kw
-                        ? 'bg-[#202223] text-white border-[#202223]'
-                        : 'bg-white text-slate-600 border-slate-200 hover:border-slate-400 hover:text-slate-900'
-                    }`}
-                  >
-                    {kw}
-                  </button>
-                ))}
-              </div>
-
               {/* Active Filters Row */}
               {hasActiveFilters && (
                 <div className="flex flex-wrap items-center gap-1.5 text-xs">
                   {search && (
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-white border border-slate-200 text-slate-900 font-medium">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-white border border-slate-200 text-[#111315] font-medium">
                       Từ khóa: &ldquo;{search}&rdquo;
-                      <button type="button" onClick={handleClearSearch} className="text-slate-400 hover:text-rose-600">
+                      <button type="button" onClick={handleClearSearch} className="text-slate-400 hover:text-rose-600" aria-label="Xóa bộ lọc từ khóa">
                         <X size={12} />
                       </button>
                     </span>
                   )}
                   {activeCategory && (
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-white border border-slate-200 text-slate-900 font-medium">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-white border border-slate-200 text-[#111315] font-medium">
                       {getCategoryLabel(activeCategory)}
-                      <button type="button" onClick={() => handleCategorySelect('')} className="text-slate-400 hover:text-rose-600">
+                      <button type="button" onClick={() => handleCategorySelect('')} className="text-slate-400 hover:text-rose-600" aria-label="Xóa bộ lọc danh mục">
                         <X size={12} />
                       </button>
                     </span>
                   )}
                   {activeLocker && (
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-white border border-slate-200 text-slate-900 font-medium">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-white border border-slate-200 text-[#111315] font-medium">
                       Tủ: {activeLocker.name}
-                      <button type="button" onClick={() => handleLockerSelect('')} className="text-slate-400 hover:text-rose-600">
+                      <button type="button" onClick={() => handleLockerSelect('')} className="text-slate-400 hover:text-rose-600" aria-label="Xóa bộ lọc trạm tủ">
                         <X size={12} />
                       </button>
                     </span>
                   )}
                   {listingType && (
-                    <span className="inline-flex items-center gap-1.5 rounded border border-slate-200 bg-white px-3 py-1 text-slate-900 font-medium">
+                    <span className="inline-flex items-center gap-1.5 rounded border border-slate-200 bg-white px-2.5 py-1 text-[#111315] font-medium">
                       {listingType === 'SALE' ? 'Mua đứt' : listingType === 'RENT' ? 'Cho thuê' : 'Bán & thuê'}
-                      <button type="button" onClick={() => handleListingTypeSelect('')} className="text-slate-400 hover:text-rose-600">
+                      <button type="button" onClick={() => handleListingTypeSelect('')} className="text-slate-400 hover:text-rose-600" aria-label="Xóa bộ lọc loại tin">
                         <X size={12} />
                       </button>
                     </span>
                   )}
                   {(minPrice || maxPrice) && (
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-white border border-slate-200 text-slate-900 font-medium tabular-nums">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-white border border-slate-200 text-[#111315] font-medium font-mono tabular-nums">
                       {minPrice && maxPrice
                         ? `${Number(minPrice).toLocaleString()}đ – ${Number(maxPrice).toLocaleString()}đ`
                         : minPrice
                           ? `>= ${Number(minPrice).toLocaleString()}đ`
                           : `<= ${Number(maxPrice).toLocaleString()}đ`}
-                      <button type="button" onClick={() => handleQuickPrice(undefined, undefined)} className="text-slate-400 hover:text-rose-600">
+                      <button type="button" onClick={() => handleQuickPrice(undefined, undefined)} className="text-slate-400 hover:text-rose-600" aria-label="Xóa bộ lọc khoảng giá">
                         <X size={12} />
                       </button>
                     </span>
@@ -704,17 +630,17 @@ export const MarketplaceList = () => {
                   <button
                     type="button"
                     onClick={handleResetFilters}
-                    className="text-xs text-teal-700 hover:text-teal-900 font-semibold ml-1"
+                    className="text-xs text-[#0f7a59] hover:text-[#0b674b] font-semibold ml-1"
                   >
                     Xóa tất cả
                   </button>
                 </div>
               )}
 
-              {/* Product Grid */}
+              {/* Product Grid (Intrinsic CSS Grid via .marketplace-grid) */}
               <div>
                 {isLoading ? (
-                  <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-4">
+                  <div className="marketplace-grid">
                     {Array.from({ length: 12 }).map((_, idx) => (
                       <ProductCardSkeleton key={idx} />
                     ))}
@@ -727,7 +653,7 @@ export const MarketplaceList = () => {
                     <button
                       type="button"
                       onClick={() => refetch()}
-                      className="px-4 py-2 bg-[#202223] text-white rounded-md text-xs font-semibold hover:bg-[#303030] transition"
+                      className="px-4 py-2 bg-[#111315] text-white rounded text-xs font-semibold hover:bg-slate-800 transition"
                     >
                       Thử lại
                     </button>
@@ -744,7 +670,7 @@ export const MarketplaceList = () => {
                     }
                   />
                 ) : (
-                  <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-4">
+                  <div className="marketplace-grid">
                     {productsPage?.content.map((product) => (
                       <ProductCard key={product.id} product={product} />
                     ))}
@@ -764,7 +690,7 @@ export const MarketplaceList = () => {
                         return prev;
                       })
                     }
-                    className="px-3.5 py-2 min-h-[44px] border border-slate-200 rounded-md text-xs font-semibold bg-white text-slate-700 hover:border-slate-400 hover:text-slate-900 disabled:opacity-40 disabled:cursor-not-allowed transition"
+                    className="px-3.5 py-2 border border-slate-300 rounded text-xs font-medium bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition"
                   >
                     Trước
                   </button>
@@ -785,10 +711,10 @@ export const MarketplaceList = () => {
                               return prev;
                             })
                           }
-                          className={`min-w-[44px] min-h-[44px] rounded-md text-xs font-semibold tabular-nums transition ${
+                          className={`min-w-9 h-9 rounded text-xs font-semibold font-mono tabular-nums transition ${
                             page === idx
-                              ? 'bg-[#202223] text-white'
-                              : 'bg-white border border-slate-200 text-slate-700 hover:border-slate-400'
+                              ? 'bg-[#111315] text-white'
+                              : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-50'
                           }`}
                         >
                           {idx + 1}
@@ -813,7 +739,7 @@ export const MarketplaceList = () => {
                         return prev;
                       })
                     }
-                    className="px-3.5 py-2 min-h-[44px] border border-[#E5E1D8] rounded-xl text-xs font-semibold bg-white text-slate-700 hover:border-[#0B0D10] hover:text-[#0B0D10] disabled:opacity-40 disabled:cursor-not-allowed transition"
+                    className="px-3.5 py-2 border border-slate-300 rounded text-xs font-medium bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition"
                   >
                     Sau
                   </button>
