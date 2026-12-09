@@ -30,25 +30,25 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
     switch (variant) {
       case 'danger':
         return (
-          <div className="w-10 h-10 rounded-lg bg-error-50 text-error-600 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-none bg-error-50 text-error-600 border border-error-100 flex items-center justify-center shrink-0">
             <AlertTriangle size={20} />
           </div>
         );
       case 'warning':
         return (
-          <div className="w-10 h-10 rounded-lg bg-warning-50 text-warning-700 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-none bg-warning-50 text-warning-700 border border-warning-100 flex items-center justify-center shrink-0">
             <AlertTriangle size={20} />
           </div>
         );
       case 'success':
         return (
-          <div className="w-10 h-10 rounded-lg bg-success-50 text-success-700 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-none bg-success-50 text-success-700 border border-success-100 flex items-center justify-center shrink-0">
             <CheckCircle2 size={20} />
           </div>
         );
       default:
         return (
-          <div className="w-10 h-10 rounded-lg bg-info-50 text-info-700 flex items-center justify-center shrink-0 border border-border">
+          <div className="w-10 h-10 rounded-none bg-info-50 text-info-700 flex items-center justify-center shrink-0 border border-border">
             <Info size={20} />
           </div>
         );
@@ -73,8 +73,8 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
       <div className="flex gap-4">
         {getIcon()}
         <div className="flex-1">
-          <h4 className="text-sm font-bold text-slate-900">{title}</h4>
-          <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">{message}</p>
+          <h4 className="text-sm font-bold text-[#111111]">{title}</h4>
+          <p className="text-xs text-[#5C5B57] mt-1.5 leading-relaxed">{message}</p>
         </div>
       </div>
 

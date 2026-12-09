@@ -176,20 +176,20 @@ export const OfferCenter = () => {
       : 'Đề nghị sẽ được đóng và không thể khôi phục.';
 
   return (
-    <main className="min-h-screen bg-slate-50 py-6 sm:py-8">
+    <main className="min-h-screen bg-[#FAFAF8] py-6 sm:py-8">
       <div className="mx-auto w-full max-w-5xl space-y-6 px-4 sm:px-6 lg:px-8">
         <UserNavTabs />
 
         <header className="space-y-2">
           <p className="text-sm font-medium text-emerald-800">Thương lượng giá</p>
           <h1 className="text-2xl font-semibold tracking-tight text-slate-950">Đề nghị giá</h1>
-          <p className="max-w-2xl text-sm leading-6 text-slate-600">
+          <p className="max-w-2xl text-sm leading-6 text-[#5C5B57]">
             Xem các mức giá đã gửi và phản hồi. Mỗi đề nghị có hiệu lực 24 giờ.
           </p>
         </header>
 
-        <section className="overflow-hidden rounded-lg border border-slate-200 bg-white">
-          <div className="border-b border-slate-200 px-4 sm:px-6">
+        <section className="overflow-hidden rounded-none border border-[#D8D6D0] bg-white">
+          <div className="border-b border-[#D8D6D0] px-4 sm:px-6">
             <div className="flex gap-6" role="tablist" aria-label="Danh sách đề nghị giá">
               <button
                 type="button"
@@ -199,10 +199,10 @@ export const OfferCenter = () => {
                 aria-selected={view === 'sent'}
                 onClick={() => selectView('sent')}
                 className={`-mb-px min-h-12 border-b-2 px-1 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 ${
-                  view === 'sent'
-                    ? 'border-slate-900 text-slate-950'
-                    : 'border-transparent text-slate-500 hover:text-slate-900'
-                }`}
+ view === 'sent'
+ ? 'border-slate-900 text-slate-950'
+ : 'border-transparent text-[#5C5B57] hover:text-[#111111]'
+ }`}
               >
                 Đã gửi
               </button>
@@ -214,10 +214,10 @@ export const OfferCenter = () => {
                 aria-selected={view === 'received'}
                 onClick={() => selectView('received')}
                 className={`-mb-px min-h-12 border-b-2 px-1 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 ${
-                  view === 'received'
-                    ? 'border-slate-900 text-slate-950'
-                    : 'border-transparent text-slate-500 hover:text-slate-900'
-                }`}
+ view === 'received'
+ ? 'border-slate-900 text-slate-950'
+ : 'border-transparent text-[#5C5B57] hover:text-[#111111]'
+ }`}
               >
                 Đã nhận
               </button>
@@ -231,13 +231,13 @@ export const OfferCenter = () => {
             aria-labelledby={`offer-tab-${view}`}
           >
             {notice && (
-              <div role="status" className="flex items-start gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-sm text-emerald-800">
+              <div role="status" className="flex items-start gap-2 rounded-none border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-sm text-emerald-800">
                 <Check size={17} className="mt-0.5 shrink-0" aria-hidden="true" />
                 <span>{notice}</span>
               </div>
             )}
             {actionError && (
-              <div role="alert" className="flex items-start justify-between gap-3 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2.5 text-sm text-rose-800">
+              <div role="alert" className="flex items-start justify-between gap-3 rounded-none border border-rose-200 bg-rose-50 px-3 py-2.5 text-sm text-rose-800">
                 <span>{actionError}</span>
                 <button type="button" className="shrink-0 font-semibold underline" onClick={() => offersQuery.refetch()}>
                   Tải lại
@@ -246,18 +246,18 @@ export const OfferCenter = () => {
             )}
 
             {offersQuery.isLoading ? (
-              <div role="status" className="flex min-h-40 items-center justify-center gap-2 text-sm text-slate-600">
+              <div role="status" className="flex min-h-40 items-center justify-center gap-2 text-sm text-[#5C5B57]">
                 <LoaderCircle size={18} className="animate-spin" aria-hidden="true" />
                 Đang tải đề nghị giá...
               </div>
             ) : offersQuery.isError ? (
-              <div className="rounded-xl border border-rose-200 bg-rose-50 p-5 text-center">
+              <div className="rounded-none border border-rose-200 bg-rose-50 p-5 text-center">
                 <p className="text-sm font-semibold text-rose-900">Không tải được danh sách đề nghị</p>
                 <p className="mt-1 text-sm text-rose-800">Kiểm tra kết nối rồi thử tải lại.</p>
                 <button
                   type="button"
                   onClick={() => offersQuery.refetch()}
-                  className="mt-3 min-h-11 rounded-lg bg-white px-4 text-sm font-semibold text-rose-800 ring-1 ring-rose-300 hover:bg-rose-100"
+                  className="mt-3 min-h-11 rounded-none bg-white px-4 text-sm font-semibold text-rose-800 ring-1 ring-rose-300 hover:bg-rose-100"
                 >
                   Thử lại
                 </button>
@@ -265,10 +265,10 @@ export const OfferCenter = () => {
             ) : offers.length === 0 ? (
               <div className="px-4 py-10 text-center">
                 <ArrowLeftRight size={20} className="mx-auto text-slate-400" aria-hidden="true" />
-                <h2 className="mt-3 text-base font-semibold text-slate-900">
+                <h2 className="mt-3 text-base font-semibold text-[#111111]">
                   {view === 'sent' ? 'Bạn chưa gửi đề nghị giá nào' : 'Chưa có đề nghị giá gửi đến bạn'}
                 </h2>
-                <p className="mx-auto mt-1 max-w-md text-sm leading-6 text-slate-500">
+                <p className="mx-auto mt-1 max-w-md text-sm leading-6 text-[#5C5B57]">
                   {view === 'sent'
                     ? 'Mở tin đăng đang bán và gửi mức giá bạn muốn trả.'
                     : 'Khi có người trả giá cho tin đăng của bạn, đề nghị sẽ xuất hiện ở đây.'}
@@ -276,14 +276,14 @@ export const OfferCenter = () => {
                 {view === 'sent' && (
                   <Link
                     to="/marketplace"
-                    className="mt-4 inline-flex min-h-11 items-center justify-center rounded-md px-1 text-sm font-semibold text-slate-900 underline underline-offset-4 hover:text-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+                    className="mt-4 inline-flex min-h-11 items-center justify-center rounded-none px-1 text-sm font-semibold text-[#111111] underline underline-offset-4 hover:text-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
                   >
                     Khám phá tin đăng
                   </Link>
                 )}
               </div>
             ) : (
-              <div className="divide-y divide-slate-200 border-y border-slate-200">
+              <div className="divide-y divide-[#D8D6D0] border-y border-[#D8D6D0]">
                 {offers.map((offer) => {
                   const expired = isOfferExpired(offer, now);
                   const status = expired ? statusPresentation.EXPIRED : statusPresentation[offer.status];
@@ -309,17 +309,17 @@ export const OfferCenter = () => {
                             {offer.productTitle}
                           </Link>
                           <div className="mt-2 flex flex-wrap items-baseline gap-x-6 gap-y-1">
-                            <p className="text-sm text-slate-500">
+                            <p className="text-sm text-[#5C5B57]">
                               Mức giá <span className="ml-1 text-lg font-semibold tabular-nums tracking-tight text-slate-950">{formatPrice(offer.amount)}</span>
                             </p>
-                            <p className="text-sm text-slate-500">
+                            <p className="text-sm text-[#5C5B57]">
                               {view === 'sent' ? 'Người bán' : 'Người mua'}{' '}
-                              <span className="font-medium text-slate-800">
+                              <span className="font-medium text-[#111111]">
                                 {view === 'sent' ? offer.sellerUsername : offer.buyerUsername}
                               </span>
                             </p>
                           </div>
-                          <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-xs text-slate-500">
+                          <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-xs text-[#5C5B57]">
                             <span>Cập nhật {formatDate(offer.updatedAt)}</span>
                             {(active || expired || offer.status === 'EXPIRED') && (
                               <span className={active ? 'text-amber-800' : ''}>
@@ -353,7 +353,7 @@ export const OfferCenter = () => {
                                     type="button"
                                     disabled={actionBusy || counterBusy}
                                     onClick={() => setActionTarget({ offer, action: 'accept' })}
-                                    className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-md bg-slate-900 px-3 text-sm font-semibold text-white hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                                    className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-none bg-[#111111] px-3 text-sm font-semibold text-white hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                                   >
                                     <Check size={16} aria-hidden="true" />
                                     Chấp nhận
@@ -368,7 +368,7 @@ export const OfferCenter = () => {
                                       setCounterAmount(String(offer.amount));
                                       setCounterError(null);
                                     }}
-                                    className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                                    className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-none border border-[#D8D6D0] bg-white px-3 text-sm font-medium text-slate-700 hover:bg-[#FAFAF8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                                   >
                                     <RotateCcw size={15} aria-hidden="true" />
                                     Đề xuất giá
@@ -378,7 +378,7 @@ export const OfferCenter = () => {
                                   type="button"
                                   disabled={actionBusy || counterBusy}
                                   onClick={() => setActionTarget({ offer, action: 'reject' })}
-                                  className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-md px-2 text-sm font-medium text-slate-500 hover:text-rose-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                                  className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-none px-2 text-sm font-medium text-[#5C5B57] hover:text-rose-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                                 >
                                   <X size={15} aria-hidden="true" />
                                   Từ chối
@@ -392,7 +392,7 @@ export const OfferCenter = () => {
                                     type="button"
                                     disabled={actionBusy || counterBusy}
                                     onClick={() => setActionTarget({ offer, action: 'accept' })}
-                                    className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-md bg-slate-900 px-3 text-sm font-semibold text-white hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                                    className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-none bg-[#111111] px-3 text-sm font-semibold text-white hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                                   >
                                     <Check size={16} aria-hidden="true" />
                                     Chấp nhận giá mới
@@ -402,7 +402,7 @@ export const OfferCenter = () => {
                                   type="button"
                                   disabled={actionBusy || counterBusy}
                                   onClick={() => setActionTarget({ offer, action: 'cancel' })}
-                                  className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-md px-2 text-sm font-medium text-slate-500 hover:text-rose-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                                  className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-none px-2 text-sm font-medium text-[#5C5B57] hover:text-rose-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                                 >
                                   <X size={15} aria-hidden="true" />
                                   Rút đề nghị
@@ -415,13 +415,13 @@ export const OfferCenter = () => {
 
                       {counteringOfferId === offer.id && view === 'received' && active && (
                         <form
-                          className="mt-4 border-t border-slate-200 pt-4"
+                          className="mt-4 border-t border-[#D8D6D0] pt-4"
                           onSubmit={(event) => {
                             event.preventDefault();
                             submitCounter(offer);
                           }}
                         >
-                          <label htmlFor={`counter-amount-${offer.id}`} className="block text-sm font-semibold text-slate-800">
+                          <label htmlFor={`counter-amount-${offer.id}`} className="block text-sm font-semibold text-[#111111]">
                             Mức giá bạn đề xuất
                           </label>
                           <div className="mt-2 flex flex-col gap-2 sm:flex-row">
@@ -436,12 +436,12 @@ export const OfferCenter = () => {
                               onChange={(event) => setCounterAmount(event.target.value)}
                               aria-invalid={Boolean(counterError)}
                               aria-describedby={counterError ? `counter-error-${offer.id}` : undefined}
-                              className="min-h-11 min-w-0 flex-1 rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-950 outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100"
+                              className="min-h-11 min-w-0 flex-1 rounded-none border border-[#D8D6D0] bg-white px-3 text-sm text-slate-950 outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100"
                             />
                             <button
                               type="submit"
                               disabled={counterBusy}
-                              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-slate-900 px-4 text-sm font-semibold text-white hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 disabled:opacity-50"
+                              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-none bg-[#111111] px-4 text-sm font-semibold text-white hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 disabled:opacity-50"
                             >
                               {counterBusy && <LoaderCircle size={16} className="animate-spin" aria-hidden="true" />}
                               Gửi giá mới
@@ -453,7 +453,7 @@ export const OfferCenter = () => {
                                 setCounteringOfferId(null);
                                 setCounterError(null);
                               }}
-                              className="min-h-11 rounded-md border border-slate-300 bg-white px-4 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
+                              className="min-h-11 rounded-none border border-[#D8D6D0] bg-white px-4 text-sm font-medium text-slate-700 hover:bg-[#FAFAF8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
                             >
                               Hủy
                             </button>
@@ -463,7 +463,7 @@ export const OfferCenter = () => {
                               {counterError}
                             </p>
                           )}
-                          <p className="mt-2 text-xs text-slate-600">
+                          <p className="mt-2 text-xs text-[#5C5B57]">
                             Còn {2 - offer.counterCount} lượt đề xuất lại. Mỗi lần gửi sẽ gia hạn phản hồi thêm 24 giờ.
                           </p>
                         </form>
@@ -476,7 +476,7 @@ export const OfferCenter = () => {
 
             {!offersQuery.isLoading && !offersQuery.isError && pageData && pageData.totalPages > 1 && (
               <nav className="flex items-center justify-between border-t border-slate-100 pt-4" aria-label="Phân trang đề nghị giá">
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-[#5C5B57]">
                   Trang {pageData.number + 1} / {pageData.totalPages}
                 </p>
                 <div className="flex gap-2">
@@ -484,7 +484,7 @@ export const OfferCenter = () => {
                     type="button"
                     disabled={pageData.first}
                     onClick={() => changePage(page - 1)}
-                    className="inline-flex min-h-11 items-center gap-1 rounded-md border border-slate-300 px-3 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="inline-flex min-h-11 items-center gap-1 rounded-none border border-[#D8D6D0] px-3 text-sm font-medium text-slate-700 hover:bg-[#FAFAF8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                     aria-label="Trang trước"
                   >
                     <ChevronLeft size={17} aria-hidden="true" />
@@ -494,7 +494,7 @@ export const OfferCenter = () => {
                     type="button"
                     disabled={pageData.last}
                     onClick={() => changePage(page + 1)}
-                    className="inline-flex min-h-11 items-center gap-1 rounded-md border border-slate-300 px-3 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="inline-flex min-h-11 items-center gap-1 rounded-none border border-[#D8D6D0] px-3 text-sm font-medium text-slate-700 hover:bg-[#FAFAF8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                     aria-label="Trang sau"
                   >
                     Sau

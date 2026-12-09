@@ -82,7 +82,7 @@ test('UP-04: Mobile Sticky Action Bar and container clearance', () => {
   // Verify sticky bottom action bar on mobile (lg:hidden)
   assert.match(
     code,
-    /className="lg:hidden fixed bottom-0 inset-x-0 bg-white\/95 backdrop-blur-md border-t border-slate-200 px-4 py-3 z-30 flex items-center justify-between gap-3 shadow-lg"/,
+    /className="lg:hidden fixed bottom-0 inset-x-0 bg-white\/95 border-t border-\[#D8D6D0\] px-4 py-3 z-30 flex items-center justify-between gap-3"/,
     'Sticky bottom bar must be fixed at bottom-0, inset-x-0, and hidden on desktop (lg:hidden)'
   );
 
@@ -96,7 +96,7 @@ test('UP-04: Mobile Sticky Action Bar and container clearance', () => {
   // Verify container padding has pb-24 clearance for mobile action bar
   assert.match(
     code,
-    /min-h-screen bg-slate-50 pt-6 pb-24 sm:py-8 font-sans/,
+    /min-h-screen bg-\[#FAFAF8\] pt-6 pb-24 sm:py-8 font-sans/,
     'Container must have pb-24 bottom clearance for sticky mobile bar'
   );
 });
@@ -226,7 +226,7 @@ test('UP-06: Responsive Stepper without 2-row breakpoint failure at 375px', () =
   // Verify mobile current step summary banner (sm:hidden)
   assert.match(
     code,
-    /className="sm:hidden p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between text-xs"/,
+    /className="sm:hidden p-3 rounded-none bg-\[#FAFAF8\] border border-\[#D8D6D0\] flex items-center justify-between text-xs"/,
     'Must have a mobile current step summary banner visible on sm:hidden'
   );
 
@@ -243,7 +243,7 @@ test('UP-06: Responsive Stepper without 2-row breakpoint failure at 375px', () =
   );
   assert.match(
     code,
-    /status === 'completed' \? 'bg-slate-900' : 'bg-slate-200'/,
+    /status === 'completed' \? 'bg-\[#111111\]' : 'bg-slate-200'/,
     'Timeline must have interconnecting connecting track lines'
   );
 });
@@ -271,7 +271,7 @@ test('UP-03: ProductCard mobile post date always visible and no dead classes', (
   // Verify post date is flex (always visible)
   assert.match(
     code,
-    /className="shrink-0 text-\[11px\] text-slate-500"/,
+    /className="shrink-0 font-mono text-\[10px\] text-\[#8E8C86\]"/,
     'Post date must remain visible on all viewports'
   );
   assert.match(code, /const primaryPrice = isRentOnly \? product\.rentPricePerDay : product\.price;/);
@@ -285,7 +285,7 @@ test('UP-03: MarketplaceList bounded locker scroll, search, and token hygiene', 
   // Verify bounded locker list with max-h-52 and scrollbar-thin
   assert.match(
     code,
-    /max-h-52 overflow-y-auto pr-1 space-y-1\.5 text-xs scrollbar-thin/,
+    /max-h-52 overflow-y-auto pr-1 space-y-1 text-xs scrollbar-thin/,
     'Locker filter must have bounded max-h-52 container with scroll'
   );
 

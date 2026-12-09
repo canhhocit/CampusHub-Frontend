@@ -130,8 +130,8 @@ export const ProfilePage: React.FC = () => {
   if (isLoading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[50vh] space-y-3">
-        <Loader2 size={32} className="animate-spin text-emerald-600" />
-        <p className="text-xs text-slate-500 font-medium">Đang tải thông tin hồ sơ tài khoản...</p>
+        <Loader2 size={32} className="animate-spin text-[#0F6B52]" />
+        <p className="text-xs text-[#5C5B57] font-medium">Đang tải thông tin hồ sơ tài khoản...</p>
       </div>
     );
   }
@@ -139,7 +139,7 @@ export const ProfilePage: React.FC = () => {
   if (fetchError || !profile) {
     return (
       <div className="max-w-4xl mx-auto py-10 px-4">
-        <div className="p-6 bg-rose-50 border border-rose-200 rounded-2xl text-rose-800 text-center space-y-3">
+        <div className="p-6 bg-rose-50 border border-rose-200 rounded-none text-rose-800 text-center space-y-3">
           <AlertCircle size={32} className="mx-auto text-rose-600" />
           <h2 className="text-base font-bold">Không thể tải thông tin tài khoản</h2>
           <p className="text-xs text-rose-700">Vui lòng đăng nhập lại hoặc thử tải lại trang.</p>
@@ -160,48 +160,48 @@ export const ProfilePage: React.FC = () => {
       <UserNavTabs />
       {/* Page Title & Breadcrumb */}
       <div className="space-y-1">
-        <div className="flex items-center gap-2 text-xs text-slate-500">
-          <Link to="/" className="hover:text-slate-800 transition">Trang chủ</Link>
+        <div className="flex items-center gap-2 text-xs text-[#5C5B57]">
+          <Link to="/" className="hover:text-[#111111] transition">Trang chủ</Link>
           <span>/</span>
-          <span className="text-slate-800 font-medium">Hồ sơ & Mật khẩu</span>
+          <span className="text-[#111111] font-medium">Hồ sơ & Mật khẩu</span>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-[#111111] tracking-tight">
           Cài đặt tài khoản & Bảo mật
         </h1>
-        <p className="text-xs sm:text-sm text-slate-500">
+        <p className="text-xs sm:text-sm text-[#5C5B57]">
           Quản lý thông tin cá nhân, định danh sinh viên CCCD và các lớp bảo mật đăng nhập
         </p>
       </div>
 
       {/* Main Profile Header Card */}
-      <div className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-xs">
+      <div className="bg-white rounded-none border border-[#D8D6D0] p-6 sm:p-7">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
           <div className="flex items-center gap-4">
-            <div className="w-16 h-16 rounded-2xl bg-slate-900 text-white flex items-center justify-center font-bold text-2xl shadow-sm shrink-0">
+            <div className="w-16 h-16 rounded-none bg-[#111111] text-white flex items-center justify-center font-bold text-2xl shrink-0">
               {(profile.fullName || profile.username).charAt(0).toUpperCase()}
             </div>
             <div className="space-y-1">
               <div className="flex items-center gap-2.5 flex-wrap">
-                <h2 className="text-lg sm:text-xl font-bold text-slate-900">
+                <h2 className="text-lg sm:text-xl font-bold text-[#111111]">
                   {profile.fullName || profile.username}
                 </h2>
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+                <span className="px-2.5 py-0.5 rounded-none text-[11px] font-semibold bg-[#F2F1EC] text-slate-700 border border-[#D8D6D0]">
                   @{profile.username}
                 </span>
                 {profile.role === 'ADMIN' && (
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-100 text-purple-800 border border-purple-200">
+                  <span className="px-2.5 py-0.5 rounded-none text-[11px] font-bold bg-purple-100 text-purple-800 border border-purple-200">
                     Quản trị viên
                   </span>
                 )}
               </div>
-              <p className="text-xs text-slate-500 flex items-center gap-1.5">
+              <p className="text-xs text-[#5C5B57] flex items-center gap-1.5">
                 <Mail size={14} className="text-slate-400 shrink-0" />
                 {profile.email}
               </p>
             </div>
           </div>
 
-          <div className="text-xs text-slate-500 sm:text-right border-t sm:border-t-0 pt-3 sm:pt-0 w-full sm:w-auto">
+          <div className="text-xs text-[#5C5B57] sm:text-right border-t sm:border-t-0 pt-3 sm:pt-0 w-full sm:w-auto">
             <span className="block text-slate-400">Tham gia từ:</span>
             <strong className="text-slate-700 font-semibold">{formatDisplayDate(profile.createdAt)}</strong>
           </div>
@@ -209,17 +209,17 @@ export const ProfilePage: React.FC = () => {
       </div>
 
       {/* UP-08: Profile Tabbed Navigation (3 Tabs) */}
-      <div className="border-b border-slate-200 flex items-center gap-2 sm:gap-4 overflow-x-auto pb-px" role="tablist">
+      <div className="border-b border-[#D8D6D0] flex items-center gap-2 sm:gap-4 overflow-x-auto pb-px" role="tablist">
         <button
           type="button"
           role="tab"
           aria-selected={activeTab === 'PROFILE'}
           onClick={() => setActiveTab('PROFILE')}
           className={`px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 flex items-center gap-2 transition shrink-0 ${
-            activeTab === 'PROFILE'
-              ? 'border-emerald-600 text-emerald-700 font-bold'
-              : 'border-transparent text-slate-600 hover:text-slate-900 hover:border-slate-300'
-          }`}
+ activeTab === 'PROFILE'
+ ? 'border-emerald-600 text-[#0F6B52] font-bold'
+ : 'border-transparent text-[#5C5B57] hover:text-[#111111] hover:border-[#D8D6D0]'
+ }`}
         >
           <User size={16} />
           <span>Hồ sơ cá nhân</span>
@@ -231,10 +231,10 @@ export const ProfilePage: React.FC = () => {
           aria-selected={activeTab === 'SECURITY'}
           onClick={() => setActiveTab('SECURITY')}
           className={`px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 flex items-center gap-2 transition shrink-0 ${
-            activeTab === 'SECURITY'
-              ? 'border-emerald-600 text-emerald-700 font-bold'
-              : 'border-transparent text-slate-600 hover:text-slate-900 hover:border-slate-300'
-          }`}
+ activeTab === 'SECURITY'
+ ? 'border-emerald-600 text-[#0F6B52] font-bold'
+ : 'border-transparent text-[#5C5B57] hover:text-[#111111] hover:border-[#D8D6D0]'
+ }`}
         >
           <KeyRound size={16} />
           <span>Bảo mật & Mật khẩu</span>
@@ -246,10 +246,10 @@ export const ProfilePage: React.FC = () => {
           aria-selected={activeTab === 'NOTIFICATIONS'}
           onClick={() => setActiveTab('NOTIFICATIONS')}
           className={`px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 flex items-center gap-2 transition shrink-0 ${
-            activeTab === 'NOTIFICATIONS'
-              ? 'border-emerald-600 text-emerald-700 font-bold'
-              : 'border-transparent text-slate-600 hover:text-slate-900 hover:border-slate-300'
-          }`}
+ activeTab === 'NOTIFICATIONS'
+ ? 'border-emerald-600 text-[#0F6B52] font-bold'
+ : 'border-transparent text-[#5C5B57] hover:text-[#111111] hover:border-[#D8D6D0]'
+ }`}
         >
           <Bell size={16} />
           <span>Thông báo Smart Locker</span>
@@ -260,56 +260,56 @@ export const ProfilePage: React.FC = () => {
       {activeTab === 'PROFILE' && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 animate-in fade-in duration-150">
           {/* Identity Verification Card (4-State AGENTS.md compliant) */}
-          <div className="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-xs space-y-4">
+          <div className="bg-white rounded-none border border-[#D8D6D0] p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center">
+                <div className="w-9 h-9 rounded-none bg-blue-50 text-blue-700 flex items-center justify-center">
                   <Shield size={18} />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900">Xác minh danh tính (CCCD)</h3>
-                  <p className="text-[11px] text-slate-500">Bảo đảm an toàn giao dịch tủ Smart Locker</p>
+                  <h3 className="text-sm font-bold text-[#111111]">Xác minh danh tính (CCCD)</h3>
+                  <p className="text-[11px] text-[#5C5B57]">Bảo đảm an toàn giao dịch tủ Smart Locker</p>
                 </div>
               </div>
 
               {reviewStatus === 'APPROVED' && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
-                  <BadgeCheck size={14} className="text-emerald-600" />
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-none text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                  <BadgeCheck size={14} className="text-[#0F6B52]" />
                   Đã duyệt CCCD
                 </span>
               )}
               {reviewStatus === 'PENDING' && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-none text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">
                   <Clock size={14} className="text-amber-600" />
                   Đang chờ duyệt
                 </span>
               )}
               {reviewStatus === 'REJECTED' && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200">
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-none text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200">
                   <XCircle size={14} className="text-rose-600" />
                   Bị từ chối
                 </span>
               )}
               {reviewStatus === 'NOT_SUBMITTED' && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
-                  <ShieldAlert size={14} className="text-slate-500" />
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-none text-xs font-semibold bg-[#F2F1EC] text-slate-700 border border-[#D8D6D0]">
+                  <ShieldAlert size={14} className="text-[#5C5B57]" />
                   Chưa nộp CCCD
                 </span>
               )}
             </div>
 
-            <div className="p-4 bg-slate-50 rounded-xl border border-slate-200/80 text-xs space-y-2">
+            <div className="p-4 bg-[#FAFAF8] rounded-none border border-[#D8D6D0] text-xs space-y-2">
               {reviewStatus === 'APPROVED' && (
                 <div className="space-y-1.5 text-slate-700">
                   <p className="font-semibold text-emerald-900 flex items-center gap-1.5">
-                    <CheckCircle2 size={15} className="text-emerald-600 shrink-0" />
+                    <CheckCircle2 size={15} className="text-[#0F6B52] shrink-0" />
                     Tài khoản đã hoàn tất định danh sinh viên chính chủ.
                   </p>
-                  <p className="text-slate-600">
-                    Số CCCD: <strong className="font-mono text-slate-900">{profile.citizenId || 'Đã mã hóa'}</strong>
+                  <p className="text-[#5C5B57]">
+                    Số CCCD: <strong className="font-mono text-[#111111]">{profile.citizenId || 'Đã mã hóa'}</strong>
                   </p>
-                  <p className="text-slate-600">
-                    Ngày sinh: <strong className="text-slate-900">{formatDisplayDate(profile.dateOfBirth)}</strong>
+                  <p className="text-[#5C5B57]">
+                    Ngày sinh: <strong className="text-[#111111]">{formatDisplayDate(profile.dateOfBirth)}</strong>
                   </p>
                 </div>
               )}
@@ -339,12 +339,12 @@ export const ProfilePage: React.FC = () => {
               )}
 
               {reviewStatus === 'NOT_SUBMITTED' && (
-                <div className="space-y-1.5 text-slate-600">
-                  <p className="font-semibold text-slate-800 flex items-center gap-1.5">
-                    <Info size={15} className="text-slate-500 shrink-0" />
+                <div className="space-y-1.5 text-[#5C5B57]">
+                  <p className="font-semibold text-[#111111] flex items-center gap-1.5">
+                    <Info size={15} className="text-[#5C5B57] shrink-0" />
                     Bạn chưa hoàn tất định danh sinh viên (CCCD).
                   </p>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[11px] text-[#5C5B57]">
                     Xác minh CCCD giúp bạn mở quyền ký gửi hàng hóa vào tủ Smart Locker và kích hoạt nhận tiền bán hàng.
                   </p>
                 </div>
@@ -354,7 +354,7 @@ export const ProfilePage: React.FC = () => {
             {reviewStatus !== 'APPROVED' && (
               <Link
                 to="/verify-identity"
-                className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-xs transition"
+                className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 bg-[#0F6B52] hover:bg-[#0A5440] text-white text-xs font-bold rounded-none transition"
               >
                 <span>{reviewStatus === 'REJECTED' ? 'Nộp lại hồ sơ CCCD' : 'Tiến hành xác minh CCCD ngay'}</span>
                 <ArrowRight size={14} />
@@ -363,26 +363,26 @@ export const ProfilePage: React.FC = () => {
           </div>
 
           {/* Edit Full Name Card */}
-          <div className="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-xs space-y-4">
+          <div className="bg-white rounded-none border border-[#D8D6D0] p-6 space-y-4">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+              <div className="w-9 h-9 rounded-none bg-emerald-50 text-[#0F6B52] flex items-center justify-center">
                 <User size={18} />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-slate-900">Thông tin cá nhân</h3>
-                <p className="text-[11px] text-slate-500">Cập nhật họ và tên hiển thị trong giao dịch</p>
+                <h3 className="text-sm font-bold text-[#111111]">Thông tin cá nhân</h3>
+                <p className="text-[11px] text-[#5C5B57]">Cập nhật họ và tên hiển thị trong giao dịch</p>
               </div>
             </div>
 
             <form onSubmit={handleUpdateName} className="space-y-4 pt-1">
               {nameSuccessMsg && (
-                <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 text-xs flex items-center gap-2">
-                  <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
+                <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-none text-emerald-800 text-xs flex items-center gap-2">
+                  <CheckCircle2 size={16} className="text-[#0F6B52] shrink-0" />
                   <span>{nameSuccessMsg}</span>
                 </div>
               )}
               {nameErrorMsg && (
-                <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-rose-800 text-xs flex items-center gap-2">
+                <div className="p-3 bg-rose-50 border border-rose-200 rounded-none text-rose-800 text-xs flex items-center gap-2">
                   <AlertCircle size={16} className="text-rose-600 shrink-0" />
                   <span>{nameErrorMsg}</span>
                 </div>
@@ -398,17 +398,17 @@ export const ProfilePage: React.FC = () => {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Ví dụ: Nguyễn Văn An"
-                  className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition"
+                  className="w-full px-3.5 py-2.5 bg-white border border-[#D8D6D0] rounded-none text-xs sm:text-sm text-[#111111] placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition"
                   required
                 />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-500">
-                <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/70">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-[#5C5B57]">
+                <div className="p-3 bg-[#FAFAF8] rounded-none border border-[#D8D6D0]">
                   <span className="block text-slate-400 text-[11px]">Tên đăng nhập (Cố định):</span>
                   <span className="font-semibold text-slate-700">@{profile.username}</span>
                 </div>
-                <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/70">
+                <div className="p-3 bg-[#FAFAF8] rounded-none border border-[#D8D6D0]">
                   <span className="block text-slate-400 text-[11px]">Email liên kết:</span>
                   <span className="font-semibold text-slate-700 truncate block">{profile.email}</span>
                 </div>
@@ -417,7 +417,7 @@ export const ProfilePage: React.FC = () => {
               <button
                 type="submit"
                 disabled={updateProfileMutation.isPending || fullName === profile.fullName}
-                className="w-full py-2.5 px-4 bg-slate-900 hover:bg-slate-800 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-bold rounded-xl shadow-xs transition flex items-center justify-center gap-2"
+                className="w-full py-2.5 px-4 bg-[#111111] hover:bg-[#2A2A2A] disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-bold rounded-none transition flex items-center justify-center gap-2"
               >
                 {updateProfileMutation.isPending ? (
                   <>
@@ -440,26 +440,26 @@ export const ProfilePage: React.FC = () => {
       {activeTab === 'SECURITY' && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 animate-in fade-in duration-150">
           {/* Change Password Form */}
-          <div className="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-xs space-y-4">
+          <div className="bg-white rounded-none border border-[#D8D6D0] p-6 space-y-4">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center">
+              <div className="w-9 h-9 rounded-none bg-purple-50 text-purple-700 flex items-center justify-center">
                 <KeyRound size={18} />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-slate-900">Đổi mật khẩu tài khoản</h3>
-                <p className="text-[11px] text-slate-500">Bảo vệ quyền truy cập tài khoản và số dư ví</p>
+                <h3 className="text-sm font-bold text-[#111111]">Đổi mật khẩu tài khoản</h3>
+                <p className="text-[11px] text-[#5C5B57]">Bảo vệ quyền truy cập tài khoản và số dư ví</p>
               </div>
             </div>
 
             <form onSubmit={handleChangePassword} className="space-y-4 pt-1">
               {passSuccessMsg && (
-                <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 text-xs flex items-center gap-2">
-                  <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
+                <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-none text-emerald-800 text-xs flex items-center gap-2">
+                  <CheckCircle2 size={16} className="text-[#0F6B52] shrink-0" />
                   <span>{passSuccessMsg}</span>
                 </div>
               )}
               {passErrorMsg && (
-                <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-rose-800 text-xs flex items-center gap-2">
+                <div className="p-3 bg-rose-50 border border-rose-200 rounded-none text-rose-800 text-xs flex items-center gap-2">
                   <AlertCircle size={16} className="text-rose-600 shrink-0" />
                   <span>{passErrorMsg}</span>
                 </div>
@@ -498,7 +498,7 @@ export const ProfilePage: React.FC = () => {
               <button
                 type="submit"
                 disabled={changePasswordMutation.isPending}
-                className="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white text-xs font-bold rounded-xl shadow-xs transition flex items-center justify-center gap-2"
+                className="w-full py-2.5 px-4 bg-[#0F6B52] hover:bg-[#0A5440] disabled:opacity-50 text-white text-xs font-bold rounded-none transition flex items-center justify-center gap-2"
               >
                 {changePasswordMutation.isPending ? (
                   <>
@@ -517,21 +517,21 @@ export const ProfilePage: React.FC = () => {
 
           {/* Security Information Box */}
           <div className="space-y-4">
-            <div className="p-5 bg-slate-50 rounded-2xl border border-slate-200 text-xs space-y-3">
-              <h4 className="font-bold text-slate-800 flex items-center gap-2">
-                <Shield size={16} className="text-emerald-600" />
+            <div className="p-5 bg-[#FAFAF8] rounded-none border border-[#D8D6D0] text-xs space-y-3">
+              <h4 className="font-bold text-[#111111] flex items-center gap-2">
+                <Shield size={16} className="text-[#0F6B52]" />
                 Chính sách an toàn &amp; Thu hồi phiên
               </h4>
-              <ul className="space-y-2 text-slate-600 list-disc list-inside">
+              <ul className="space-y-2 text-[#5C5B57] list-disc list-inside">
                 <li>Mật khẩu mới phải có tối thiểu 6 ký tự và khác mật khẩu hiện tại.</li>
                 <li>
-                  <strong className="text-slate-800">Tự động đăng xuất từ xa:</strong> Khi đổi mật khẩu thành công, toàn bộ Refresh Token của các thiết bị khác sẽ bị thu hồi ngay lập tức để bảo vệ tài khoản của bạn.
+                  <strong className="text-[#111111]">Tự động đăng xuất từ xa:</strong> Khi đổi mật khẩu thành công, toàn bộ Refresh Token của các thiết bị khác sẽ bị thu hồi ngay lập tức để bảo vệ tài khoản của bạn.
                 </li>
                 <li>Không bao giờ chia sẻ mật khẩu hoặc mã PIN lấy đồ tại tủ Smart Locker cho người khác.</li>
               </ul>
             </div>
 
-            <div className="p-5 bg-blue-50/70 rounded-2xl border border-blue-200 text-xs space-y-2 text-blue-900">
+            <div className="p-5 bg-blue-50/70 rounded-none border border-blue-200 text-xs space-y-2 text-blue-900">
               <h4 className="font-bold flex items-center gap-2">
                 <Smartphone size={16} className="text-blue-600" />
                 Phiên đăng nhập hiện tại
@@ -546,50 +546,50 @@ export const ProfilePage: React.FC = () => {
 
       {/* Tab 3: Smart Locker Notifications */}
       {activeTab === 'NOTIFICATIONS' && (
-        <div className="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-xs space-y-6 animate-in fade-in duration-150">
+        <div className="bg-white rounded-none border border-[#D8D6D0] p-6 space-y-6 animate-in fade-in duration-150">
           <div className="flex items-center gap-2.5 border-b border-slate-100 pb-4">
-            <div className="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center">
+            <div className="w-9 h-9 rounded-none bg-amber-50 text-amber-700 flex items-center justify-center">
               <Bell size={18} />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-slate-900">Thông báo Smart Locker &amp; Đơn hàng</h3>
-              <p className="text-[11px] text-slate-500">Quản lý nhận thông báo tự động về trạng thái ngăn tủ</p>
+              <h3 className="text-sm font-bold text-[#111111]">Thông báo Smart Locker &amp; Đơn hàng</h3>
+              <p className="text-[11px] text-[#5C5B57]">Quản lý nhận thông báo tự động về trạng thái ngăn tủ</p>
             </div>
           </div>
 
           <div className="space-y-4">
-            <div className="flex items-start justify-between p-4 bg-slate-50 rounded-xl border border-slate-200/70">
+            <div className="flex items-start justify-between p-4 bg-[#FAFAF8] rounded-none border border-[#D8D6D0]">
               <div className="space-y-1 pr-4">
-                <h4 className="text-xs font-bold text-slate-900">Thông báo mở ngăn tủ &amp; Nạp đồ</h4>
-                <p className="text-[11px] text-slate-500">
+                <h4 className="text-xs font-bold text-[#111111]">Thông báo mở ngăn tủ &amp; Nạp đồ</h4>
+                <p className="text-[11px] text-[#5C5B57]">
                   Gửi thông báo qua hệ thống khi Người bán đã hoàn thành bỏ hàng vào ngăn tủ và phát sinh mã PIN lấy đồ.
                 </p>
               </div>
-              <span className="px-2 py-1 bg-emerald-100 text-emerald-800 rounded-md text-[10px] font-bold">
+              <span className="px-2 py-1 bg-emerald-100 text-emerald-800 rounded-none text-[10px] font-bold">
                 Mặc định Bật
               </span>
             </div>
 
-            <div className="flex items-start justify-between p-4 bg-slate-50 rounded-xl border border-slate-200/70">
+            <div className="flex items-start justify-between p-4 bg-[#FAFAF8] rounded-none border border-[#D8D6D0]">
               <div className="space-y-1 pr-4">
-                <h4 className="text-xs font-bold text-slate-900">Cảnh báo sắp hết hạn lấy hàng (Deadline Alert)</h4>
-                <p className="text-[11px] text-slate-500">
+                <h4 className="text-xs font-bold text-[#111111]">Cảnh báo sắp hết hạn lấy hàng (Deadline Alert)</h4>
+                <p className="text-[11px] text-[#5C5B57]">
                   Hệ thống tự động nhắc nhở trước 6 giờ và 2 giờ trước khi thời hạn lấy đồ tại tủ locker kết thúc.
                 </p>
               </div>
-              <span className="px-2 py-1 bg-emerald-100 text-emerald-800 rounded-md text-[10px] font-bold">
+              <span className="px-2 py-1 bg-emerald-100 text-emerald-800 rounded-none text-[10px] font-bold">
                 Mặc định Bật
               </span>
             </div>
 
-            <div className="flex items-start justify-between p-4 bg-slate-50 rounded-xl border border-slate-200/70">
+            <div className="flex items-start justify-between p-4 bg-[#FAFAF8] rounded-none border border-[#D8D6D0]">
               <div className="space-y-1 pr-4">
-                <h4 className="text-xs font-bold text-slate-900">Nhắc nhở trả đồ đối với đơn hàng thuê</h4>
-                <p className="text-[11px] text-slate-500">
+                <h4 className="text-xs font-bold text-[#111111]">Nhắc nhở trả đồ đối với đơn hàng thuê</h4>
+                <p className="text-[11px] text-[#5C5B57]">
                   Gửi hướng dẫn và mã PIN trả đồ về trạm tủ locker ban đầu trước khi hết thời gian thuê sản phẩm.
                 </p>
               </div>
-              <span className="px-2 py-1 bg-emerald-100 text-emerald-800 rounded-md text-[10px] font-bold">
+              <span className="px-2 py-1 bg-emerald-100 text-emerald-800 rounded-none text-[10px] font-bold">
                 Mặc định Bật
               </span>
             </div>

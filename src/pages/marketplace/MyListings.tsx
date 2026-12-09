@@ -123,25 +123,25 @@ export const MyListings = () => {
     switch (status) {
       case 'ACTIVE':
         return (
-          <span className="px-2.5 py-1 inline-flex items-center gap-1 text-xs font-bold rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <span className="px-2.5 py-1 inline-flex items-center gap-1 text-xs font-bold rounded-none bg-emerald-50 text-[#0F6B52] border border-emerald-200">
             <CheckCircle2 size={12} /> Đang bán
           </span>
         );
       case 'SOLD':
         return (
-          <span className="px-2.5 py-1 inline-flex items-center gap-1 text-xs font-bold rounded-lg bg-slate-100 text-slate-700 border border-slate-200">
+          <span className="px-2.5 py-1 inline-flex items-center gap-1 text-xs font-bold rounded-none bg-[#F2F1EC] text-slate-700 border border-[#D8D6D0]">
             <Tag size={12} /> Đã bán
           </span>
         );
       case 'HIDDEN':
         return (
-          <span className="px-2.5 py-1 inline-flex items-center gap-1 text-xs font-bold rounded-lg bg-amber-50 text-amber-700 border border-amber-200">
+          <span className="px-2.5 py-1 inline-flex items-center gap-1 text-xs font-bold rounded-none bg-amber-50 text-amber-700 border border-amber-200">
             <EyeOff size={12} /> Đang ẩn
           </span>
         );
       default:
         return (
-          <span className="px-2.5 py-1 inline-flex text-xs font-semibold rounded-lg bg-slate-100 text-slate-800">
+          <span className="px-2.5 py-1 inline-flex text-xs font-semibold rounded-none bg-[#F2F1EC] text-[#111111]">
             {status}
           </span>
         );
@@ -153,7 +153,7 @@ export const MyListings = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 py-6 sm:py-8 font-sans">
+    <div className="min-h-screen bg-[#FAFAF8] py-6 sm:py-8 font-sans">
       <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         {/* Unified Hub Navigation Tabs */}
         <UserNavTabs />
@@ -161,53 +161,53 @@ export const MyListings = () => {
         {/* Page Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
-            <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-extrabold text-[#111111] tracking-tight">
               Quản lý tin đăng bán
             </h1>
-            <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+            <p className="text-xs sm:text-sm text-[#5C5B57] mt-0.5">
               Theo dõi tình trạng hiển thị, cập nhật giá bán và điều chỉnh thông tin món đồ của bạn
             </p>
           </div>
 
           {/* Status Filter Tabs */}
-          <div className="flex items-center gap-1 bg-white p-1 rounded-xl border border-slate-200 shadow-2xs text-xs font-bold overflow-x-auto no-scrollbar max-w-full">
+          <div className="flex items-center gap-1 bg-white p-1 rounded-none border border-[#D8D6D0] text-xs font-bold overflow-x-auto no-scrollbar max-w-full">
             <button
               onClick={() => changeStatusTab('ALL')}
-              className={`px-3 py-1.5 min-h-[40px] rounded-lg whitespace-nowrap shrink-0 transition ${
-                statusTab === 'ALL'
-                  ? 'bg-emerald-600 text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
+              className={`px-3 py-1.5 min-h-[40px] rounded-none whitespace-nowrap shrink-0 transition ${
+ statusTab === 'ALL'
+ ? 'bg-[#0F6B52] text-white '
+ : 'text-[#5C5B57] hover:text-[#111111]'
+ }`}
             >
               Tất cả ({pageData?.totalElements || 0})
             </button>
             <button
               onClick={() => changeStatusTab('ACTIVE')}
-              className={`px-3 py-1.5 min-h-[40px] rounded-lg whitespace-nowrap shrink-0 transition ${
-                statusTab === 'ACTIVE'
-                  ? 'bg-emerald-600 text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
+              className={`px-3 py-1.5 min-h-[40px] rounded-none whitespace-nowrap shrink-0 transition ${
+ statusTab === 'ACTIVE'
+ ? 'bg-[#0F6B52] text-white '
+ : 'text-[#5C5B57] hover:text-[#111111]'
+ }`}
             >
               Đang bán
             </button>
             <button
               onClick={() => changeStatusTab('HIDDEN')}
-              className={`px-3 py-1.5 min-h-[40px] rounded-lg whitespace-nowrap shrink-0 transition ${
-                statusTab === 'HIDDEN'
-                  ? 'bg-emerald-600 text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
+              className={`px-3 py-1.5 min-h-[40px] rounded-none whitespace-nowrap shrink-0 transition ${
+ statusTab === 'HIDDEN'
+ ? 'bg-[#0F6B52] text-white '
+ : 'text-[#5C5B57] hover:text-[#111111]'
+ }`}
             >
               Đang ẩn
             </button>
             <button
               onClick={() => changeStatusTab('SOLD')}
-              className={`px-3 py-1.5 min-h-[40px] rounded-lg whitespace-nowrap shrink-0 transition ${
-                statusTab === 'SOLD'
-                  ? 'bg-emerald-600 text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
+              className={`px-3 py-1.5 min-h-[40px] rounded-none whitespace-nowrap shrink-0 transition ${
+ statusTab === 'SOLD'
+ ? 'bg-[#0F6B52] text-white '
+ : 'text-[#5C5B57] hover:text-[#111111]'
+ }`}
             >
               Đã bán
             </button>
@@ -216,7 +216,7 @@ export const MyListings = () => {
 
         {/* Inline Error Notice */}
         {errorMessage && (
-          <div className="p-3.5 bg-rose-50 border border-rose-200 rounded-xl text-xs text-rose-700 flex items-center justify-between">
+          <div className="p-3.5 bg-rose-50 border border-rose-200 rounded-none text-xs text-rose-700 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <AlertCircle size={16} className="shrink-0" />
               <span>{errorMessage}</span>
@@ -232,19 +232,19 @@ export const MyListings = () => {
 
         {/* Table / Card List */}
         {isLoading ? (
-          <div className="bg-white rounded-lg border border-slate-200 p-12 text-center">
+          <div className="bg-white rounded-none border border-[#D8D6D0] p-12 text-center">
             <div className="inline-block animate-spin rounded-full h-8 w-8 border-4 border-emerald-600 border-t-transparent" />
-            <p className="mt-3 text-xs text-slate-500">Đang tải danh sách tin đăng...</p>
+            <p className="mt-3 text-xs text-[#5C5B57]">Đang tải danh sách tin đăng...</p>
           </div>
         ) : isError ? (
-          <div className="bg-rose-50 border border-rose-200 rounded-lg p-8 text-center space-y-3">
+          <div className="bg-rose-50 border border-rose-200 rounded-none p-8 text-center space-y-3">
             <AlertCircle size={24} className="mx-auto text-rose-600" />
             <p className="text-xs sm:text-sm text-rose-700 font-semibold">
               Không thể tải danh sách tin đăng lúc này.
             </p>
             <button
               onClick={() => refetch()}
-              className="px-4 py-2 bg-rose-600 text-white rounded-md text-xs font-bold hover:bg-rose-700 transition"
+              className="px-4 py-2 bg-rose-600 text-white rounded-none text-xs font-bold hover:bg-rose-700 transition"
             >
               Thử lại
             </button>
@@ -263,10 +263,10 @@ export const MyListings = () => {
             }}
           />
         ) : (
-          <div className="bg-white shadow-2xs border border-slate-200 rounded-lg overflow-hidden">
+          <div className="bg-white border border-[#D8D6D0] rounded-none overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-slate-200">
-                <thead className="bg-slate-50 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+              <table className="min-w-full divide-y divide-[#D8D6D0]">
+                <thead className="bg-[#FAFAF8] text-[11px] font-bold text-[#5C5B57] uppercase tracking-wider">
                   <tr>
                     <th className="px-5 py-3.5 text-left">Sản phẩm</th>
                     <th className="px-5 py-3.5 text-left">Giá niêm yết</th>
@@ -275,48 +275,48 @@ export const MyListings = () => {
                     <th className="px-5 py-3.5 text-right">Thao tác</th>
                   </tr>
                 </thead>
-                <tbody className="bg-white divide-y divide-slate-100 text-xs">
+                <tbody className="bg-white divide-y divide-[#E8E6E0] text-xs">
                   {filteredProducts.map((p) => (
-                    <tr key={p.id} className="hover:bg-slate-50/70 transition">
+                    <tr key={p.id} className="hover:bg-[#FAFAF8] transition">
                       <td className="px-5 py-3.5 whitespace-nowrap">
                         <div className="flex items-center gap-3">
                           {p.imageUrl ? (
                             <img
-                              className="h-12 w-12 rounded-xl object-cover border border-slate-200 shrink-0"
+                              className="h-12 w-12 rounded-none object-cover border border-[#D8D6D0] shrink-0"
                               src={getMediaUrl(p.imageUrl)}
                               alt={p.title}
                             />
                           ) : (
-                            <div className="h-12 w-12 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-400 shrink-0">
+                            <div className="h-12 w-12 rounded-none bg-[#F2F1EC] border border-[#D8D6D0] flex items-center justify-center text-slate-400 shrink-0">
                               <ImageOff size={16} />
                             </div>
                           )}
                           <div>
                             <Link
                               to={`/marketplace/${p.id}`}
-                              className="font-bold text-slate-900 hover:text-emerald-700 transition block truncate max-w-xs"
+                              className="font-bold text-[#111111] hover:text-[#0F6B52] transition block truncate max-w-xs"
                             >
                               {p.title}
                             </Link>
-                            <span className="text-[11px] text-slate-500">
+                            <span className="text-[11px] text-[#5C5B57]">
                               {getCategoryLabel(p.category)}
                             </span>
                           </div>
                         </div>
                       </td>
-                      <td className="px-5 py-3.5 whitespace-nowrap font-bold text-emerald-700 text-sm">
+                      <td className="px-5 py-3.5 whitespace-nowrap font-bold text-[#0F6B52] text-sm">
                         {formatPrice(p.price)}
                       </td>
                       <td className="px-5 py-3.5 whitespace-nowrap">
                         {renderStatusBadge(p.status)}
                       </td>
-                      <td className="px-5 py-3.5 whitespace-nowrap text-slate-500">
+                      <td className="px-5 py-3.5 whitespace-nowrap text-[#5C5B57]">
                         {new Date(p.updatedAt).toLocaleDateString('vi-VN')}
                       </td>
                       <td className="px-5 py-3.5 whitespace-nowrap text-right space-x-1.5 font-semibold">
                         <Link
                           to={`/marketplace/${p.id}`}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-lg transition"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 text-slate-700 hover:text-[#111111] bg-[#F2F1EC] hover:bg-slate-200 rounded-none transition"
                           title="Xem chi tiết"
                         >
                           <Eye size={12} /> Xem
@@ -325,7 +325,7 @@ export const MyListings = () => {
                         {p.status !== 'SOLD' && (
                           <Link
                             to={`/marketplace/edit/${p.id}`}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 text-orange-700 hover:text-orange-900 bg-orange-50 hover:bg-orange-100 rounded-lg transition"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 text-orange-700 hover:text-orange-900 bg-orange-50 hover:bg-orange-100 rounded-none transition"
                             title="Chỉnh sửa"
                           >
                             <Edit3 size={12} /> Sửa
@@ -336,7 +336,7 @@ export const MyListings = () => {
                           <button
                             onClick={() => handleOpenStatusConfirm(p, 'HIDDEN')}
                             disabled={statusMutation.isPending}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 text-amber-700 hover:text-amber-900 bg-amber-50 hover:bg-amber-100 rounded-lg transition"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 text-amber-700 hover:text-amber-900 bg-amber-50 hover:bg-amber-100 rounded-none transition"
                             title="Tạm ẩn tin rao"
                           >
                             <EyeOff size={12} /> Ẩn tin
@@ -347,7 +347,7 @@ export const MyListings = () => {
                           <button
                             onClick={() => handleOpenStatusConfirm(p, 'ACTIVE')}
                             disabled={statusMutation.isPending}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 text-emerald-700 hover:text-emerald-900 bg-emerald-50 hover:bg-emerald-100 rounded-lg transition"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 text-[#0F6B52] hover:text-emerald-900 bg-emerald-50 hover:bg-emerald-100 rounded-none transition"
                             title="Mở bán lại"
                           >
                             <CheckCircle2 size={12} /> Mở lại
@@ -358,7 +358,7 @@ export const MyListings = () => {
                           <button
                             onClick={() => handleOpenStatusConfirm(p, 'SOLD')}
                             disabled={statusMutation.isPending}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-lg transition"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 text-[#5C5B57] hover:text-[#111111] bg-[#F2F1EC] hover:bg-slate-200 rounded-none transition"
                             title="Đã bán qua kênh khác"
                           >
                             Đã bán
@@ -375,21 +375,21 @@ export const MyListings = () => {
 
         {/* Pagination */}
         {pageData && pageData.totalPages > 1 && (
-          <div className="flex justify-between items-center bg-white p-4 rounded-lg border border-slate-200 shadow-2xs text-xs">
+          <div className="flex justify-between items-center bg-white p-4 rounded-none border border-[#D8D6D0] text-xs">
             <button
               disabled={page <= 0}
               onClick={() => setSearchParams({ page: (page - 1).toString() })}
-              className="px-3.5 py-1.5 border border-slate-300 rounded-md text-slate-700 font-bold hover:bg-slate-50 disabled:opacity-40 transition"
+              className="px-3.5 py-1.5 border border-[#D8D6D0] rounded-none text-slate-700 font-bold hover:bg-[#FAFAF8] disabled:opacity-40 transition"
             >
               Trang trước
             </button>
-            <span className="text-slate-600 font-medium">
+            <span className="text-[#5C5B57] font-medium">
               Trang {page + 1} / {pageData.totalPages}
             </span>
             <button
               disabled={page >= pageData.totalPages - 1}
               onClick={() => setSearchParams({ page: (page + 1).toString() })}
-              className="px-3.5 py-1.5 border border-slate-300 rounded-md text-slate-700 font-bold hover:bg-slate-50 disabled:opacity-40 transition"
+              className="px-3.5 py-1.5 border border-[#D8D6D0] rounded-none text-slate-700 font-bold hover:bg-[#FAFAF8] disabled:opacity-40 transition"
             >
               Trang sau
             </button>

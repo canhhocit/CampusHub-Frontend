@@ -293,25 +293,25 @@ export const ProductDetail = () => {
     return (
       <div className="max-w-5xl mx-auto px-4 py-20 text-center">
         <div className="inline-block animate-spin rounded-full h-8 w-8 border-4 border-emerald-600 border-t-transparent" />
-        <p className="mt-3 text-sm text-slate-500">Đang tải thông tin sản phẩm...</p>
+        <p className="mt-3 text-sm text-[#5C5B57]">Đang tải thông tin sản phẩm...</p>
       </div>
     );
   }
 
   if (error || !product) {
     return (
-      <div className="max-w-md mx-auto my-20 p-8 bg-white rounded-lg border border-slate-200 text-center shadow-xs">
-        <div className="w-16 h-16 rounded-lg bg-rose-50 text-rose-500 mx-auto flex items-center justify-center mb-4">
+      <div className="max-w-md mx-auto my-20 p-8 bg-white rounded-none border border-[#D8D6D0] text-center">
+        <div className="w-16 h-16 rounded-none bg-rose-50 text-rose-500 mx-auto flex items-center justify-center mb-4">
           <AlertCircle size={32} />
         </div>
-        <h2 className="text-xl font-bold text-slate-900 mb-2">Không tìm thấy sản phẩm</h2>
-        <p className="text-sm text-slate-500 mb-6">
+        <h2 className="text-xl font-bold text-[#111111] mb-2">Không tìm thấy sản phẩm</h2>
+        <p className="text-sm text-[#5C5B57] mb-6">
           Sản phẩm có thể đã bị gỡ bỏ hoặc không tồn tại trên hệ thống.
         </p>
         <div className="flex gap-3 justify-center">
           <Link
             to="/marketplace"
-            className="inline-flex items-center gap-1.5 px-4 py-2 bg-emerald-600 text-white rounded-xl text-xs font-bold hover:bg-emerald-700 transition"
+            className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#0F6B52] text-white rounded-none text-xs font-bold hover:bg-[#0A5440] transition"
           >
             <ArrowLeft size={14} /> Khám phá các món đồ khác
           </Link>
@@ -333,43 +333,43 @@ export const ProductDetail = () => {
   const hasMultipleMedia = allImages.length > 1 || Boolean(product.videoUrl && allImages.length > 0);
 
   return (
-    <div className="min-h-screen bg-slate-50 pt-6 pb-24 sm:py-8 font-sans">
+    <div className="min-h-screen bg-[#FAFAF8] pt-6 pb-24 sm:py-8 font-sans">
       <div className="w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
         {/* Breadcrumb Navigation */}
         <nav className="flex items-center justify-between gap-3 flex-wrap" aria-label="Đường dẫn trang">
-          <div className="flex items-center gap-2 text-xs text-slate-500 flex-wrap">
-            <Link to="/" className="hover:text-[#111315] font-medium transition-colors">
+          <div className="flex items-center gap-2 text-xs text-[#5C5B57] flex-wrap">
+            <Link to="/" className="hover:text-[#111111] font-medium transition-colors">
               Trang chủ
             </Link>
             <span className="text-slate-300">/</span>
-            <Link to="/marketplace" className="hover:text-[#111315] font-medium transition-colors">
+            <Link to="/marketplace" className="hover:text-[#111111] font-medium transition-colors">
               Chợ sinh viên
             </Link>
             <span className="text-slate-300">/</span>
             <Link
               to={product.category?.id ? `/marketplace?categoryId=${product.category.id}` : '/marketplace'}
-              className="hover:text-[#111315] font-medium transition-colors"
+              className="hover:text-[#111111] font-medium transition-colors"
             >
               {getCategoryLabel(product.category)}
             </Link>
             <span className="text-slate-300">/</span>
-            <span className="text-[#111315] font-medium truncate max-w-50 sm:max-w-md">
+            <span className="text-[#111111] font-medium truncate max-w-50 sm:max-w-md">
               {product.title}
             </span>
           </div>
-          <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded bg-white border border-slate-200 font-mono text-[11px] text-slate-500">
+          <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-none bg-white border border-[#D8D6D0] font-mono text-[11px] text-[#5C5B57]">
             #{product.id}
           </span>
         </nav>
 
         {/* Main Product Details Card */}
-        <div className="bg-white rounded-md border border-slate-200 shadow-[var(--shadow-card)] overflow-hidden">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
+        <div className="bg-white rounded-none border border-[#D8D6D0] shadow-[var(--shadow-card)] overflow-hidden">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 divide-y lg:divide-y-0 lg:divide-x divide-[#D8D6D0]">
             {/* Left Column: Product Imagery (lg:col-span-6) */}
-            <div className="lg:col-span-6 p-4 sm:p-6 flex flex-col justify-between bg-[#f8f9fa] space-y-4">
+            <div className="lg:col-span-6 p-4 sm:p-6 flex flex-col justify-between bg-[#FAFAF8] space-y-4">
               <div className="space-y-3">
                 {/* Main Media Viewer */}
-                <div className="aspect-square bg-slate-100 rounded border border-slate-200 overflow-hidden relative flex items-center justify-center">
+                <div className="aspect-square bg-[#F2F1EC] rounded-none border border-[#D8D6D0] overflow-hidden relative flex items-center justify-center">
                   {currentMedia?.type === 'VIDEO' ? (
                     <video
                       src={getMediaUrl(currentMedia.url)}
@@ -392,40 +392,40 @@ export const ProductDetail = () => {
 
                   {/* Status Badges Overlay */}
                   <div className="absolute top-2.5 left-2.5 flex flex-col gap-1 items-start pointer-events-none">
-                    <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#111315]/85 text-white">
+                    <span className="px-2 py-0.5 rounded-none text-[11px] font-semibold bg-[#111111]/85 text-white">
                       {getCategoryLabel(product.category)}
                     </span>
                     {product.listingType === 'RENT' && (
-                      <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#0f7a59] text-white">
+                      <span className="px-2 py-0.5 rounded-none text-[10px] font-semibold bg-[#0F6B52] text-white">
                         Cho thuê
                       </span>
                     )}
                     {product.listingType === 'BOTH' && (
-                      <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#0f7a59] text-white">
+                      <span className="px-2 py-0.5 rounded-none text-[10px] font-semibold bg-[#0F6B52] text-white">
                         Bán &amp; Cho thuê
                       </span>
                     )}
                   </div>
 
                   {product.status === 'SOLD' && (
-                    <div className="absolute inset-0 bg-black/60 backdrop-blur-xs flex items-center justify-center pointer-events-none">
-                      <span className="px-4 py-1.5 rounded-full text-sm font-black uppercase tracking-wider bg-rose-600 text-white shadow-md">
+                    <div className="absolute inset-0 bg-black/60 flex items-center justify-center pointer-events-none">
+                      <span className="px-4 py-1.5 rounded-none text-sm font-black uppercase tracking-wider bg-rose-600 text-white">
                         SẢN PHẨM ĐÃ BÁN
                       </span>
                     </div>
                   )}
 
                   {product.status === 'RENTED' && (
-                    <div className="absolute inset-0 bg-black/60 backdrop-blur-xs flex items-center justify-center pointer-events-none">
-                      <span className="px-4 py-1.5 rounded-full text-sm font-black uppercase tracking-wider bg-slate-900 text-white shadow-md">
+                    <div className="absolute inset-0 bg-black/60 flex items-center justify-center pointer-events-none">
+                      <span className="px-4 py-1.5 rounded-none text-sm font-black uppercase tracking-wider bg-[#111111] text-white">
                         SẢN PHẨM ĐANG ĐƯỢC THUÊ
                       </span>
                     </div>
                   )}
 
                   {product.status === 'HIDDEN' && (
-                    <div className="absolute inset-0 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center pointer-events-none">
-                      <span className="px-4 py-1.5 rounded-full text-sm font-black uppercase tracking-wider bg-slate-700 text-white shadow-md">
+                    <div className="absolute inset-0 bg-[#111111]/50 flex items-center justify-center pointer-events-none">
+                      <span className="px-4 py-1.5 rounded-none text-sm font-black uppercase tracking-wider bg-slate-700 text-white">
                         TIN ĐÃ ẨN
                       </span>
                     </div>
@@ -443,10 +443,10 @@ export const ProductDetail = () => {
                           key={`img-${idx}`}
                           type="button"
                           onClick={() => setSelectedMedia({ type: 'IMAGE', url: imgUrl })}
-                          className={`relative w-16 h-16 rounded-xl overflow-hidden shrink-0 border-2 transition ${isActive
-                            ? 'border-slate-900 ring-2 ring-slate-900/10 scale-102'
-                            : 'border-slate-200 hover:border-slate-400 opacity-80 hover:opacity-100'
-                            }`}
+                          className={`relative w-16 h-16 rounded-none overflow-hidden shrink-0 border-2 transition ${isActive
+ ? 'border-slate-900 ring-2 ring-slate-900/10 scale-102'
+ : 'border-[#D8D6D0] hover:border-slate-400 opacity-80 hover:opacity-100'
+ }`}
                         >
                           <img
                             src={getMediaUrl(imgUrl)}
@@ -467,10 +467,10 @@ export const ProductDetail = () => {
                       <button
                         type="button"
                         onClick={() => setSelectedMedia({ type: 'VIDEO', url: product.videoUrl! })}
-                        className={`relative w-16 h-16 rounded-xl overflow-hidden shrink-0 border-2 bg-slate-900 flex flex-col items-center justify-center text-white transition ${currentMedia?.type === 'VIDEO'
-                          ? 'border-slate-900 ring-2 ring-slate-900/10 scale-102'
-                          : 'border-slate-200 hover:border-slate-400 opacity-80 hover:opacity-100'
-                          }`}
+                        className={`relative w-16 h-16 rounded-none overflow-hidden shrink-0 border-2 bg-[#111111] flex flex-col items-center justify-center text-white transition ${currentMedia?.type === 'VIDEO'
+ ? 'border-slate-900 ring-2 ring-slate-900/10 scale-102'
+ : 'border-[#D8D6D0] hover:border-slate-400 opacity-80 hover:opacity-100'
+ }`}
                       >
                         <Play size={20} className="text-white fill-white" />
                         <span className="text-[9px] font-bold text-slate-300 mt-1">Video</span>
@@ -486,24 +486,24 @@ export const ProductDetail = () => {
               <div className="space-y-6">
                 {/* Title & Metadata */}
                 <div className="space-y-2">
-                  <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
+                  <div className="flex items-center gap-2 text-xs text-[#5C5B57] font-medium">
                     <Tag size={13} className="text-slate-400" />
                     <span>{getCategoryLabel(product.category)}</span>
                     <span className="text-slate-300">·</span>
                     <span className="font-mono text-slate-400">#{product.id}</span>
                   </div>
 
-                  <h1 className="text-2xl sm:text-[26px] font-bold text-[#111315] tracking-tight leading-snug">
+                  <h1 className="text-2xl sm:text-[26px] font-bold text-[#111111] tracking-tight leading-snug">
                     {product.title}
                   </h1>
 
-                  <div className="flex flex-wrap items-center gap-2.5 text-xs text-slate-500 pt-0.5">
+                  <div className="flex flex-wrap items-center gap-2.5 text-xs text-[#5C5B57] pt-0.5">
                     <span className="flex items-center gap-1">
                       <Clock size={12} /> Đăng ngày {formatDate(product.createdAt)}
                     </span>
                     <span className="text-slate-300">·</span>
                     {product.locker ? (
-                      <span className="inline-flex items-center gap-1 text-[#0f7a59] font-medium bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                      <span className="inline-flex items-center gap-1 text-[#0F6B52] font-medium bg-emerald-50 px-2 py-0.5 rounded-none border border-emerald-200">
                         <MapPin size={12} /> {product.locker.name} ({product.locker.location})
                       </span>
                     ) : (
@@ -515,18 +515,18 @@ export const ProductDetail = () => {
                 </div>
 
                 {/* Clean Marketplace Price Box */}
-                <div className="p-4 sm:p-5 rounded-md bg-[#f8f9fa] border border-slate-200 space-y-3.5">
+                <div className="p-4 sm:p-5 rounded-none bg-[#FAFAF8] border border-[#D8D6D0] space-y-3.5">
                   {isForSale && (
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <span className="text-xs font-medium text-slate-500 block mb-0.5">
+                        <span className="text-xs font-medium text-[#5C5B57] block mb-0.5">
                           {product.listingType === 'BOTH' ? 'Giá mua đứt' : 'Giá chuyển nhượng'}
                         </span>
-                        <span className="text-2xl sm:text-3xl font-bold text-[#111315] font-mono tabular-nums tracking-tight">
+                        <span className="text-2xl sm:text-3xl font-bold text-[#111111] font-mono tabular-nums tracking-tight">
                           {formatPrice(product.price || 0)}
                         </span>
                       </div>
-                      <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 bg-white text-[#0f7a59] rounded border border-emerald-200 shrink-0">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 bg-white text-[#0F6B52] rounded-none border border-emerald-200 shrink-0">
                         <ShieldCheck size={12} />
                         Bảo vệ ký quỹ
                       </span>
@@ -534,20 +534,20 @@ export const ProductDetail = () => {
                   )}
 
                   {isForRent && (
-                    <div className={`flex items-start justify-between gap-3 ${isForSale ? 'pt-3.5 border-t border-slate-200' : ''}`}>
+                    <div className={`flex items-start justify-between gap-3 ${isForSale ? 'pt-3.5 border-t border-[#D8D6D0]' : ''}`}>
                       <div>
-                        <span className="text-xs font-medium text-slate-500 block mb-0.5">Đơn giá cho thuê</span>
+                        <span className="text-xs font-medium text-[#5C5B57] block mb-0.5">Đơn giá cho thuê</span>
                         <div className="flex items-baseline gap-1.5">
-                          <span className="text-xl sm:text-2xl font-bold text-[#0f7a59] font-mono tabular-nums tracking-tight">
+                          <span className="text-xl sm:text-2xl font-bold text-[#0F6B52] font-mono tabular-nums tracking-tight">
                             {formatPrice(product.rentPricePerDay || 0)}
                           </span>
-                          <span className="text-xs text-slate-500">/ ngày</span>
+                          <span className="text-xs text-[#5C5B57]">/ ngày</span>
                         </div>
-                        <span className="text-[11px] text-slate-500 block mt-1">
-                          Tiền cọc bảo đảm: <strong className="font-mono tabular-nums text-[#111315]">{formatPrice(product.depositAmount || 0)}</strong> (hoàn 100% khi trả đồ)
+                        <span className="text-[11px] text-[#5C5B57] block mt-1">
+                          Tiền cọc bảo đảm: <strong className="font-mono tabular-nums text-[#111111]">{formatPrice(product.depositAmount || 0)}</strong> (hoàn 100% khi trả đồ)
                         </span>
                       </div>
-                      <span className="text-[11px] font-medium px-2.5 py-1 bg-[#111315] text-white rounded shrink-0">
+                      <span className="text-[11px] font-medium px-2.5 py-1 bg-[#111111] text-white rounded-none shrink-0">
                         Cho thuê
                       </span>
                     </div>
@@ -555,23 +555,23 @@ export const ProductDetail = () => {
                 </div>
 
                 {/* Seller Profile Card */}
-                <div className="p-4 rounded-md border border-slate-200 bg-white space-y-2.5">
-                  <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">
+                <div className="p-4 rounded-none border border-[#D8D6D0] bg-white space-y-2.5">
+                  <span className="text-[11px] font-semibold text-[#5C5B57] uppercase tracking-wider block">
                     Thông tin người bán
                   </span>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded bg-[#111315] text-white font-semibold flex items-center justify-center text-sm shrink-0">
+                      <div className="w-10 h-10 rounded-none bg-[#111111] text-white font-semibold flex items-center justify-center text-sm shrink-0">
                         {product.owner?.fullName?.charAt(0) || product.owner?.username?.charAt(0) || 'U'}
                       </div>
                       <div>
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="font-semibold text-[#111315] text-sm">
+                          <span className="font-semibold text-[#111111] text-sm">
                             {product.owner?.fullName || product.owner?.username}
                           </span>
                           {product.owner?.identityVerified && (
                             <span
-                              className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-[#0f7a59] border border-emerald-200"
+                              className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-none text-[10px] font-semibold bg-emerald-50 text-[#0F6B52] border border-emerald-200"
                               title="Tài khoản đã xác minh CCCD"
                             >
                               <ShieldCheck size={12} />
@@ -579,7 +579,7 @@ export const ProductDetail = () => {
                             </span>
                           )}
                         </div>
-                        <span className="text-xs text-slate-500">
+                        <span className="text-xs text-[#5C5B57]">
                           @{product.owner?.username || 'member'} · Sinh viên trong trường
                         </span>
                         {sellerRating && sellerRating.totalReviews > 0 ? (
@@ -589,7 +589,7 @@ export const ProductDetail = () => {
                               {Number(sellerRating.averageRating ?? 0).toFixed(1)} / 5.0
                             </span>
                             <span className="text-slate-400">·</span>
-                            <span className="text-slate-500">{sellerRating.totalReviews} đánh giá</span>
+                            <span className="text-[#5C5B57]">{sellerRating.totalReviews} đánh giá</span>
                           </div>
                         ) : (
                           <div className="text-[11px] text-slate-400 mt-1">Người bán mới · Chưa có đánh giá</div>
@@ -601,10 +601,10 @@ export const ProductDetail = () => {
 
                 {/* Description */}
                 <div className="space-y-2">
-                  <h3 className="text-xs font-semibold text-[#111315] uppercase tracking-wider">
+                  <h3 className="text-xs font-semibold text-[#111111] uppercase tracking-wider">
                     Mô tả chi tiết
                   </h3>
-                  <div className="text-sm text-slate-700 leading-relaxed whitespace-pre-wrap bg-[#f8f9fa] p-4 rounded-md border border-slate-200 min-h-25">
+                  <div className="text-sm text-slate-700 leading-relaxed whitespace-pre-wrap bg-[#FAFAF8] p-4 rounded-none border border-[#D8D6D0] min-h-25">
                     {product.description || 'Người bán chưa cung cấp thêm mô tả chi tiết cho sản phẩm này.'}
                   </div>
                 </div>
@@ -612,26 +612,26 @@ export const ProductDetail = () => {
                 {/* Reviews Section */}
                 <div className="space-y-3 pt-2">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
-                      <MessageSquare size={16} className="text-emerald-600" />
+                    <h3 className="text-sm font-bold text-[#111111] uppercase tracking-wider flex items-center gap-1.5">
+                      <MessageSquare size={16} className="text-[#0F6B52]" />
                       Đánh giá từ người mua ({productReviews.length})
                     </h3>
                   </div>
 
                   {productReviews.length === 0 ? (
-                    <div className="p-4 bg-slate-50/50 rounded-lg border border-slate-200 text-center text-xs text-slate-400">
+                    <div className="p-4 bg-[#FAFAF8] rounded-none border border-[#D8D6D0] text-center text-xs text-slate-400">
                       Chưa có đánh giá nào cho sản phẩm này.
                     </div>
                   ) : (
                     <div className="space-y-2.5">
                       {productReviews.map((rev) => (
-                        <div key={rev.id} className="p-3.5 bg-white rounded-lg border border-slate-200/90 shadow-2xs space-y-1.5">
+                        <div key={rev.id} className="p-3.5 bg-white rounded-none border border-[#D8D6D0] space-y-1.5">
                           <div className="flex items-center justify-between">
                             <div className="flex items-center gap-2">
-                              <div className="w-6 h-6 rounded-full bg-slate-100 text-slate-700 font-semibold text-xs flex items-center justify-center">
+                              <div className="w-6 h-6 rounded-none bg-[#F2F1EC] text-slate-700 font-semibold text-xs flex items-center justify-center">
                                 {rev.reviewerName?.charAt(0) || 'U'}
                               </div>
-                              <span className="text-xs font-bold text-slate-900">{rev.reviewerName}</span>
+                              <span className="text-xs font-bold text-[#111111]">{rev.reviewerName}</span>
                             </div>
                             <div className="flex text-amber-400">
                               {[1, 2, 3, 4, 5].map((s) => (
@@ -643,7 +643,7 @@ export const ProductDetail = () => {
                               ))}
                             </div>
                           </div>
-                          {rev.comment && <p className="text-xs text-slate-600 pl-8">{rev.comment}</p>}
+                          {rev.comment && <p className="text-xs text-[#5C5B57] pl-8">{rev.comment}</p>}
                           <div className="text-[10px] text-slate-400 pl-8">
                             {new Date(rev.createdAt).toLocaleDateString('vi-VN')}
                           </div>
@@ -655,27 +655,27 @@ export const ProductDetail = () => {
               </div>
 
               {/* CTAs / Action Block */}
-              <div className="pt-4 border-t border-slate-200 space-y-3">
+              <div className="pt-4 border-t border-[#D8D6D0] space-y-3">
                 {isOwner ? (
-                  <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 space-y-3">
+                  <div className="bg-amber-50 border border-amber-200 rounded-none p-4 space-y-3">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-amber-800">
                         Bạn là người đăng sản phẩm này
                       </span>
-                      <span className="text-xs font-semibold px-2 py-0.5 rounded bg-amber-200 text-amber-900">
+                      <span className="text-xs font-semibold px-2 py-0.5 rounded-none bg-amber-200 text-amber-900">
                         Chủ sở hữu
                       </span>
                     </div>
                     <div className="flex gap-2">
                       <Link
                         to={`/marketplace/edit/${product.id}`}
-                        className="flex-1 py-2.5 px-4 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-semibold text-center transition flex items-center justify-center gap-1.5"
+                        className="flex-1 py-2.5 px-4 bg-[#111111] hover:bg-[#2A2A2A] text-white rounded-none text-xs font-semibold text-center transition flex items-center justify-center gap-1.5"
                       >
                         <Edit3 size={14} /> Chỉnh sửa tin
                       </Link>
                       <Link
                         to="/marketplace/my-listings"
-                        className="py-2.5 px-4 bg-white border border-slate-200 text-slate-700 rounded-lg text-xs font-medium hover:bg-slate-50 transition"
+                        className="py-2.5 px-4 bg-white border border-[#D8D6D0] text-slate-700 rounded-none text-xs font-medium hover:bg-[#FAFAF8] transition"
                       >
                         Quản lý tin đăng
                       </Link>
@@ -684,10 +684,10 @@ export const ProductDetail = () => {
                 ) : product.status === 'ACTIVE' ? (
                   <div className="space-y-3">
                     {(product.listingType === 'SALE' || product.listingType === 'BOTH') && (
-                      <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+                      <div className="rounded-none border border-[#D8D6D0] bg-[#FAFAF8] p-3">
                         <div className="mb-2 flex items-center gap-2">
-                          <Tag size={15} className="text-slate-600" />
-                          <span className="text-xs font-bold text-slate-800">Đề xuất mức giá</span>
+                          <Tag size={15} className="text-[#5C5B57]" />
+                          <span className="text-xs font-bold text-[#111111]">Đề xuất mức giá</span>
                         </div>
                         <div className="flex gap-2">
                           <input
@@ -698,13 +698,13 @@ export const ProductDetail = () => {
                             onChange={(event) => setOfferAmount(event.target.value)}
                             placeholder="Nhập giá đề nghị"
                             aria-label="Mức giá đề nghị"
-                            className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
+                            className="min-w-0 flex-1 rounded-none border border-[#D8D6D0] bg-white px-3 py-2.5 text-sm text-[#111111] outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
                           />
                           <button
                             type="button"
                             onClick={handleCreateOffer}
                             disabled={createOfferMutation.isPending}
-                            className="min-h-[44px] rounded-lg border border-slate-300 bg-white px-3 text-xs font-bold text-slate-800 hover:bg-slate-100 disabled:opacity-50"
+                            className="min-h-[44px] rounded-none border border-[#D8D6D0] bg-white px-3 text-xs font-bold text-[#111111] hover:bg-[#F2F1EC] disabled:opacity-50"
                           >
                             {createOfferMutation.isPending ? 'Đang gửi...' : 'Trả giá'}
                           </button>
@@ -713,20 +713,20 @@ export const ProductDetail = () => {
                           <p role="alert" className="mt-2 text-xs font-medium text-red-700">{offerError}</p>
                         )}
                         {offerSuccess && (
-                          <p role="status" className="mt-2 text-xs font-medium text-emerald-700">{offerSuccess}</p>
+                          <p role="status" className="mt-2 text-xs font-medium text-[#0F6B52]">{offerSuccess}</p>
                         )}
                       </div>
                     )}
                     {/* Segmented Control when listingType === 'BOTH' */}
                     {product.listingType === 'BOTH' && (
-                      <div className="p-1 bg-slate-100 rounded-xl grid grid-cols-2 gap-1 border border-slate-200/80">
+                      <div className="p-1 bg-[#F2F1EC] rounded-none grid grid-cols-2 gap-1 border border-[#D8D6D0]">
                         <button
                           type="button"
                           onClick={() => setActionMode('PURCHASE')}
-                          className={`py-2.5 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 min-h-[44px] ${actionMode === 'PURCHASE'
-                            ? 'bg-white text-emerald-800 shadow-xs border border-slate-200/50'
-                            : 'text-slate-600 hover:text-slate-900'
-                            }`}
+                          className={`py-2.5 px-3 rounded-none text-xs font-bold transition flex items-center justify-center gap-1.5 min-h-[44px] ${actionMode === 'PURCHASE'
+ ? 'bg-white text-emerald-800 border border-[#D8D6D0]'
+ : 'text-[#5C5B57] hover:text-[#111111]'
+ }`}
                         >
                           <ShoppingBag size={15} />
                           <span>Mua đứt ({formatPrice(product.price)})</span>
@@ -734,10 +734,10 @@ export const ProductDetail = () => {
                         <button
                           type="button"
                           onClick={() => setActionMode('RENTAL')}
-                          className={`py-2.5 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 min-h-[44px] ${actionMode === 'RENTAL'
-                            ? 'bg-white text-blue-800 shadow-xs border border-slate-200/50'
-                            : 'text-slate-600 hover:text-slate-900'
-                            }`}
+                          className={`py-2.5 px-3 rounded-none text-xs font-bold transition flex items-center justify-center gap-1.5 min-h-[44px] ${actionMode === 'RENTAL'
+ ? 'bg-white text-blue-800 border border-[#D8D6D0]'
+ : 'text-[#5C5B57] hover:text-[#111111]'
+ }`}
                         >
                           <Calendar size={15} />
                           <span>Thuê ({formatPrice(product.rentPricePerDay || 0)}/ngày)</span>
@@ -751,7 +751,7 @@ export const ProductDetail = () => {
                         type="button"
                         onClick={handlePurchaseClick}
                         disabled={createOrderMutation.isPending || isLockerLocking}
-                        className="w-full py-3.5 px-6 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 text-sm sm:text-base min-h-[44px] disabled:opacity-50"
+                        className="w-full py-3.5 px-6 bg-[#0F6B52] hover:bg-[#0A5440] active:scale-[0.99] text-white font-bold rounded-none transition-all flex items-center justify-center gap-2 text-sm sm:text-base min-h-[44px] disabled:opacity-50"
                       >
                         {createOrderMutation.isPending ? (
                           <>
@@ -760,7 +760,7 @@ export const ProductDetail = () => {
                           </>
                         ) : isLockerLocking ? (
                           <div className="flex items-center gap-2 py-0.5">
-                            <div className="relative w-7 h-7 rounded-lg bg-white/20 border border-white/40 flex items-center justify-center shadow-inner">
+                            <div className="relative w-7 h-7 rounded-none bg-white/20 border border-white/40 flex items-center justify-center shadow-inner">
                               <Package size={15} className="text-white animate-locker-parcel" />
                             </div>
                             <span className="text-xs font-mono font-bold tracking-tight">Đang kẹp khóa ngăn tủ...</span>
@@ -777,11 +777,11 @@ export const ProductDetail = () => {
                         type="button"
                         onClick={handleOpenRentalModal}
                         disabled={createOrderMutation.isPending || isLockerLocking}
-                        className="w-full py-3.5 px-6 bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-bold rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 text-sm sm:text-base min-h-[44px] disabled:opacity-50"
+                        className="w-full py-3.5 px-6 bg-[#111111] hover:bg-[#2A2A2A] active:scale-[0.99] text-white font-bold rounded-none transition-all flex items-center justify-center gap-2 text-sm sm:text-base min-h-[44px] disabled:opacity-50"
                       >
                         {isLockerLocking ? (
                           <div className="flex items-center gap-2 py-0.5">
-                            <div className="relative w-7 h-7 rounded-lg bg-white/20 border border-white/40 flex items-center justify-center shadow-inner">
+                            <div className="relative w-7 h-7 rounded-none bg-white/20 border border-white/40 flex items-center justify-center shadow-inner">
                               <Package size={15} className="text-white animate-locker-parcel" />
                             </div>
                             <span className="text-xs font-mono font-bold tracking-tight">Đang kết nối ngăn tủ...</span>
@@ -795,12 +795,12 @@ export const ProductDetail = () => {
                       </button>
                     )}
 
-                    <p className="text-xs text-slate-500 text-center">
+                    <p className="text-xs text-[#5C5B57] text-center">
                       Miễn phí giao dịch • Bảo vệ Escrow 100% • Hàng hóa được bảo quản an toàn tại Smart Locker
                     </p>
                   </div>
                 ) : (
-                  <div className="p-4 rounded-lg bg-slate-100 text-slate-600 text-center text-xs space-y-2">
+                  <div className="p-4 rounded-none bg-[#F2F1EC] text-[#5C5B57] text-center text-xs space-y-2">
                     <p className="font-semibold">
                       {product.status === 'SOLD'
                         ? 'Sản phẩm này đã được bán thành công cho thành viên khác.'
@@ -810,7 +810,7 @@ export const ProductDetail = () => {
                     </p>
                     <Link
                       to="/marketplace"
-                      className="inline-block text-slate-900 font-medium hover:underline"
+                      className="inline-block text-[#111111] font-medium hover:underline"
                     >
                       Tìm sản phẩm tương tự trên Chợ &rarr;
                     </Link>
@@ -826,11 +826,11 @@ export const ProductDetail = () => {
         <section className="mx-auto mt-8 w-full max-w-[1380px] px-4 sm:mt-10 sm:px-6 lg:px-8" aria-labelledby="related-products-heading">
           <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
             <div>
-              <h2 id="related-products-heading" className="text-lg font-bold tracking-tight text-slate-900">Sản phẩm tương tự</h2>
-              <p className="mt-1 text-sm text-slate-500">Cùng danh mục, ưu tiên loại tin, điểm tủ và mức giá gần với sản phẩm này.</p>
+              <h2 id="related-products-heading" className="text-lg font-bold tracking-tight text-[#111111]">Sản phẩm tương tự</h2>
+              <p className="mt-1 text-sm text-[#5C5B57]">Cùng danh mục, ưu tiên loại tin, điểm tủ và mức giá gần với sản phẩm này.</p>
             </div>
             {product.category?.id && (
-              <Link to={`/marketplace?categoryId=${product.category.id}`} className="min-h-11 rounded-lg px-3 py-2 text-sm font-medium text-emerald-700 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600">
+              <Link to={`/marketplace?categoryId=${product.category.id}`} className="min-h-11 rounded-none px-3 py-2 text-sm font-medium text-[#0F6B52] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600">
                 Xem cùng danh mục
               </Link>
             )}
@@ -868,10 +868,10 @@ export const ProductDetail = () => {
                     setSelectedRentalDays(days);
                     setCustomDays('');
                   }}
-                  className={`py-2 px-1 text-xs font-bold rounded-xl border transition min-h-[44px] ${!customDays && selectedRentalDays === days
-                    ? 'border-blue-600 bg-blue-50 text-blue-700 shadow-xs'
-                    : 'border-slate-200 text-slate-700 hover:border-blue-300'
-                    }`}
+                  className={`py-2 px-1 text-xs font-bold rounded-none border transition min-h-[44px] ${!customDays && selectedRentalDays === days
+ ? 'border-blue-600 bg-blue-50 text-blue-700 '
+ : 'border-[#D8D6D0] text-slate-700 hover:border-blue-300'
+ }`}
                 >
                   {days} ngày
                 </button>
@@ -880,7 +880,7 @@ export const ProductDetail = () => {
 
             {/* Custom Days Input */}
             <div className="flex items-center gap-2 pt-1">
-              <span className="text-xs text-slate-500 shrink-0">Hoặc tùy chọn:</span>
+              <span className="text-xs text-[#5C5B57] shrink-0">Hoặc tùy chọn:</span>
               <input
                 type="number"
                 min="1"
@@ -888,19 +888,19 @@ export const ProductDetail = () => {
                 placeholder="Ví dụ: 5"
                 value={customDays}
                 onChange={(e) => setCustomDays(e.target.value)}
-                className="w-24 px-3 py-1.5 border border-slate-200 rounded-xl text-xs font-bold text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-blue-500"
+                className="w-24 px-3 py-1.5 border border-[#D8D6D0] rounded-none text-xs font-bold text-[#111111] focus:outline-hidden focus:ring-2 focus:ring-blue-500"
               />
-              <span className="text-xs text-slate-500">ngày</span>
+              <span className="text-xs text-[#5C5B57]">ngày</span>
             </div>
           </div>
 
           {/* Preferred Locker Selector */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-bold text-slate-800 block">
+              <label className="text-xs font-bold text-[#111111] block">
                 Trạm tủ nhận hàng ưu tiên
               </label>
-              <span className="text-[11px] text-slate-500">
+              <span className="text-[11px] text-[#5C5B57]">
                 {isLockersLoading
                   ? 'Đang tải trạm tủ...'
                   : isLockersError
@@ -915,31 +915,31 @@ export const ProductDetail = () => {
                 role="radio"
                 aria-checked={preferredLockerId === null}
                 onClick={() => setPreferredLockerId(null)}
-                className={`w-full text-left p-2.5 rounded-xl border text-xs cursor-pointer transition flex items-center justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${preferredLockerId === null
-                  ? 'border-blue-600 bg-blue-50/60 ring-1 ring-blue-600'
-                  : 'border-slate-200 hover:bg-slate-50'
-                  }`}
+                className={`w-full text-left p-2.5 rounded-none border text-xs cursor-pointer transition flex items-center justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${preferredLockerId === null
+ ? 'border-blue-600 bg-blue-50/60 ring-1 ring-blue-600'
+ : 'border-[#D8D6D0] hover:bg-[#FAFAF8]'
+ }`}
               >
                 <div>
-                  <div className="font-bold text-slate-900">Tự động phân bổ ngăn trống</div>
-                  <div className="text-[10px] text-slate-500">Hệ thống chọn ngăn trống phù hợp nhất</div>
+                  <div className="font-bold text-[#111111]">Tự động phân bổ ngăn trống</div>
+                  <div className="text-[10px] text-[#5C5B57]">Hệ thống chọn ngăn trống phù hợp nhất</div>
                 </div>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800 shrink-0">
+                <span className="px-2 py-0.5 rounded-none text-[10px] font-bold bg-blue-100 text-blue-800 shrink-0">
                   Khuyến nghị
                 </span>
               </button>
 
               {isLockersLoading ? (
-                <div className="p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-500 text-center">
+                <div className="p-2.5 rounded-none border border-[#D8D6D0] bg-[#FAFAF8] text-xs text-[#5C5B57] text-center">
                   Đang tải danh sách trạm Smart Locker...
                 </div>
               ) : isLockersError ? (
-                <div className="p-2.5 rounded-xl border border-rose-200 bg-rose-50 text-xs text-rose-700 flex items-center justify-between gap-2">
+                <div className="p-2.5 rounded-none border border-rose-200 bg-rose-50 text-xs text-rose-700 flex items-center justify-between gap-2">
                   <span>Không thể tải danh sách trạm tủ.</span>
                   <button
                     type="button"
                     onClick={() => refetchLockers()}
-                    className="px-2 py-1 rounded-lg bg-white border border-rose-200 text-rose-700 font-semibold hover:bg-rose-100 transition shrink-0"
+                    className="px-2 py-1 rounded-none bg-white border border-rose-200 text-rose-700 font-semibold hover:bg-rose-100 transition shrink-0"
                   >
                     Thử lại
                   </button>
@@ -961,38 +961,38 @@ export const ProductDetail = () => {
                       onClick={() => {
                         if (!isFull) setPreferredLockerId(l.id);
                       }}
-                      className={`w-full text-left p-2.5 rounded-xl border text-xs transition flex items-center justify-between gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${isFull
-                        ? 'opacity-50 cursor-not-allowed bg-slate-50 border-slate-200'
-                        : isSelected
-                          ? 'border-blue-600 bg-blue-50/60 ring-1 ring-blue-600 cursor-pointer'
-                          : 'border-slate-200 hover:bg-slate-50 cursor-pointer'
-                        }`}
+                      className={`w-full text-left p-2.5 rounded-none border text-xs transition flex items-center justify-between gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${isFull
+ ? 'opacity-50 cursor-not-allowed bg-[#FAFAF8] border-[#D8D6D0]'
+ : isSelected
+ ? 'border-blue-600 bg-blue-50/60 ring-1 ring-blue-600 cursor-pointer'
+ : 'border-[#D8D6D0] hover:bg-[#FAFAF8] cursor-pointer'
+ }`}
                     >
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-1.5">
-                          <span className="font-bold text-slate-900 truncate">{l.name}</span>
-                          <span className="font-mono text-[10px] text-slate-500">({l.code})</span>
+                          <span className="font-bold text-[#111111] truncate">{l.name}</span>
+                          <span className="font-mono text-[10px] text-[#5C5B57]">({l.code})</span>
                           {product.locker?.id === l.id && (
-                            <span className="px-1.5 py-0.2 rounded text-[9px] font-semibold bg-emerald-100 text-emerald-800">
+                            <span className="px-1.5 py-0.2 rounded-none text-[9px] font-semibold bg-emerald-100 text-emerald-800">
                               Gợi ý
                             </span>
                           )}
                         </div>
-                        <div className="text-[10px] text-slate-500 flex items-center gap-1 truncate mt-0.5">
+                        <div className="text-[10px] text-[#5C5B57] flex items-center gap-1 truncate mt-0.5">
                           <MapPin size={10} className="text-blue-600 shrink-0" />
                           <span className="truncate">{l.location}</span>
                         </div>
                       </div>
                       <div className="shrink-0 text-right">
                         {isFull ? (
-                          <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200">
+                          <span className="px-1.5 py-0.5 rounded-none text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200">
                             Hết ngăn
                           </span>
                         ) : (
-                          <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold border ${available <= 2
-                            ? 'bg-amber-50 text-amber-700 border-amber-200'
-                            : 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                            }`}>
+                          <span className={`px-1.5 py-0.5 rounded-none text-[10px] font-bold border ${available <= 2
+ ? 'bg-amber-50 text-amber-700 border-amber-200'
+ : 'bg-emerald-50 text-[#0F6B52] border-emerald-200'
+ }`}>
                             {available}/{total} trống
                           </span>
                         )}
@@ -1005,32 +1005,32 @@ export const ProductDetail = () => {
           </div>
 
           {/* Cost Breakdown */}
-          <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5 text-xs">
-            <div className="flex justify-between text-slate-600">
+          <div className="p-3 bg-[#FAFAF8] rounded-none border border-[#D8D6D0] space-y-1.5 text-xs">
+            <div className="flex justify-between text-[#5C5B57]">
               <span>Đơn giá theo ngày:</span>
-              <span className="font-semibold text-slate-900">
+              <span className="font-semibold text-[#111111]">
                 {formatPrice(product.rentPricePerDay || 0)}/ngày
               </span>
             </div>
-            <div className="flex justify-between text-slate-600">
+            <div className="flex justify-between text-[#5C5B57]">
               <span>Thời gian thuê:</span>
-              <span className="font-semibold text-slate-900">{effectiveRentalDays} ngày</span>
+              <span className="font-semibold text-[#111111]">{effectiveRentalDays} ngày</span>
             </div>
-            <div className="flex justify-between text-slate-600">
+            <div className="flex justify-between text-[#5C5B57]">
               <span>Tiền thuê dự tính:</span>
               <span className="font-bold text-blue-700">
                 {formatPrice((product.rentPricePerDay || 0) * effectiveRentalDays)}
               </span>
             </div>
-            <div className="flex justify-between text-slate-600">
+            <div className="flex justify-between text-[#5C5B57]">
               <span>Tiền cọc bảo đảm:</span>
-              <span className="font-bold text-emerald-700">
+              <span className="font-bold text-[#0F6B52]">
                 {formatPrice(product.depositAmount || 0)}
               </span>
             </div>
-            <div className="pt-2 border-t border-slate-200 flex justify-between items-baseline">
-              <span className="font-bold text-slate-900">Tổng tạm giữ Escrow:</span>
-              <span className="text-base font-black text-emerald-700">
+            <div className="pt-2 border-t border-[#D8D6D0] flex justify-between items-baseline">
+              <span className="font-bold text-[#111111]">Tổng tạm giữ Escrow:</span>
+              <span className="text-base font-black text-[#0F6B52]">
                 {formatPrice(
                   (product.rentPricePerDay || 0) * effectiveRentalDays + (product.depositAmount || 0)
                 )}
@@ -1039,7 +1039,7 @@ export const ProductDetail = () => {
           </div>
 
           {/* Escrow Guarantee */}
-          <div className="bg-blue-50/70 border border-blue-200/80 rounded-xl p-2.5 flex items-start gap-2">
+          <div className="bg-blue-50/70 border border-blue-200/80 rounded-none p-2.5 flex items-start gap-2">
             <ShieldCheck size={16} className="text-blue-700 shrink-0 mt-0.5" />
             <p className="text-[11px] text-blue-900 leading-relaxed">
               Tiền cọc bảo đảm sẽ được hoàn lại 100% sau khi bạn gửi trả sản phẩm vào tủ Smart Locker thành công.
@@ -1051,7 +1051,7 @@ export const ProductDetail = () => {
             <button
               type="button"
               onClick={() => setIsRentalModalOpen(false)}
-              className="flex-1 py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold transition min-h-[44px]"
+              className="flex-1 py-2.5 px-4 bg-[#F2F1EC] hover:bg-slate-200 text-slate-700 rounded-none text-xs font-semibold transition min-h-[44px]"
             >
               Hủy bỏ
             </button>
@@ -1063,7 +1063,7 @@ export const ProductDetail = () => {
               showAnimationBeforeAction={false}
               onClick={handleConfirmRental}
               label="Xác nhận thuê qua Locker"
-              className="flex-1 py-2.5 px-4 text-xs shadow-md shadow-slate-900/20"
+              className="flex-1 py-2.5 px-4 text-xs shadow-slate-900/20"
             />
           </div>
         </div>
@@ -1079,8 +1079,8 @@ export const ProductDetail = () => {
       >
         <div className="space-y-4">
           {/* Product Summary Item */}
-          <div className="flex items-center gap-3 p-3 bg-slate-50 rounded-xl border border-slate-200">
-            <div className="w-14 h-14 rounded-lg overflow-hidden bg-white border border-slate-200 shrink-0">
+          <div className="flex items-center gap-3 p-3 bg-[#FAFAF8] rounded-none border border-[#D8D6D0]">
+            <div className="w-14 h-14 rounded-none overflow-hidden bg-white border border-[#D8D6D0] shrink-0">
               {product.imageUrl ? (
                 <img
                   src={getMediaUrl(product.imageUrl)}
@@ -1094,16 +1094,16 @@ export const ProductDetail = () => {
               )}
             </div>
             <div className="min-w-0 flex-1">
-              <h4 className="font-bold text-slate-900 text-sm truncate">{product.title}</h4>
-              <div className="flex items-center gap-1.5 mt-0.5 text-xs text-slate-500">
+              <h4 className="font-bold text-[#111111] text-sm truncate">{product.title}</h4>
+              <div className="flex items-center gap-1.5 mt-0.5 text-xs text-[#5C5B57]">
                 <span>Người bán: {product.owner?.fullName || product.owner?.username}</span>
                 {product.owner?.identityVerified && (
-                  <span className="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">
-                    <ShieldCheck size={10} className="text-emerald-700" /> Đã xác thực
+                  <span className="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded-none text-[10px] font-bold bg-emerald-100 text-emerald-800">
+                    <ShieldCheck size={10} className="text-[#0F6B52]" /> Đã xác thực
                   </span>
                 )}
               </div>
-              <span className="text-xs font-extrabold text-emerald-700 mt-0.5 block">
+              <span className="text-xs font-extrabold text-[#0F6B52] mt-0.5 block">
                 {formatPrice(product.price)}
               </span>
             </div>
@@ -1112,10 +1112,10 @@ export const ProductDetail = () => {
           {/* Preferred Locker Station Selector */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-bold text-slate-800 block">
+              <label className="text-xs font-bold text-[#111111] block">
                 Chọn trạm tủ nhận hàng ưu tiên
               </label>
-              <span className="text-[11px] text-slate-500">
+              <span className="text-[11px] text-[#5C5B57]">
                 {isLockersLoading
                   ? 'Đang tải trạm tủ...'
                   : isLockersError
@@ -1131,34 +1131,34 @@ export const ProductDetail = () => {
                 role="radio"
                 aria-checked={preferredLockerId === null}
                 onClick={() => setPreferredLockerId(null)}
-                className={`w-full text-left p-2.5 rounded-xl border text-xs cursor-pointer transition flex items-center justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 ${preferredLockerId === null
-                  ? 'border-emerald-600 bg-emerald-50/60 ring-1 ring-emerald-600'
-                  : 'border-slate-200 hover:bg-slate-50'
-                  }`}
+                className={`w-full text-left p-2.5 rounded-none border text-xs cursor-pointer transition flex items-center justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 ${preferredLockerId === null
+ ? 'border-emerald-600 bg-emerald-50/60 ring-1 ring-emerald-600'
+ : 'border-[#D8D6D0] hover:bg-[#FAFAF8]'
+ }`}
               >
                 <div>
-                  <div className="font-bold text-slate-900">Tự động phân bổ ngăn trống</div>
-                  <div className="text-[10px] text-slate-500">
+                  <div className="font-bold text-[#111111]">Tự động phân bổ ngăn trống</div>
+                  <div className="text-[10px] text-[#5C5B57]">
                     Hệ thống ưu tiên chỉ định ngăn tủ thuận tiện nhất
                   </div>
                 </div>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 shrink-0">
+                <span className="px-2 py-0.5 rounded-none text-[10px] font-bold bg-emerald-100 text-emerald-800 shrink-0">
                   Khuyến nghị
                 </span>
               </button>
 
               {/* Locker station cards */}
               {isLockersLoading ? (
-                <div className="p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-500 text-center">
+                <div className="p-2.5 rounded-none border border-[#D8D6D0] bg-[#FAFAF8] text-xs text-[#5C5B57] text-center">
                   Đang tải danh sách trạm Smart Locker...
                 </div>
               ) : isLockersError ? (
-                <div className="p-2.5 rounded-xl border border-rose-200 bg-rose-50 text-xs text-rose-700 flex items-center justify-between gap-2">
+                <div className="p-2.5 rounded-none border border-rose-200 bg-rose-50 text-xs text-rose-700 flex items-center justify-between gap-2">
                   <span>Không thể tải danh sách trạm tủ.</span>
                   <button
                     type="button"
                     onClick={() => refetchLockers()}
-                    className="px-2 py-1 rounded-lg bg-white border border-rose-200 text-rose-700 font-semibold hover:bg-rose-100 transition shrink-0"
+                    className="px-2 py-1 rounded-none bg-white border border-rose-200 text-rose-700 font-semibold hover:bg-rose-100 transition shrink-0"
                   >
                     Thử lại
                   </button>
@@ -1180,40 +1180,40 @@ export const ProductDetail = () => {
                       onClick={() => {
                         if (!isFull) setPreferredLockerId(l.id);
                       }}
-                      className={`w-full text-left p-2.5 rounded-xl border text-xs transition flex items-center justify-between gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 ${isFull
-                        ? 'opacity-50 cursor-not-allowed bg-slate-50 border-slate-200'
-                        : isSelected
-                          ? 'border-emerald-600 bg-emerald-50/60 ring-1 ring-emerald-600 cursor-pointer'
-                          : 'border-slate-200 hover:bg-slate-50 cursor-pointer'
-                        }`}
+                      className={`w-full text-left p-2.5 rounded-none border text-xs transition flex items-center justify-between gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 ${isFull
+ ? 'opacity-50 cursor-not-allowed bg-[#FAFAF8] border-[#D8D6D0]'
+ : isSelected
+ ? 'border-emerald-600 bg-emerald-50/60 ring-1 ring-emerald-600 cursor-pointer'
+ : 'border-[#D8D6D0] hover:bg-[#FAFAF8] cursor-pointer'
+ }`}
                     >
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-1.5">
-                          <span className="font-bold text-slate-900 truncate">{l.name}</span>
-                          <span className="font-mono text-[10px] text-slate-500">({l.code})</span>
+                          <span className="font-bold text-[#111111] truncate">{l.name}</span>
+                          <span className="font-mono text-[10px] text-[#5C5B57]">({l.code})</span>
                           {product.locker?.id === l.id && (
-                            <span className="px-1.5 py-0.2 rounded text-[9px] font-semibold bg-emerald-100 text-emerald-800">
+                            <span className="px-1.5 py-0.2 rounded-none text-[9px] font-semibold bg-emerald-100 text-emerald-800">
                               Gợi ý
                             </span>
                           )}
                         </div>
-                        <div className="text-[10px] text-slate-500 flex items-center gap-1 truncate mt-0.5">
-                          <MapPin size={10} className="text-emerald-600 shrink-0" />
+                        <div className="text-[10px] text-[#5C5B57] flex items-center gap-1 truncate mt-0.5">
+                          <MapPin size={10} className="text-[#0F6B52] shrink-0" />
                           <span className="truncate">{l.location}</span>
                         </div>
                       </div>
 
                       <div className="shrink-0 text-right">
                         {isFull ? (
-                          <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200">
+                          <span className="px-1.5 py-0.5 rounded-none text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200">
                             Hết ngăn
                           </span>
                         ) : (
                           <span
-                            className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold border ${available <= 2
-                              ? 'bg-amber-50 text-amber-700 border-amber-200'
-                              : 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                              }`}
+                            className={`px-1.5 py-0.5 rounded-none text-[10px] font-bold border ${available <= 2
+ ? 'bg-amber-50 text-amber-700 border-amber-200'
+ : 'bg-emerald-50 text-[#0F6B52] border-emerald-200'
+ }`}
                           >
                             {available}/{total} trống
                           </span>
@@ -1227,30 +1227,30 @@ export const ProductDetail = () => {
           </div>
 
           {/* Escrow Financial Transparency Breakdown */}
-          <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5 text-xs">
-            <div className="flex justify-between text-slate-600">
+          <div className="p-3 bg-[#FAFAF8] rounded-none border border-[#D8D6D0] space-y-1.5 text-xs">
+            <div className="flex justify-between text-[#5C5B57]">
               <span>Giá sản phẩm niêm yết:</span>
-              <span className="font-semibold text-slate-900">{formatPrice(product.price)}</span>
+              <span className="font-semibold text-[#111111]">{formatPrice(product.price)}</span>
             </div>
-            <div className="flex justify-between text-slate-600">
+            <div className="flex justify-between text-[#5C5B57]">
               <span>Phí ký quỹ bảo vệ giao dịch:</span>
-              <span className="font-semibold text-emerald-700">0 ₫ (Miễn phí sinh viên)</span>
+              <span className="font-semibold text-[#0F6B52]">0 ₫ (Miễn phí sinh viên)</span>
             </div>
-            <div className="flex justify-between text-slate-600">
+            <div className="flex justify-between text-[#5C5B57]">
               <span>Phí lưu trữ & giao nhận tủ:</span>
-              <span className="font-semibold text-emerald-700">0 ₫ (Miễn phí)</span>
+              <span className="font-semibold text-[#0F6B52]">0 ₫ (Miễn phí)</span>
             </div>
-            <div className="pt-2 border-t border-slate-200 flex justify-between items-baseline">
-              <span className="font-bold text-slate-900">Tổng thanh toán ký quỹ:</span>
-              <span className="text-base font-black text-emerald-700">
+            <div className="pt-2 border-t border-[#D8D6D0] flex justify-between items-baseline">
+              <span className="font-bold text-[#111111]">Tổng thanh toán ký quỹ:</span>
+              <span className="text-base font-black text-[#0F6B52]">
                 {formatPrice(product.price)}
               </span>
             </div>
           </div>
 
           {/* Escrow 100% Protection Reassurance Banner */}
-          <div className="bg-emerald-50/70 border border-emerald-200/80 rounded-xl p-3 flex items-start gap-2.5">
-            <ShieldCheck size={18} className="text-emerald-700 shrink-0 mt-0.5" />
+          <div className="bg-emerald-50/70 border border-emerald-200/80 rounded-none p-3 flex items-start gap-2.5">
+            <ShieldCheck size={18} className="text-[#0F6B52] shrink-0 mt-0.5" />
             <div className="text-[11px] text-emerald-900 leading-relaxed">
               <strong className="font-bold block text-emerald-950 mb-0.5">
                 Cam kết hoàn tiền 100% qua ký quỹ Escrow
@@ -1264,7 +1264,7 @@ export const ProductDetail = () => {
             <button
               type="button"
               onClick={() => setIsConfirmPurchaseOpen(false)}
-              className="flex-1 py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold transition min-h-[44px]"
+              className="flex-1 py-2.5 px-4 bg-[#F2F1EC] hover:bg-slate-200 text-slate-700 rounded-none text-xs font-semibold transition min-h-[44px]"
             >
               Hủy bỏ
             </button>
@@ -1276,7 +1276,7 @@ export const ProductDetail = () => {
               showAnimationBeforeAction={false}
               onClick={handleConfirmPurchase}
               label="Xác nhận tạo đơn mua"
-              className="flex-1 py-2.5 px-4 text-xs shadow-md shadow-emerald-600/20"
+              className="flex-1 py-2.5 px-4 text-xs shadow-emerald-600/20"
             />
           </div>
         </div>
@@ -1313,14 +1313,14 @@ export const ProductDetail = () => {
 
       {/* Sticky Bottom Action Bar for Mobile (lg:hidden) */}
       {product?.status === 'ACTIVE' && !isOwner && (
-        <div className="lg:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-3 z-30 flex items-center justify-between gap-3 shadow-lg">
+        <div className="lg:hidden fixed bottom-0 inset-x-0 bg-white/95 border-t border-[#D8D6D0] px-4 py-3 z-30 flex items-center justify-between gap-3">
           <div className="min-w-0 flex-1">
-            <span className="text-[10px] text-slate-500 block leading-tight font-medium">
+            <span className="text-[10px] text-[#5C5B57] block leading-tight font-medium">
               {effectiveMode === 'PURCHASE' ? 'Giá mua đứt' : 'Giá thuê theo ngày'}
             </span>
             <span
-              className={`text-base font-extrabold truncate block ${effectiveMode === 'PURCHASE' ? 'text-emerald-700' : 'text-blue-700'
-                }`}
+              className={`text-base font-extrabold truncate block ${effectiveMode === 'PURCHASE' ? 'text-[#0F6B52]' : 'text-blue-700'
+ }`}
             >
               {effectiveMode === 'PURCHASE'
                 ? formatPrice(product.price)
@@ -1333,7 +1333,7 @@ export const ProductDetail = () => {
               <button
                 type="button"
                 onClick={() => setActionMode((prev) => (prev === 'PURCHASE' ? 'RENTAL' : 'PURCHASE'))}
-                className="px-2.5 py-2 border border-slate-200 hover:bg-slate-100 rounded-xl text-xs font-semibold text-slate-700 min-h-[44px] transition"
+                className="px-2.5 py-2 border border-[#D8D6D0] hover:bg-[#F2F1EC] rounded-none text-xs font-semibold text-slate-700 min-h-[44px] transition"
               >
                 {actionMode === 'PURCHASE' ? 'Đổi: Thuê' : 'Đổi: Mua'}
               </button>
@@ -1343,11 +1343,11 @@ export const ProductDetail = () => {
               type="button"
               onClick={handlePrimaryAction}
               disabled={createOrderMutation.isPending || isLockerLocking}
-              className={`px-4 py-2.5 active:scale-[0.98] text-white text-xs font-bold rounded-xl shadow-xs transition-all flex items-center gap-1.5 min-h-[44px] ${isLockerLocking ? 'animate-locker-morph ring-2 ring-emerald-300' : ''
-                } ${effectiveMode === 'PURCHASE'
-                  ? 'bg-emerald-600 hover:bg-emerald-700'
-                  : 'bg-slate-900 hover:bg-slate-800'
-                }`}
+              className={`px-4 py-2.5 active:scale-[0.98] text-white text-xs font-bold rounded-none transition-all flex items-center gap-1.5 min-h-[44px] ${isLockerLocking ? 'animate-locker-morph ring-2 ring-emerald-300' : ''
+ } ${effectiveMode === 'PURCHASE'
+ ? 'bg-[#0F6B52] hover:bg-[#0A5440]'
+ : 'bg-[#111111] hover:bg-[#2A2A2A]'
+ }`}
             >
               {isLockerLocking ? (
                 <div className="flex items-center gap-1.5">

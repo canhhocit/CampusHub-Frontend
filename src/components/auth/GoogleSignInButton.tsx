@@ -184,9 +184,9 @@ export const GoogleSignInButton = ({
             onError('Không thể tải dịch vụ đăng nhập Google. Vui lòng kiểm tra kết nối mạng hoặc trình chặn quảng cáo.');
           }
         }}
-        className="w-full flex items-center justify-center gap-2.5 rounded-lg border border-slate-300 bg-white py-2.5 px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:border-slate-400 focus:outline-hidden focus:ring-2 focus:ring-slate-900/10 disabled:opacity-60 transition cursor-pointer"
+        className="w-full flex items-center justify-center gap-2.5 rounded-none border border-[#D8D6D0] bg-white py-2.5 px-4 text-sm font-semibold text-slate-700 hover:bg-[#FAFAF8] hover:border-slate-400 focus:outline-hidden focus:ring-2 focus:ring-slate-900/10 disabled:opacity-60 transition cursor-pointer"
       >
-        {disabled ? <Loader2 size={16} className="animate-spin text-slate-500" /> : <GoogleGlyph />}
+        {disabled ? <Loader2 size={16} className="animate-spin text-[#5C5B57]" /> : <GoogleGlyph />}
         <span>{fallbackLabel}</span>
       </button>
     );
@@ -197,11 +197,11 @@ export const GoogleSignInButton = ({
       <div
         ref={containerRef}
         className={`w-full flex justify-center min-h-[42px] transition-opacity ${
-          disabled ? 'opacity-50 pointer-events-none' : ''
-        }`}
+ disabled ? 'opacity-50 pointer-events-none' : ''
+ }`}
       />
       {disabled && (
-        <div className="absolute inset-0 flex items-center justify-center bg-white/60 rounded-lg">
+        <div className="absolute inset-0 flex items-center justify-center bg-white/60 rounded-none">
           <Loader2 size={18} className="animate-spin text-slate-700" />
         </div>
       )}

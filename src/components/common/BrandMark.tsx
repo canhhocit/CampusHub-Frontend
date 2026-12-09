@@ -13,19 +13,19 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
 }) => {
   const dimensions =
     size === 'sm'
-      ? 'w-8 h-8 rounded'
+      ? 'w-8 h-8 rounded-none'
       : size === 'lg'
-        ? 'w-10 h-10 rounded-md'
-        : 'w-9 h-9 rounded';
+        ? 'w-10 h-10 rounded-none'
+        : 'w-9 h-9 rounded-none';
 
   const iconSize = size === 'sm' ? 16 : size === 'lg' ? 20 : 18;
 
   const surface =
     tone === 'dark'
-      ? 'bg-[#111315] text-white border border-neutral-800'
+      ? 'bg-[#111111] text-white border border-[#111111]'
       : tone === 'light'
-        ? 'bg-white text-[#111315] border border-neutral-200'
-        : 'bg-[#0f7a59] text-white border border-emerald-700';
+        ? 'bg-white text-[#111111] border border-[#111111]'
+        : 'bg-[#0F6B52] text-white border border-[#0A5440]';
 
   return (
     <div
@@ -44,7 +44,6 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
           y="4.5"
           width="17"
           height="15"
-          rx="1.5"
           stroke="currentColor"
           strokeWidth="2"
         />
@@ -53,13 +52,13 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
           d="M14 10.5H16.5"
           stroke="currentColor"
           strokeWidth="2"
-          strokeLinecap="round"
+          strokeLinecap="square"
         />
         <path
           d="M14 13.5H16.5"
           stroke="currentColor"
           strokeWidth="2"
-          strokeLinecap="round"
+          strokeLinecap="square"
         />
       </svg>
     </div>

@@ -33,7 +33,6 @@ export const AnimatedSendButton: React.FC<AnimatedSendButtonProps> = ({
   const [internalFlying, setInternalFlying] = useState(false);
   const [showSuccessState, setShowSuccessState] = useState(false);
 
-  // Trigger airplane takeoff when pending starts
   useEffect(() => {
     if (isPending) {
       setInternalFlying(true);
@@ -42,7 +41,6 @@ export const AnimatedSendButton: React.FC<AnimatedSendButtonProps> = ({
     }
   }, [isPending]);
 
-  // Handle success state with auto-retention
   useEffect(() => {
     if (isSuccess) {
       setShowSuccessState(true);
@@ -53,14 +51,13 @@ export const AnimatedSendButton: React.FC<AnimatedSendButtonProps> = ({
     }
   }, [isSuccess]);
 
-  // Variant backgrounds
   const variantStyles = {
-    emerald: 'bg-gradient-to-r from-emerald-600 via-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white shadow-xs hover:shadow-md hover:shadow-emerald-600/20',
-    slate: 'bg-slate-900 hover:bg-slate-800 text-white shadow-xs hover:shadow-md hover:shadow-slate-900/30',
-    indigo: 'bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white shadow-xs hover:shadow-md',
+    emerald: 'bg-[#0F6B52] hover:bg-[#0A5440] text-white border border-[#0A5440]',
+    slate: 'bg-[#111111] hover:bg-[#2A2A2A] text-white border border-[#111111]',
+    indigo: 'bg-[#111111] hover:bg-[#2A2A2A] text-white border border-[#111111]',
   };
 
-  const successStyle = 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-md shadow-emerald-500/30 scale-[1.02]';
+  const successStyle = 'bg-[#0A5440] text-white border border-[#06382B]';
 
   return (
     <button
@@ -68,20 +65,18 @@ export const AnimatedSendButton: React.FC<AnimatedSendButtonProps> = ({
       disabled={disabled || isPending}
       onClick={onClick}
       aria-label={ariaLabel || defaultText}
-      className={`relative overflow-hidden inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 active:scale-95 disabled:opacity-50 disabled:pointer-events-none ${
+      className={`relative overflow-hidden inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-none text-xs sm:text-sm font-semibold transition-colors disabled:opacity-50 disabled:pointer-events-none ${
         showSuccessState ? successStyle : variantStyles[variant]
       } ${className}`}
     >
-      {/* State 1: Success State */}
       {showSuccessState ? (
-        <span className="inline-flex items-center gap-1.5 animate-in fade-in zoom-in-95 duration-200">
-          <span className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center animate-pop-check">
+        <span className="inline-flex items-center gap-1.5">
+          <span className="w-5 h-5 rounded-none bg-white/20 flex items-center justify-center animate-pop-check">
             <Check size={14} className="stroke-[3] text-white" />
           </span>
           <span>{successText}</span>
         </span>
       ) : isPending ? (
-        /* State 2: Flying / Loading State */
         <span className="inline-flex items-center gap-2">
           {internalFlying ? (
             <span className="relative inline-flex items-center justify-center w-4 h-4">
@@ -94,9 +89,8 @@ export const AnimatedSendButton: React.FC<AnimatedSendButtonProps> = ({
           <span>{loadingText}</span>
         </span>
       ) : (
-        /* State 3: Normal Idle State */
         <span className="inline-flex items-center gap-2 group">
-          <span className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+          <span className="transition-transform duration-150 group-hover:translate-x-0.5">
             <IconComponent size={15} />
           </span>
           <span>{defaultText}</span>

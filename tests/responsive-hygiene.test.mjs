@@ -30,9 +30,9 @@ test('RESP-03: LockerKiosk 6-digit PIN boxes fit within 375px mobile viewport', 
 
 test('RESP-04: OrderDetail return modal scrolls vertically and PIN/counterparties/payment grids stack on 375px', () => {
   const code = read('src/pages/orders/OrderDetail.tsx');
-  assert.match(code, /max-w-lg w-full p-6 shadow-xl border border-slate-200 space-y-5[\s\S]*?max-h-\[90vh\] overflow-y-auto/);
+  assert.match(code, /max-w-lg w-full p-6 shadow-dialog border border-\[#D8D6D0\] space-y-5[\s\S]*?max-h-\[90vh\] overflow-y-auto/);
   assert.match(code, /grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs/);
-  assert.match(code, /grid grid-cols-1 sm:grid-cols-2 gap-1\.5 p-1 bg-slate-100 rounded-xl/);
+  assert.match(code, /grid grid-cols-1 sm:grid-cols-2 gap-1\.5 p-1 bg-\[#F2F1EC\] rounded-none/);
   assert.match(code, /flex flex-wrap items-center justify-center gap-3/);
 });
 

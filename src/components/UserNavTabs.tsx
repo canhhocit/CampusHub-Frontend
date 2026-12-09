@@ -17,8 +17,8 @@ export const UserNavTabs = () => {
   ];
 
   return (
-    <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 border-b border-slate-200 pb-2.5">
-      <div className="h-scroller items-center gap-1 no-scrollbar">
+    <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 border-b border-[#111111] pb-0">
+      <div className="h-scroller items-center gap-0 no-scrollbar -mb-px">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = location.pathname === tab.to;
@@ -27,18 +27,18 @@ export const UserNavTabs = () => {
               key={tab.to}
               to={tab.to}
               aria-current={isActive ? 'page' : undefined}
-              className={`shrink-0 inline-flex items-center gap-2 px-3 py-2 rounded text-[13px] transition-colors ${
+              className={`shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-none border-b-2 text-[13px] transition-colors ${
                 isActive
-                  ? 'bg-[#111315] text-white font-semibold'
-                  : 'text-slate-600 hover:text-[#111315] hover:bg-slate-100 font-medium'
+                  ? 'border-[#111111] bg-white text-[#111111] font-semibold'
+                  : 'border-transparent text-[#5C5B57] hover:text-[#111111] hover:bg-[#F2F1EC] font-medium'
               }`}
             >
-              <Icon size={15} className={isActive ? 'text-emerald-400' : 'text-slate-400'} />
+              <Icon size={15} className={isActive ? 'text-[#0F6B52]' : 'text-[#8E8C86]'} />
               <span>{tab.label}</span>
               {Boolean(tab.badge && tab.badge > 0) && (
                 <span
-                  className={`flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded text-[10px] font-bold leading-none tabular-nums ${
-                    isActive ? 'bg-emerald-500 text-[#111315]' : 'bg-rose-600 text-white'
+                  className={`flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-none font-mono text-[10px] font-bold leading-none tabular-nums ${
+                    isActive ? 'bg-[#0F6B52] text-white' : 'bg-error-600 text-white'
                   }`}
                   title={`${tab.badge} đơn bán chờ xác nhận`}
                 >
@@ -52,7 +52,7 @@ export const UserNavTabs = () => {
 
       <Link
         to="/marketplace/new"
-        className="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded text-[13px] font-semibold bg-[#0f7a59] hover:bg-[#0b674b] text-white transition-colors"
+        className="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 mb-2 sm:mb-1.5 rounded-none text-[13px] font-semibold bg-[#0F6B52] hover:bg-[#0A5440] text-white transition-colors"
       >
         <Plus size={14} />
         <span>Đăng tin mới</span>

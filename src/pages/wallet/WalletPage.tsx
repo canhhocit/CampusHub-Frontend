@@ -191,20 +191,20 @@ export const WalletPage = () => {
         {/* 1. Header & Balance Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {/* Card 1: Available Balance */}
-          <div className="bg-white rounded-md border border-slate-200 p-5 shadow-[var(--shadow-card)] space-y-3 flex flex-col justify-between">
+          <div className="bg-white rounded-none border border-[#D8D6D0] p-5 shadow-[var(--shadow-card)] space-y-3 flex flex-col justify-between">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+              <span className="text-xs font-semibold text-[#5C5B57] uppercase tracking-wider">
                 Số dư khả dụng
               </span>
-              <div className="w-8 h-8 rounded bg-emerald-50 text-[#0f7a59] flex items-center justify-center border border-emerald-200">
+              <div className="w-8 h-8 rounded-none bg-emerald-50 text-[#0F6B52] flex items-center justify-center border border-emerald-200">
                 <Wallet size={16} />
               </div>
             </div>
             <div>
-              <div className="font-mono text-2xl sm:text-3xl font-bold text-[#0f7a59] tracking-tight tabular-nums">
+              <div className="font-mono text-2xl sm:text-3xl font-bold text-[#0F6B52] tracking-tight tabular-nums">
                 {isWalletLoading ? '...' : formatVND(wallet?.balance || 0)}
               </div>
-              <span className="text-[11px] text-slate-500 mt-1 block">
+              <span className="text-[11px] text-[#5C5B57] mt-1 block">
                 Tiền bán hàng &amp; cọc đã hoàn tất
               </span>
             </div>
@@ -214,7 +214,7 @@ export const WalletPage = () => {
                 setWithdrawModalOpen(true);
               }}
               disabled={!wallet || wallet.balance < 50000 || bankAccounts.length === 0}
-              className="w-full py-2 bg-[#0f7a59] hover:bg-[#0b674b] disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-semibold rounded transition flex items-center justify-center gap-1.5"
+              className="w-full py-2 bg-[#0F6B52] hover:bg-[#0A5440] disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-semibold rounded-none transition flex items-center justify-center gap-1.5"
             >
               <ArrowDownLeft size={14} />
               <span>Rút tiền về ngân hàng</span>
@@ -222,33 +222,33 @@ export const WalletPage = () => {
           </div>
 
           {/* Card 2: Frozen Balance */}
-          <div className="bg-white rounded-md border border-slate-200 p-5 shadow-[var(--shadow-card)] space-y-3 flex flex-col justify-between">
+          <div className="bg-white rounded-none border border-[#D8D6D0] p-5 shadow-[var(--shadow-card)] space-y-3 flex flex-col justify-between">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+              <span className="text-xs font-semibold text-[#5C5B57] uppercase tracking-wider">
                 Đang xử lý rút
               </span>
-              <div className="w-8 h-8 rounded bg-slate-100 text-slate-600 flex items-center justify-center border border-slate-200">
+              <div className="w-8 h-8 rounded-none bg-[#F2F1EC] text-[#5C5B57] flex items-center justify-center border border-[#D8D6D0]">
                 <Clock size={16} />
               </div>
             </div>
             <div>
-              <div className="font-mono text-2xl sm:text-3xl font-bold text-[#111315] tracking-tight tabular-nums">
+              <div className="font-mono text-2xl sm:text-3xl font-bold text-[#111111] tracking-tight tabular-nums">
                 {isWalletLoading ? '...' : formatVND(wallet?.frozenBalance || 0)}
               </div>
-              <span className="text-[11px] text-slate-500 mt-1 block">
+              <span className="text-[11px] text-[#5C5B57] mt-1 block">
                 Yêu cầu rút đang chờ đối soát duyệt chi
               </span>
             </div>
-            <div className="text-[11px] text-slate-600 bg-[#f8f9fa] p-2.5 rounded border border-slate-200 flex items-center gap-1.5">
-              <ShieldCheck size={13} className="text-[#0f7a59] shrink-0" />
+            <div className="text-[11px] text-[#5C5B57] bg-[#FAFAF8] p-2.5 rounded-none border border-[#D8D6D0] flex items-center gap-1.5">
+              <ShieldCheck size={13} className="text-[#0F6B52] shrink-0" />
               <span>Tự động hoàn lại nếu lệnh rút bị hủy</span>
             </div>
           </div>
 
           {/* Card 3: Bank Accounts Widget */}
-          <div className="bg-white rounded-md border border-slate-200 p-5 shadow-[var(--shadow-card)] space-y-3 flex flex-col justify-between">
+          <div className="bg-white rounded-none border border-[#D8D6D0] p-5 shadow-[var(--shadow-card)] space-y-3 flex flex-col justify-between">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+              <span className="text-xs font-semibold text-[#5C5B57] uppercase tracking-wider">
                 Tài khoản ngân hàng
               </span>
               <button
@@ -256,7 +256,7 @@ export const WalletPage = () => {
                   setErrorMessage(null);
                   setBankModalOpen(true);
                 }}
-                className="text-xs font-semibold text-[#0f7a59] hover:text-[#0b674b] flex items-center gap-1"
+                className="text-xs font-semibold text-[#0F6B52] hover:text-[#0b674b] flex items-center gap-1"
               >
                 <Plus size={13} /> Thêm mới
               </button>
@@ -266,13 +266,13 @@ export const WalletPage = () => {
               <div className="text-xs text-slate-400">Đang tải...</div>
             ) : bankAccounts.length === 0 ? (
               <div className="text-center py-2 space-y-1">
-                <p className="text-xs text-slate-500">Chưa liên kết tài khoản nhận tiền</p>
+                <p className="text-xs text-[#5C5B57]">Chưa liên kết tài khoản nhận tiền</p>
                 <button
                   onClick={() => {
                     setErrorMessage(null);
                     setBankModalOpen(true);
                   }}
-                  className="text-xs font-bold text-emerald-700 hover:underline"
+                  className="text-xs font-bold text-[#0F6B52] hover:underline"
                 >
                   + Thêm tài khoản ngân hàng
                 </button>
@@ -282,13 +282,13 @@ export const WalletPage = () => {
                 {bankAccounts.map((b) => (
                   <div
                     key={b.id}
-                    className="p-2 bg-slate-50 rounded-lg border border-slate-200/80 flex items-center justify-between text-xs"
+                    className="p-2 bg-[#FAFAF8] rounded-none border border-[#D8D6D0] flex items-center justify-between text-xs"
                   >
                     <div className="truncate pr-2">
-                      <div className="font-semibold text-slate-800 truncate">
+                      <div className="font-semibold text-[#111111] truncate">
                         {b.bankCode} • {b.accountNumber}
                       </div>
-                      <div className="text-[11px] text-slate-500 uppercase truncate">
+                      <div className="text-[11px] text-[#5C5B57] uppercase truncate">
                         {b.accountName}
                       </div>
                     </div>
@@ -311,20 +311,20 @@ export const WalletPage = () => {
         </div>
 
         {/* 2. Main Tabbed History (Oreka Clean Style) */}
-        <div className="bg-white rounded-lg border border-slate-200/80 overflow-hidden shadow-2xs">
+        <div className="bg-white rounded-none border border-[#D8D6D0] overflow-hidden">
           {/* Tabs Navigation */}
-          <div className="flex border-b border-slate-200 px-5 pt-3 gap-6 text-xs sm:text-sm font-semibold">
+          <div className="flex border-b border-[#D8D6D0] px-5 pt-3 gap-6 text-xs sm:text-sm font-semibold">
             <button
               onClick={() => setActiveTab('transactions')}
               className={`pb-3 transition relative flex items-center gap-2 ${
-                activeTab === 'transactions'
-                  ? 'text-emerald-700 border-b-2 border-emerald-600 font-bold'
-                  : 'text-slate-500 hover:text-slate-800'
-              }`}
+ activeTab === 'transactions'
+ ? 'text-[#0F6B52] border-b-2 border-emerald-600 font-bold'
+ : 'text-[#5C5B57] hover:text-[#111111]'
+ }`}
             >
               <span>Biến động số dư</span>
               {txData?.totalElements !== undefined && (
-                <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-slate-100 text-slate-600 font-medium">
+                <span className="px-1.5 py-0.5 rounded-none text-[10px] bg-[#F2F1EC] text-[#5C5B57] font-medium">
                   {txData.totalElements}
                 </span>
               )}
@@ -332,14 +332,14 @@ export const WalletPage = () => {
             <button
               onClick={() => setActiveTab('payouts')}
               className={`pb-3 transition relative flex items-center gap-2 ${
-                activeTab === 'payouts'
-                  ? 'text-emerald-700 border-b-2 border-emerald-600 font-bold'
-                  : 'text-slate-500 hover:text-slate-800'
-              }`}
+ activeTab === 'payouts'
+ ? 'text-[#0F6B52] border-b-2 border-emerald-600 font-bold'
+ : 'text-[#5C5B57] hover:text-[#111111]'
+ }`}
             >
               <span>Yêu cầu rút tiền</span>
               {payoutData?.totalElements !== undefined && (
-                <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-slate-100 text-slate-600 font-medium">
+                <span className="px-1.5 py-0.5 rounded-none text-[10px] bg-[#F2F1EC] text-[#5C5B57] font-medium">
                   {payoutData.totalElements}
                 </span>
               )}
@@ -368,34 +368,34 @@ export const WalletPage = () => {
                         <th className="pb-3 font-semibold text-right">Thời gian</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-[#E8E6E0]">
                       {txData.content.map((tx) => {
                         const isPlus = tx.amount > 0;
                         return (
-                          <tr key={tx.id} className="hover:bg-slate-50/50 transition">
+                          <tr key={tx.id} className="hover:bg-[#FAFAF8] transition">
                             <td className="py-3 font-medium">
                               {tx.type === 'ORDER_PAYOUT' && (
-                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium bg-emerald-50 text-emerald-800 border border-emerald-200/60">
-                                  <ArrowDownLeft size={12} className="text-emerald-600" /> Tiền bán hàng
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[11px] font-medium bg-emerald-50 text-emerald-800 border border-emerald-200/60">
+                                  <ArrowDownLeft size={12} className="text-[#0F6B52]" /> Tiền bán hàng
                                 </span>
                               )}
                               {tx.type === 'DEPOSIT_REFUND' && (
-                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium bg-blue-50 text-blue-800 border border-blue-200/60">
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[11px] font-medium bg-blue-50 text-blue-800 border border-blue-200/60">
                                   <ArrowDownLeft size={12} className="text-blue-600" /> Hoàn cọc thuê
                                 </span>
                               )}
                               {tx.type === 'ORDER_REFUND' && (
-                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium bg-indigo-50 text-indigo-800 border border-indigo-200/60">
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[11px] font-medium bg-indigo-50 text-indigo-800 border border-indigo-200/60">
                                   <ArrowDownLeft size={12} className="text-indigo-600" /> Hoàn đơn hủy
                                 </span>
                               )}
                               {tx.type === 'WITHDRAWAL' && (
-                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-700">
-                                  <ArrowUpRight size={12} className="text-slate-500" /> Rút tiền
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[11px] font-medium bg-[#F2F1EC] text-slate-700">
+                                  <ArrowUpRight size={12} className="text-[#5C5B57]" /> Rút tiền
                                 </span>
                               )}
                               {tx.type === 'WITHDRAWAL_REFUND' && (
-                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium bg-amber-50 text-amber-800 border border-amber-200/60">
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[11px] font-medium bg-amber-50 text-amber-800 border border-amber-200/60">
                                   <RefreshCw size={12} className="text-amber-600" /> Hoàn lệnh rút
                                 </span>
                               )}
@@ -405,12 +405,12 @@ export const WalletPage = () => {
                             </td>
                             <td
                               className={`py-3 text-right font-bold text-sm tracking-tight ${
-                                isPlus ? 'text-emerald-600' : 'text-slate-900'
-                              }`}
+ isPlus ? 'text-[#0F6B52]' : 'text-[#111111]'
+ }`}
                             >
                               {isPlus ? `+${formatVND(tx.amount)}` : formatVND(tx.amount)}
                             </td>
-                            <td className="py-3 text-right text-slate-500 font-medium">
+                            <td className="py-3 text-right text-[#5C5B57] font-medium">
                               {formatVND(tx.balanceAfter)}
                             </td>
                             <td className="py-3 text-right text-slate-400 text-[11px]">
@@ -428,17 +428,17 @@ export const WalletPage = () => {
                       <button
                         disabled={txPage <= 0}
                         onClick={() => setTxPage((p) => Math.max(0, p - 1))}
-                        className="px-2.5 py-1 border border-slate-200 rounded text-xs text-slate-600 hover:bg-slate-50 disabled:opacity-30"
+                        className="px-2.5 py-1 border border-[#D8D6D0] rounded-none text-xs text-[#5C5B57] hover:bg-[#FAFAF8] disabled:opacity-30"
                       >
                         Trước
                       </button>
-                      <span className="text-xs text-slate-500">
+                      <span className="text-xs text-[#5C5B57]">
                         Trang {txPage + 1} / {txData.totalPages}
                       </span>
                       <button
                         disabled={txPage >= txData.totalPages - 1}
                         onClick={() => setTxPage((p) => p + 1)}
-                        className="px-2.5 py-1 border border-slate-200 rounded text-xs text-slate-600 hover:bg-slate-50 disabled:opacity-30"
+                        className="px-2.5 py-1 border border-[#D8D6D0] rounded-none text-xs text-[#5C5B57] hover:bg-[#FAFAF8] disabled:opacity-30"
                       >
                         Sau
                       </button>
@@ -464,35 +464,35 @@ export const WalletPage = () => {
                   {payoutData.content.map((payout) => (
                     <div
                       key={payout.id}
-                      className="p-4 rounded-xl border border-slate-200/80 bg-slate-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
+                      className="p-4 rounded-none border border-[#D8D6D0] bg-[#FAFAF8] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
                     >
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
-                          <span className="font-bold text-slate-900 text-sm">
+                          <span className="font-bold text-[#111111] text-sm">
                             {formatVND(payout.amount)}
                           </span>
                           {payout.status === 'PENDING' && (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200/80">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200/80">
                               <Clock size={11} /> Chờ duyệt
                             </span>
                           )}
                           {payout.status === 'COMPLETED' && (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[11px] font-semibold bg-emerald-50 text-[#0F6B52] border border-emerald-200/80">
                               <CheckCircle2 size={11} /> Đã chuyển khoản
                             </span>
                           )}
                           {payout.status === 'REJECTED' && (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200/80">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200/80">
                               <XCircle size={11} /> Bị từ chối
                             </span>
                           )}
                         </div>
-                        <div className="text-slate-600 font-medium">
+                        <div className="text-[#5C5B57] font-medium">
                           Ngân hàng: <strong>{payout.bankCode}</strong> • STK:{' '}
                           <span className="font-mono">{payout.accountNumber}</span> ({payout.accountName})
                         </div>
                         {payout.referenceCode && (
-                          <div className="text-[11px] text-emerald-700 font-mono">
+                          <div className="text-[11px] text-[#0F6B52] font-mono">
                             Mã đối soát ngân hàng: {payout.referenceCode}
                           </div>
                         )}
@@ -518,17 +518,17 @@ export const WalletPage = () => {
                       <button
                         disabled={payoutPage <= 0}
                         onClick={() => setPayoutPage((p) => Math.max(0, p - 1))}
-                        className="px-2.5 py-1 border border-slate-200 rounded text-xs text-slate-600 hover:bg-slate-50 disabled:opacity-30"
+                        className="px-2.5 py-1 border border-[#D8D6D0] rounded-none text-xs text-[#5C5B57] hover:bg-[#FAFAF8] disabled:opacity-30"
                       >
                         Trước
                       </button>
-                      <span className="text-xs text-slate-500">
+                      <span className="text-xs text-[#5C5B57]">
                         Trang {payoutPage + 1} / {payoutData.totalPages}
                       </span>
                       <button
                         disabled={payoutPage >= payoutData.totalPages - 1}
                         onClick={() => setPayoutPage((p) => p + 1)}
-                        className="px-2.5 py-1 border border-slate-200 rounded text-xs text-slate-600 hover:bg-slate-50 disabled:opacity-30"
+                        className="px-2.5 py-1 border border-[#D8D6D0] rounded-none text-xs text-[#5C5B57] hover:bg-[#FAFAF8] disabled:opacity-30"
                       >
                         Sau
                       </button>
@@ -544,22 +544,22 @@ export const WalletPage = () => {
       {/* MODAL 1: YÊU CẦU RÚT TIỀN */}
       {withdrawModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-2xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-lg border border-slate-200 shadow-xl max-w-md w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+          <div className="bg-white rounded-none border border-[#D8D6D0] shadow-dialog max-w-md w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                <ArrowDownLeft size={18} className="text-emerald-600" />
+              <h3 className="text-base font-bold text-[#111111] flex items-center gap-2">
+                <ArrowDownLeft size={18} className="text-[#0F6B52]" />
                 Rút tiền về tài khoản ngân hàng
               </h3>
               <button
                 onClick={() => setWithdrawModalOpen(false)}
-                className="text-slate-400 hover:text-slate-600 p-1"
+                className="text-slate-400 hover:text-[#5C5B57] p-1"
               >
                 <X size={16} />
               </button>
             </div>
 
             {errorMessage && (
-              <div className="p-3 bg-rose-50 border border-rose-200 rounded-lg text-xs text-rose-700 flex items-center gap-2">
+              <div className="p-3 bg-rose-50 border border-rose-200 rounded-none text-xs text-rose-700 flex items-center gap-2">
                 <AlertCircle size={14} className="shrink-0" />
                 <span>{errorMessage}</span>
               </div>
@@ -574,7 +574,7 @@ export const WalletPage = () => {
                 <select
                   value={selectedBankId || ''}
                   onChange={(e) => setSelectedBankId(Number(e.target.value) || null)}
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-medium focus:border-emerald-500 focus:outline-hidden"
+                  className="w-full px-3 py-2 border border-[#D8D6D0] rounded-none text-xs font-medium focus:border-emerald-500 focus:outline-hidden"
                 >
                   {bankAccounts.map((b) => (
                     <option key={b.id} value={b.id}>
@@ -588,7 +588,7 @@ export const WalletPage = () => {
               <div>
                 <div className="flex items-center justify-between mb-1">
                   <label className="text-xs font-semibold text-slate-700">Số tiền muốn rút (VNĐ)</label>
-                  <span className="text-[11px] text-slate-500">
+                  <span className="text-[11px] text-[#5C5B57]">
                     Khả dụng: <strong>{formatVND(wallet?.balance || 0)}</strong>
                   </span>
                 </div>
@@ -599,7 +599,7 @@ export const WalletPage = () => {
                   placeholder={`Tối thiểu ${minWithdrawal.toLocaleString('vi-VN')} VNĐ`}
                   value={withdrawAmount}
                   onChange={(e) => setWithdrawAmount(e.target.value)}
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm font-semibold focus:border-emerald-500 focus:outline-hidden"
+                  className="w-full px-3 py-2 border border-[#D8D6D0] rounded-none text-sm font-semibold focus:border-emerald-500 focus:outline-hidden"
                 />
 
                 {/* Quick Preset Buttons */}
@@ -609,7 +609,7 @@ export const WalletPage = () => {
                       key={amt}
                       type="button"
                       onClick={() => setWithdrawAmount(amt.toString())}
-                      className="py-1 px-2 text-[11px] font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded transition"
+                      className="py-1 px-2 text-[11px] font-semibold bg-[#F2F1EC] hover:bg-slate-200 text-slate-700 rounded-none transition"
                     >
                       {amt >= 1000 ? `${amt / 1000}k` : amt}
                     </button>
@@ -617,7 +617,7 @@ export const WalletPage = () => {
                   <button
                     type="button"
                     onClick={() => setWithdrawAmount(wallet?.balance?.toString() || '0')}
-                    className="py-1 px-2 text-[11px] font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded transition"
+                    className="py-1 px-2 text-[11px] font-semibold bg-emerald-50 hover:bg-emerald-100 text-[#0F6B52] rounded-none transition"
                   >
                     Tất cả
                   </button>
@@ -628,14 +628,14 @@ export const WalletPage = () => {
                 <button
                   type="button"
                   onClick={() => setWithdrawModalOpen(false)}
-                  className="px-4 py-2 border border-slate-200 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-50 transition"
+                  className="px-4 py-2 border border-[#D8D6D0] rounded-none text-xs font-semibold text-[#5C5B57] hover:bg-[#FAFAF8] transition"
                 >
                   Hủy
                 </button>
                 <button
                   type="submit"
                   disabled={withdrawMutation.isPending}
-                  className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold shadow-2xs transition disabled:opacity-50"
+                  className="px-4 py-2 bg-[#0F6B52] hover:bg-[#0A5440] text-white rounded-none text-xs font-semibold transition disabled:opacity-50"
                 >
                   {withdrawMutation.isPending ? 'Đang gửi yêu cầu...' : 'Xác nhận rút tiền'}
                 </button>
@@ -648,22 +648,22 @@ export const WalletPage = () => {
       {/* MODAL 2: THÊM TÀI KHOẢN NGÂN HÀNG */}
       {bankModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-2xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-lg border border-slate-200 shadow-xl max-w-md w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+          <div className="bg-white rounded-none border border-[#D8D6D0] shadow-dialog max-w-md w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                <Building2 size={18} className="text-emerald-600" />
+              <h3 className="text-base font-bold text-[#111111] flex items-center gap-2">
+                <Building2 size={18} className="text-[#0F6B52]" />
                 Thêm tài khoản ngân hàng nhận tiền
               </h3>
               <button
                 onClick={() => setBankModalOpen(false)}
-                className="text-slate-400 hover:text-slate-600 p-1"
+                className="text-slate-400 hover:text-[#5C5B57] p-1"
               >
                 <X size={16} />
               </button>
             </div>
 
             {errorMessage && (
-              <div className="p-3 bg-rose-50 border border-rose-200 rounded-lg text-xs text-rose-700 flex items-center gap-2">
+              <div className="p-3 bg-rose-50 border border-rose-200 rounded-none text-xs text-rose-700 flex items-center gap-2">
                 <AlertCircle size={14} className="shrink-0" />
                 <span>{errorMessage}</span>
               </div>
@@ -677,7 +677,7 @@ export const WalletPage = () => {
                 <select
                   value={bankCode}
                   onChange={(e) => setBankCode(e.target.value)}
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-medium focus:border-emerald-500 focus:outline-hidden"
+                  className="w-full px-3 py-2 border border-[#D8D6D0] rounded-none text-xs font-medium focus:border-emerald-500 focus:outline-hidden"
                 >
                   {COMMON_BANKS.map((b) => (
                     <option key={b.code} value={b.code}>
@@ -696,7 +696,7 @@ export const WalletPage = () => {
                   placeholder="Ví dụ: 1012345678"
                   value={accountNumber}
                   onChange={(e) => setAccountNumber(e.target.value)}
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-mono font-medium focus:border-emerald-500 focus:outline-hidden"
+                  className="w-full px-3 py-2 border border-[#D8D6D0] rounded-none text-xs font-mono font-medium focus:border-emerald-500 focus:outline-hidden"
                 />
               </div>
 
@@ -709,7 +709,7 @@ export const WalletPage = () => {
                   placeholder="Ví dụ: NGUYEN VAN A"
                   value={accountName}
                   onChange={(e) => setAccountName(e.target.value.toUpperCase())}
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs uppercase font-medium focus:border-emerald-500 focus:outline-hidden"
+                  className="w-full px-3 py-2 border border-[#D8D6D0] rounded-none text-xs uppercase font-medium focus:border-emerald-500 focus:outline-hidden"
                 />
               </div>
 
@@ -717,14 +717,14 @@ export const WalletPage = () => {
                 <button
                   type="button"
                   onClick={() => setBankModalOpen(false)}
-                  className="px-4 py-2 border border-slate-200 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-50 transition"
+                  className="px-4 py-2 border border-[#D8D6D0] rounded-none text-xs font-semibold text-[#5C5B57] hover:bg-[#FAFAF8] transition"
                 >
                   Hủy
                 </button>
                 <button
                   type="submit"
                   disabled={addBankMutation.isPending}
-                  className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold shadow-2xs transition disabled:opacity-50"
+                  className="px-4 py-2 bg-[#0F6B52] hover:bg-[#0A5440] text-white rounded-none text-xs font-semibold transition disabled:opacity-50"
                 >
                   {addBankMutation.isPending ? 'Đang lưu...' : 'Lưu tài khoản'}
                 </button>

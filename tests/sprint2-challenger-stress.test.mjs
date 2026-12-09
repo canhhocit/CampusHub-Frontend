@@ -129,14 +129,14 @@ test('STRESS 1.4: Stepper 375px layout prevents multi-row wrapping and broken co
   // Verify continuous connecting lines between steps
   assert.match(
     stepperCode,
-    /className=\{`absolute top-4 left-1\/2 w-full h-0\.5 -z-0 transition-colors \$\{\s*status === 'completed' \? 'bg-slate-900' : 'bg-slate-200'\s*\}`\}/,
+    /className=\{`absolute top-4 left-1\/2 w-full h-0\.5 -z-0 transition-colors \$\{\s*status === 'completed' \? 'bg-\[#111111\]' : 'bg-slate-200'\s*\}`\}/,
     'Connecting lines must bridge adjacent nodes horizontally'
   );
 
   // Verify mobile current step summary card for immediate 375px glanceability
   assert.match(
     stepperCode,
-    /className="sm:hidden p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between text-xs"/,
+    /className="sm:hidden p-3 rounded-none bg-\[#FAFAF8\] border border-\[#D8D6D0\] flex items-center justify-between text-xs"/,
     'Must provide mobile step summary card for instant 375px readability without scrolling'
   );
   assert.match(stepperCode, /Bước \{activeIdx \+ 1\}\/\{steps\.length\}/);
@@ -194,8 +194,8 @@ test('STRESS 2.1: Segmented Control state toggle & single primary CTA logic', ()
   );
 
   // 4. Primary CTA touch targets meet WCAG >= 44x44px
-  assert.match(code, /className="w-full py-3\.5 px-6 bg-emerald-600[\s\S]*?min-h-\[44px\]/);
-  assert.match(code, /className="w-full py-3\.5 px-6 bg-slate-900[\s\S]*?min-h-\[44px\]/);
+  assert.match(code, /className="w-full py-3\.5 px-6 bg-\[#0F6B52\][\s\S]*?min-h-\[44px\]/);
+  assert.match(code, /className="w-full py-3\.5 px-6 bg-\[#111111\][\s\S]*?min-h-\[44px\]/);
 });
 
 test('STRESS 2.2: Sticky Mobile Action Bar visibility, layout, and page clearance', () => {
@@ -205,7 +205,7 @@ test('STRESS 2.2: Sticky Mobile Action Bar visibility, layout, and page clearanc
   // 1. Sticky bar only renders on mobile (lg:hidden) and active listing for non-owner
   assert.match(
     code,
-    /\{product\?\.status === 'ACTIVE' && !isOwner && \(\s*<div className="lg:hidden fixed bottom-0 inset-x-0 bg-white\/95 backdrop-blur-md border-t border-slate-200 px-4 py-3 z-30 flex items-center justify-between gap-3 shadow-lg">/
+    /\{product\?\.status === 'ACTIVE' && !isOwner && \(\s*<div className="lg:hidden fixed bottom-0 inset-x-0 bg-white\/95 border-t border-\[#D8D6D0\] px-4 py-3 z-30 flex items-center justify-between gap-3">/
   );
 
   // 2. Quick toggle button in sticky bar when listingType === 'BOTH'
@@ -223,7 +223,7 @@ test('STRESS 2.2: Sticky Mobile Action Bar visibility, layout, and page clearanc
   // 4. Container bottom padding pb-24 (96px) ensures complete clearance over sticky bar (~60px)
   assert.match(
     code,
-    /className="min-h-screen bg-slate-50 pt-6 pb-24 sm:py-8 font-sans"/,
+    /className="min-h-screen bg-\[#FAFAF8\] pt-6 pb-24 sm:py-8 font-sans"/,
     'Container must have pb-24 clearance preventing sticky action bar from obscuring content'
   );
 });

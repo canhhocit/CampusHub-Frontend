@@ -41,7 +41,7 @@ test('UP-01: Navbar responsive breakpoints and tablet menu visibility', () => {
   // Verify Hamburger accessibility attributes
   assert.match(
     code,
-    /aria-label=\{mobileMenuOpen \? "Đóng menu điều hướng" : "Mở menu điều hướng"\}/,
+    /aria-label=\{mobileMenuOpen \? 'Đóng menu điều hướng' : 'Mở menu điều hướng'\}/,
     'Hamburger must have dynamic aria-label'
   );
   assert.match(code, /aria-expanded=\{mobileMenuOpen\}/, 'Hamburger must have aria-expanded');
@@ -54,7 +54,7 @@ test('UP-01: Navbar mobile drawer modal, scroll-locking and ESC trap', () => {
   // Backdrop blur and overlay
   assert.match(
     code,
-    /fixed inset-0 bg-slate-950\/40 backdrop-blur-xs/,
+    /fixed inset-0 bg-\[#111111\]\/45/,
     'Drawer backdrop must have blur and dark overlay'
   );
 
@@ -238,6 +238,6 @@ test('UP-10: Design tokens and orphan code cleanup', () => {
   // index.css @theme tokens and focus-visible
   const indexCssPath = path.join(FRONTEND_ROOT, 'src/index.css');
   const indexCss = fs.readFileSync(indexCssPath, 'utf8');
-  assert.match(indexCss, /--color-brand-600: #0f7a59;/, 'index.css must define the updated brand-600 token');
-  assert.match(indexCss, /:focus-visible\s*\{[\s\S]*?outline:\s*2px solid #0f7a59;/, 'focus indicator must use the updated brand color');
+  assert.match(indexCss, /--color-brand-600: #0F6B52;/, 'index.css must define the updated brand-600 token');
+  assert.match(indexCss, /:focus-visible\s*\{[\s\S]*?outline:\s*2px solid #0F6B52;/, 'focus indicator must use the updated brand color');
 });

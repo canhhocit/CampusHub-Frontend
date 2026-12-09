@@ -22,16 +22,16 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
 }) => {
   return (
     <div
-      className={`flex flex-col items-center justify-center px-6 py-12 sm:py-16 text-center bg-surface rounded-surface border border-border font-sans ${className}`}
+      className={`flex flex-col items-center justify-center px-6 py-12 sm:py-16 text-center bg-surface rounded-none border border-border font-sans ${className}`}
     >
-      <div className="w-11 h-11 rounded-surface bg-background text-slate-600 border border-border flex items-center justify-center mb-3.5">
+      <div className="w-11 h-11 rounded-none bg-background text-[#111111] border border-border flex items-center justify-center mb-3.5">
         {icon || <PackageOpen size={20} />}
       </div>
-      <h3 className="text-sm sm:text-base font-semibold text-primary tracking-tight">
+      <h3 className="font-display text-sm sm:text-base font-bold text-[#111111] tracking-tight">
         {title}
       </h3>
       {description && (
-        <p className="text-xs sm:text-sm text-slate-600 max-w-sm mt-1.5 leading-relaxed">
+        <p className="text-xs sm:text-sm text-[#5C5B57] max-w-sm mt-1.5 leading-relaxed">
           {description}
         </p>
       )}

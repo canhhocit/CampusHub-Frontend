@@ -261,53 +261,53 @@ export const SellingOrders = () => {
         {/* Page Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-[#111315] tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-bold text-[#111111] tracking-tight">
               Đơn bán của tôi
             </h1>
-            <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+            <p className="text-xs sm:text-sm text-[#5C5B57] mt-0.5">
               Xác nhận đơn đặt mua từ sinh viên khác và gửi sản phẩm vào tủ Smart Locker
             </p>
           </div>
 
           {/* Filter Tabs */}
-          <div className="flex items-center gap-0.5 bg-white border border-slate-200 p-0.5 rounded text-xs font-medium overflow-x-auto">
+          <div className="flex items-center gap-0.5 bg-white border border-[#D8D6D0] p-0.5 rounded-none text-xs font-medium overflow-x-auto">
             <button
               onClick={() => setFilterGroup('ALL')}
-              className={`px-3 py-1.5 rounded-sm transition whitespace-nowrap ${
-                filterGroup === 'ALL'
-                  ? 'bg-[#111315] text-white font-semibold'
-                  : 'text-slate-600 hover:text-[#111315]'
-              }`}
+              className={`px-3 py-1.5 rounded-none transition whitespace-nowrap ${
+ filterGroup === 'ALL'
+ ? 'bg-[#111111] text-white font-semibold'
+ : 'text-[#5C5B57] hover:text-[#111111]'
+ }`}
             >
               Tất cả ({pageData?.content?.length || 0})
             </button>
             <button
               onClick={() => setFilterGroup('PENDING')}
-              className={`px-3 py-1.5 rounded-sm transition whitespace-nowrap ${
-                filterGroup === 'PENDING'
-                  ? 'bg-[#111315] text-white font-semibold'
-                  : 'text-slate-600 hover:text-[#111315]'
-              }`}
+              className={`px-3 py-1.5 rounded-none transition whitespace-nowrap ${
+ filterGroup === 'PENDING'
+ ? 'bg-[#111111] text-white font-semibold'
+ : 'text-[#5C5B57] hover:text-[#111111]'
+ }`}
             >
               Cần xác nhận
             </button>
             <button
               onClick={() => setFilterGroup('DEPOSIT')}
-              className={`px-3 py-1.5 rounded-sm transition whitespace-nowrap ${
-                filterGroup === 'DEPOSIT'
-                  ? 'bg-[#111315] text-white font-semibold'
-                  : 'text-slate-600 hover:text-[#111315]'
-              }`}
+              className={`px-3 py-1.5 rounded-none transition whitespace-nowrap ${
+ filterGroup === 'DEPOSIT'
+ ? 'bg-[#111111] text-white font-semibold'
+ : 'text-[#5C5B57] hover:text-[#111111]'
+ }`}
             >
               Cần gửi tủ đồ
             </button>
             <button
               onClick={() => setFilterGroup('DONE')}
-              className={`px-3 py-1.5 rounded-sm transition whitespace-nowrap ${
-                filterGroup === 'DONE'
-                  ? 'bg-[#111315] text-white font-semibold'
-                  : 'text-slate-600 hover:text-[#111315]'
-              }`}
+              className={`px-3 py-1.5 rounded-none transition whitespace-nowrap ${
+ filterGroup === 'DONE'
+ ? 'bg-[#111111] text-white font-semibold'
+ : 'text-[#5C5B57] hover:text-[#111111]'
+ }`}
             >
               Đang chờ lấy / Đã xong
             </button>
@@ -316,39 +316,39 @@ export const SellingOrders = () => {
 
         {/* Content */}
         {isLoading ? (
-          <div className="bg-white rounded-lg border border-slate-200 p-16 text-center">
+          <div className="bg-white rounded-none border border-[#D8D6D0] p-16 text-center">
             <div className="inline-block animate-spin rounded-full h-8 w-8 border-2 border-slate-900 border-t-transparent" />
-            <p className="mt-3 text-xs text-slate-500 font-medium">Đang tải danh sách đơn bán...</p>
+            <p className="mt-3 text-xs text-[#5C5B57] font-medium">Đang tải danh sách đơn bán...</p>
           </div>
         ) : isError ? (
-          <div className="bg-white border border-slate-200 rounded-lg p-8 text-center space-y-3 shadow-2xs">
-            <AlertTriangle size={24} className="mx-auto text-slate-500" />
+          <div className="bg-white border border-[#D8D6D0] rounded-none p-8 text-center space-y-3">
+            <AlertTriangle size={24} className="mx-auto text-[#5C5B57]" />
             <p className="text-xs sm:text-sm text-slate-700 font-medium">
               Không thể tải danh sách đơn bán lúc này.
             </p>
             <button
               onClick={() => refetch()}
-              className="px-4 py-2 bg-slate-900 text-white rounded-md text-xs font-medium hover:bg-slate-800 transition"
+              className="px-4 py-2 bg-[#111111] text-white rounded-none text-xs font-medium hover:bg-[#2A2A2A] transition"
             >
               Thử lại
             </button>
           </div>
         ) : filteredOrders.length === 0 ? (
-          <div className="bg-white rounded-lg border border-slate-200 p-12 text-center space-y-4 shadow-2xs">
-            <div className="w-12 h-12 rounded-lg bg-slate-100 text-slate-600 mx-auto flex items-center justify-center">
+          <div className="bg-white rounded-none border border-[#D8D6D0] p-12 text-center space-y-4">
+            <div className="w-12 h-12 rounded-none bg-[#F2F1EC] text-[#5C5B57] mx-auto flex items-center justify-center">
               <Send size={24} />
             </div>
             <div className="space-y-1">
-              <h3 className="text-base font-bold text-slate-900">
+              <h3 className="text-base font-bold text-[#111111]">
                 Chưa có đơn bán nào trong danh mục này
               </h3>
-              <p className="text-xs sm:text-sm text-slate-500 max-w-sm mx-auto">
+              <p className="text-xs sm:text-sm text-[#5C5B57] max-w-sm mx-auto">
                 Khi có sinh viên đặt mua các sản phẩm bạn đang đăng bán, đơn hàng sẽ hiển thị tại đây để bạn phân bổ ngăn tủ locker.
               </p>
             </div>
             <Link
               to="/marketplace/new"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-md text-xs font-medium transition shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#111111] hover:bg-[#2A2A2A] text-white rounded-none text-xs font-medium transition"
             >
               <Plus size={15} /> Đăng thêm sản phẩm mới
             </Link>
@@ -368,11 +368,11 @@ export const SellingOrders = () => {
               return (
                 <div
                   key={order.id}
-                  className="bg-white border border-slate-200 rounded-lg p-5 shadow-2xs hover:shadow-xs transition-shadow"
+                  className="bg-white border border-[#D8D6D0] rounded-none p-5 hover: transition-shadow"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
                     <div className="flex items-center gap-2.5">
-                      <span className="font-mono text-xs font-bold text-slate-800 bg-slate-100 px-2.5 py-1 rounded-md">
+                      <span className="font-mono text-xs font-bold text-[#111111] bg-[#F2F1EC] px-2.5 py-1 rounded-none">
                         {order.orderNumber}
                       </span>
                       <span className="text-[11px] text-slate-400">
@@ -381,7 +381,7 @@ export const SellingOrders = () => {
                     </div>
 
                     <span
-                      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs border ${cfg.bg} ${cfg.text} ${cfg.border}`}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-none text-xs border ${cfg.bg} ${cfg.text} ${cfg.border}`}
                     >
                       <StatusIcon size={13} />
                       {cfg.label}
@@ -395,24 +395,24 @@ export const SellingOrders = () => {
                         <img
                           src={getMediaUrl(order.productImageUrl)}
                           alt={order.productTitle}
-                          className="w-16 h-16 object-cover rounded-xl border border-slate-200 shrink-0"
+                          className="w-16 h-16 object-cover rounded-none border border-[#D8D6D0] shrink-0"
                         />
                       ) : (
-                        <div className="w-16 h-16 bg-slate-100 rounded-xl border border-slate-200 flex items-center justify-center text-slate-400 shrink-0">
+                        <div className="w-16 h-16 bg-[#F2F1EC] rounded-none border border-[#D8D6D0] flex items-center justify-center text-slate-400 shrink-0">
                           <ImageOff size={20} />
                         </div>
                       )}
                       <div className="min-w-0">
                         <Link
                           to={`/marketplace/${order.productId}`}
-                          className="font-bold text-slate-900 hover:text-slate-600 transition text-sm line-clamp-1 block"
+                          className="font-bold text-[#111111] hover:text-[#5C5B57] transition text-sm line-clamp-1 block"
                         >
                           {order.productTitle}
                         </Link>
-                        <p className="text-xs text-slate-500 mt-0.5 truncate">
+                        <p className="text-xs text-[#5C5B57] mt-0.5 truncate">
                           Người mua: <span className="font-medium text-slate-700">{order.buyerFullName}</span> (@{order.buyerUsername})
                         </p>
-                        <p className="text-sm font-bold text-slate-900 mt-1">
+                        <p className="text-sm font-bold text-[#111111] mt-1">
                           {formatPrice(
                             order.orderType === 'RENTAL' && order.totalAmount != null
                               ? order.totalAmount
@@ -425,16 +425,16 @@ export const SellingOrders = () => {
                     {/* Locker & Compartment (4 cols) */}
                     <div className="md:col-span-4 text-xs space-y-1">
                       {order.lockerName ? (
-                        <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
-                          <div className="font-semibold text-slate-900 flex items-center gap-1.5">
+                        <div className="bg-[#FAFAF8] p-3 rounded-none border border-[#D8D6D0]">
+                          <div className="font-semibold text-[#111111] flex items-center gap-1.5">
                             <MapPin size={13} className="text-slate-400" />
                             {order.lockerName}
                           </div>
-                          <div className="text-[11px] text-slate-500 mt-0.5">
+                          <div className="text-[11px] text-[#5C5B57] mt-0.5">
                             {order.lockerLocation}
                           </div>
                           {order.compartmentCode && (
-                            <div className="mt-1.5 font-mono text-xs font-bold text-slate-900 flex items-center gap-1.5 pt-1.5 border-t border-slate-200/60">
+                            <div className="mt-1.5 font-mono text-xs font-bold text-[#111111] flex items-center gap-1.5 pt-1.5 border-t border-[#D8D6D0]">
                               <Lock size={12} className="text-slate-400" />
                               Ngăn tủ: {order.compartmentCode}
                             </div>
@@ -453,13 +453,13 @@ export const SellingOrders = () => {
                         <>
                           <button
                             onClick={() => setAcceptModalOrder(order)}
-                            className="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium rounded-xl shadow-2xs transition"
+                            className="px-3.5 py-2 bg-[#111111] hover:bg-[#2A2A2A] text-white text-xs font-medium rounded-none transition"
                           >
                             Chấp nhận đơn
                           </button>
                           <button
                             onClick={() => setRejectModalOrder(order)}
-                            className="px-3 py-2 border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-medium rounded-xl transition"
+                            className="px-3 py-2 border border-[#D8D6D0] text-slate-700 hover:bg-[#FAFAF8] text-xs font-medium rounded-none transition"
                           >
                             Từ chối
                           </button>
@@ -469,7 +469,7 @@ export const SellingOrders = () => {
                       {order.status === 'AWAITING_DEPOSIT' && (
                         order.paymentStatus && order.paymentStatus !== 'PAID' ? (
                           <span
-                            className="px-3 py-1.5 bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold rounded-xl"
+                            className="px-3 py-1.5 bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold rounded-none"
                             title="Người mua chưa hoàn tất thanh toán ký quỹ Escrow"
                           >
                             Chờ người mua ký quỹ
@@ -477,7 +477,7 @@ export const SellingOrders = () => {
                         ) : (
                           <button
                             onClick={() => setDepositModalOrder(order)}
-                            className="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium rounded-xl shadow-2xs transition flex items-center gap-1.5"
+                            className="px-3.5 py-2 bg-[#111111] hover:bg-[#2A2A2A] text-white text-xs font-medium rounded-none transition flex items-center gap-1.5"
                           >
                             <Package size={13} /> Gửi hàng vào tủ
                           </button>
@@ -486,7 +486,7 @@ export const SellingOrders = () => {
 
                       <Link
                         to={`/orders/${order.id}`}
-                        className="px-3 py-2 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-medium rounded-xl transition flex items-center gap-1"
+                        className="px-3 py-2 bg-white hover:bg-[#FAFAF8] border border-[#D8D6D0] text-slate-700 text-xs font-medium rounded-none transition flex items-center gap-1"
                       >
                         Chi tiết <ArrowRight size={12} />
                       </Link>
@@ -498,21 +498,21 @@ export const SellingOrders = () => {
 
             {/* Pagination */}
             {pageData && pageData.totalPages > 1 && (
-              <div className="flex justify-between items-center bg-white p-4 rounded-lg border border-slate-200 shadow-2xs text-xs">
+              <div className="flex justify-between items-center bg-white p-4 rounded-none border border-[#D8D6D0] text-xs">
                 <button
                   disabled={page <= 0}
                   onClick={() => setSearchParams({ page: (page - 1).toString() })}
-                  className="px-3.5 py-1.5 border border-slate-300 rounded-md text-slate-700 font-bold hover:bg-slate-50 disabled:opacity-40 transition"
+                  className="px-3.5 py-1.5 border border-[#D8D6D0] rounded-none text-slate-700 font-bold hover:bg-[#FAFAF8] disabled:opacity-40 transition"
                 >
                   Trang trước
                 </button>
-                <span className="text-slate-600 font-medium">
+                <span className="text-[#5C5B57] font-medium">
                   Trang {page + 1} / {pageData.totalPages}
                 </span>
                 <button
                   disabled={page >= pageData.totalPages - 1}
                   onClick={() => setSearchParams({ page: (page + 1).toString() })}
-                  className="px-3.5 py-1.5 border border-slate-300 rounded-md text-slate-700 font-bold hover:bg-slate-50 disabled:opacity-40 transition"
+                  className="px-3.5 py-1.5 border border-[#D8D6D0] rounded-none text-slate-700 font-bold hover:bg-[#FAFAF8] disabled:opacity-40 transition"
                 >
                   Trang sau
                 </button>
@@ -530,18 +530,18 @@ export const SellingOrders = () => {
         >
           {acceptModalOrder && (
             <div>
-              <p className="text-xs text-slate-600 mb-4 leading-relaxed">
+              <p className="text-xs text-[#5C5B57] mb-4 leading-relaxed">
                 Bạn đang xác nhận đơn cho sản phẩm:{' '}
-                <strong className="text-slate-900">{acceptModalOrder.productTitle}</strong>.
+                <strong className="text-[#111111]">{acceptModalOrder.productTitle}</strong>.
                 Hệ thống sẽ giữ ngăn tủ sẵn sàng để bạn đến gửi hàng.
               </p>
 
               <div className="mb-6 space-y-2">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-bold text-slate-800 block">
+                  <label className="text-xs font-bold text-[#111111] block">
                     Chọn trạm tủ gửi hàng
                   </label>
-                  <span className="text-[11px] text-slate-500">
+                  <span className="text-[11px] text-[#5C5B57]">
                     {isLockersLoading
                       ? 'Đang tải trạm tủ...'
                       : isLockersError
@@ -557,34 +557,34 @@ export const SellingOrders = () => {
                     role="radio"
                     aria-checked={selectedLockerId === ''}
                     onClick={() => setSelectedLockerId('')}
-                    className={`w-full text-left p-3 rounded-xl border text-xs cursor-pointer transition flex items-center justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 ${
-                      selectedLockerId === ''
-                        ? 'border-emerald-600 bg-emerald-50/60 ring-1 ring-emerald-600'
-                        : 'border-slate-200 hover:bg-slate-50'
-                    }`}
+                    className={`w-full text-left p-3 rounded-none border text-xs cursor-pointer transition flex items-center justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 ${
+ selectedLockerId === ''
+ ? 'border-emerald-600 bg-emerald-50/60 ring-1 ring-emerald-600'
+ : 'border-[#D8D6D0] hover:bg-[#FAFAF8]'
+ }`}
                   >
                     <div>
-                      <div className="font-bold text-slate-900">Tự động phân bổ ngăn trống</div>
-                      <div className="text-[11px] text-slate-500 mt-0.5">
+                      <div className="font-bold text-[#111111]">Tự động phân bổ ngăn trống</div>
+                      <div className="text-[11px] text-[#5C5B57] mt-0.5">
                         Hệ thống tự động chọn ngăn trống phù hợp nhất tại trạm gần người mua
                       </div>
                     </div>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 shrink-0">
+                    <span className="px-2 py-0.5 rounded-none text-[10px] font-bold bg-emerald-100 text-emerald-800 shrink-0">
                       Khuyến nghị
                     </span>
                   </button>
 
                   {isLockersLoading ? (
-                    <div className="p-3 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-500 text-center">
+                    <div className="p-3 rounded-none border border-[#D8D6D0] bg-[#FAFAF8] text-xs text-[#5C5B57] text-center">
                       Đang tải danh sách trạm Smart Locker...
                     </div>
                   ) : isLockersError ? (
-                    <div className="p-3 rounded-xl border border-rose-200 bg-rose-50 text-xs text-rose-700 flex items-center justify-between gap-2">
+                    <div className="p-3 rounded-none border border-rose-200 bg-rose-50 text-xs text-rose-700 flex items-center justify-between gap-2">
                       <span>Không thể tải danh sách trạm tủ.</span>
                       <button
                         type="button"
                         onClick={() => refetchLockers()}
-                        className="px-2.5 py-1 rounded-lg bg-white border border-rose-200 text-rose-700 font-semibold hover:bg-rose-100 transition shrink-0"
+                        className="px-2.5 py-1 rounded-none bg-white border border-rose-200 text-rose-700 font-semibold hover:bg-rose-100 transition shrink-0"
                       >
                         Thử lại
                       </button>
@@ -606,36 +606,36 @@ export const SellingOrders = () => {
                           onClick={() => {
                             if (!isFull) setSelectedLockerId(l.id);
                           }}
-                          className={`w-full text-left p-3 rounded-xl border text-xs transition flex items-center justify-between gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 ${
-                            isFull
-                              ? 'opacity-50 cursor-not-allowed bg-slate-50 border-slate-200'
-                              : isSelected
-                              ? 'border-emerald-600 bg-emerald-50/60 ring-1 ring-emerald-600 cursor-pointer'
-                              : 'border-slate-200 hover:bg-slate-50 cursor-pointer'
-                          }`}
+                          className={`w-full text-left p-3 rounded-none border text-xs transition flex items-center justify-between gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 ${
+ isFull
+ ? 'opacity-50 cursor-not-allowed bg-[#FAFAF8] border-[#D8D6D0]'
+ : isSelected
+ ? 'border-emerald-600 bg-emerald-50/60 ring-1 ring-emerald-600 cursor-pointer'
+ : 'border-[#D8D6D0] hover:bg-[#FAFAF8] cursor-pointer'
+ }`}
                         >
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-1.5">
-                              <span className="font-bold text-slate-900 truncate">{l.name}</span>
-                              <span className="font-mono text-[10px] text-slate-500">({l.code})</span>
+                              <span className="font-bold text-[#111111] truncate">{l.name}</span>
+                              <span className="font-mono text-[10px] text-[#5C5B57]">({l.code})</span>
                             </div>
-                            <div className="text-[11px] text-slate-500 flex items-center gap-1 mt-0.5 truncate">
-                              <MapPin size={11} className="text-emerald-600 shrink-0" />
+                            <div className="text-[11px] text-[#5C5B57] flex items-center gap-1 mt-0.5 truncate">
+                              <MapPin size={11} className="text-[#0F6B52] shrink-0" />
                               <span className="truncate">{l.location}</span>
                             </div>
                           </div>
 
                           <div className="shrink-0 text-right">
                             {isFull ? (
-                              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200">
+                              <span className="px-2 py-0.5 rounded-none text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200">
                                 Hết ngăn (0/{total})
                               </span>
                             ) : (
-                              <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
-                                available <= 2
-                                  ? 'bg-amber-50 text-amber-700 border-amber-200'
-                                  : 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                              }`}>
+                              <span className={`px-2 py-0.5 rounded-none text-[10px] font-bold border ${
+ available <= 2
+ ? 'bg-amber-50 text-amber-700 border-amber-200'
+ : 'bg-emerald-50 text-[#0F6B52] border-emerald-200'
+ }`}>
                                 {available}/{total} ngăn trống
                               </span>
                             )}
@@ -657,7 +657,7 @@ export const SellingOrders = () => {
                 <button
                   type="button"
                   onClick={() => setAcceptModalOrder(null)}
-                  className="px-4 py-2 bg-slate-100 hover:bg-slate-200 rounded-xl text-xs font-medium text-slate-700 transition"
+                  className="px-4 py-2 bg-[#F2F1EC] hover:bg-slate-200 rounded-none text-xs font-medium text-slate-700 transition"
                 >
                   Hủy
                 </button>
@@ -670,7 +670,7 @@ export const SellingOrders = () => {
                       lockerId: selectedLockerId ? Number(selectedLockerId) : null,
                     })
                   }
-                  className="px-5 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-medium disabled:opacity-50 transition shadow-2xs"
+                  className="px-5 py-2 bg-[#111111] hover:bg-[#2A2A2A] text-white rounded-none text-xs font-medium disabled:opacity-50 transition"
                 >
                   {acceptMutation.isPending ? 'Đang cấp ngăn...' : 'Xác nhận cấp tủ đồ'}
                 </button>
@@ -688,7 +688,7 @@ export const SellingOrders = () => {
         >
           {rejectModalOrder && (
             <div>
-              <p className="text-xs text-slate-600 mb-4 leading-relaxed">
+              <p className="text-xs text-[#5C5B57] mb-4 leading-relaxed">
                 Vui lòng cung cấp lý do bạn không thể bàn giao món đồ này cho người mua:
               </p>
 
@@ -702,7 +702,7 @@ export const SellingOrders = () => {
                   value={rejectReason}
                   onChange={(e) => setRejectReason(e.target.value)}
                   placeholder="Ví dụ: Đồ đã bị hỏng, tôi bận việc đột xuất không đến trường hôm nay..."
-                  className="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs focus:ring-2 focus:ring-rose-500"
+                  className="w-full px-3 py-2 border border-[#D8D6D0] rounded-none text-xs focus:ring-2 focus:ring-rose-500"
                 />
               </div>
 
@@ -710,7 +710,7 @@ export const SellingOrders = () => {
                 <button
                   type="button"
                   onClick={() => setRejectModalOrder(null)}
-                  className="px-4 py-2 border border-slate-300 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-50"
+                  className="px-4 py-2 border border-[#D8D6D0] rounded-none text-xs font-bold text-slate-700 hover:bg-[#FAFAF8]"
                 >
                   Hủy
                 </button>
@@ -723,7 +723,7 @@ export const SellingOrders = () => {
                       reason: rejectReason,
                     })
                   }
-                  className="px-5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold disabled:opacity-50 transition"
+                  className="px-5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-none text-xs font-bold disabled:opacity-50 transition"
                 >
                   {rejectMutation.isPending ? 'Đang từ chối...' : 'Xác nhận từ chối'}
                 </button>
@@ -743,36 +743,36 @@ export const SellingOrders = () => {
           {depositModalOrder && (
             <div>
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-11 h-11 rounded-lg bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-700 shrink-0">
+                <div className="w-11 h-11 rounded-none bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-700 shrink-0">
                   <Radio size={22} />
                 </div>
-                <span className="px-2 py-0.5 text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200 rounded-md">
+                <span className="px-2 py-0.5 text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200 rounded-none">
                   MÔ PHỎNG
                 </span>
               </div>
 
-              <div className="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2 mb-4 text-xs">
+              <div className="bg-[#FAFAF8] rounded-none p-4 border border-[#D8D6D0] space-y-2 mb-4 text-xs">
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Tủ đồ:</span>
-                  <span className="font-bold text-slate-900">{depositModalOrder.lockerName}</span>
+                  <span className="text-[#5C5B57]">Tủ đồ:</span>
+                  <span className="font-bold text-[#111111]">{depositModalOrder.lockerName}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Vị trí:</span>
+                  <span className="text-[#5C5B57]">Vị trí:</span>
                   <span className="font-medium text-slate-700">{depositModalOrder.lockerLocation}</span>
                 </div>
-                <div className="flex justify-between items-center pt-1.5 border-t border-slate-200">
-                  <span className="text-slate-500 font-medium">Ngăn tủ được mở:</span>
-                  <span className="font-mono text-sm font-bold text-slate-900 bg-slate-200/80 px-2.5 py-0.5 rounded-lg">
+                <div className="flex justify-between items-center pt-1.5 border-t border-[#D8D6D0]">
+                  <span className="text-[#5C5B57] font-medium">Ngăn tủ được mở:</span>
+                  <span className="font-mono text-sm font-bold text-[#111111] bg-slate-200/80 px-2.5 py-0.5 rounded-none">
                     {depositModalOrder.compartmentCode}
                   </span>
                 </div>
               </div>
 
-              <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl mb-6 text-xs text-slate-700 space-y-1">
-                <div className="font-semibold flex items-center gap-1.5 text-slate-900">
-                  <AlertTriangle size={13} className="text-slate-500" /> Quy trình phần cứng:
+              <div className="p-3.5 bg-[#FAFAF8] border border-[#D8D6D0] rounded-none mb-6 text-xs text-slate-700 space-y-1">
+                <div className="font-semibold flex items-center gap-1.5 text-[#111111]">
+                  <AlertTriangle size={13} className="text-[#5C5B57]" /> Quy trình phần cứng:
                 </div>
-                <ol className="list-decimal list-inside space-y-0.5 text-[11px] text-slate-600">
+                <ol className="list-decimal list-inside space-y-0.5 text-[11px] text-[#5C5B57]">
                   <li>Lệnh mở chốt điện tử ngăn {depositModalOrder.compartmentCode}</li>
                   <li>Người bán đặt sản phẩm vào bên trong ngăn tủ</li>
                   <li>Cảm biến xác nhận hàng và đóng chốt an toàn</li>
@@ -784,7 +784,7 @@ export const SellingOrders = () => {
                 <button
                   type="button"
                   onClick={() => setDepositModalOrder(null)}
-                  className="px-4 py-2 bg-slate-100 hover:bg-slate-200 rounded-xl text-xs font-medium text-slate-700 transition"
+                  className="px-4 py-2 bg-[#F2F1EC] hover:bg-slate-200 rounded-none text-xs font-medium text-slate-700 transition"
                 >
                   Hủy
                 </button>
@@ -792,7 +792,7 @@ export const SellingOrders = () => {
                   type="button"
                   disabled={depositMutation.isPending}
                   onClick={() => depositMutation.mutate(depositModalOrder.id)}
-                  className="px-5 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-medium disabled:opacity-50 transition flex items-center gap-1.5 shadow-2xs"
+                  className="px-5 py-2 bg-[#111111] hover:bg-[#2A2A2A] text-white rounded-none text-xs font-medium disabled:opacity-50 transition flex items-center gap-1.5"
                 >
                   {depositMutation.isPending ? (
                     'Đang xử lý...'

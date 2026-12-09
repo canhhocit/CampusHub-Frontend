@@ -1,53 +1,54 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #202223;
-  --color-primary-hover: #303030;
-  --color-primary-foreground: #ffffff;
-  --color-background: #F8F9FA;
+  --color-primary: #111111;
+  --color-primary-hover: #2A2A2A;
+  --color-primary-foreground: #FFFFFF;
+  --color-background: #FAFAF8;
   --color-surface: #FFFFFF;
-  --color-surface-muted: #F1F5F9;
-  --color-border: #E2E8F0;
+  --color-surface-muted: #F2F1EC;
+  --color-border: #D8D6D0;
+  --color-border-strong: #111111;
 
-  --color-accent-50: #f0fdfa;
-  --color-accent-100: #ccfbf1;
-  --color-accent-500: #0d9488;
-  --color-accent-600: #0f766e;
-  --color-accent-700: #115e59;
-  --color-accent-900: #134e4a;
+  --color-accent-50: #ECF6F2;
+  --color-accent-100: #D2EBE2;
+  --color-accent-500: #117A5E;
+  --color-accent-600: #0F6B52;
+  --color-accent-700: #0A5440;
+  --color-accent-900: #06382B;
 
-  --color-success-50: #edf7f1;
-  --color-success-100: #d3ebdc;
-  --color-success-700: #176b4d;
-  --color-warning-50: #fff6e5;
-  --color-warning-100: #f3e2b9;
-  --color-warning-700: #805400;
-  --color-warning-800: #684400;
-  --color-error-50: #fef1f0;
-  --color-error-100: #f6d5d2;
-  --color-error-600: #b42318;
-  --color-error-700: #8f1b13;
-  --color-info-50: #eef4fa;
-  --color-info-100: #d6e4f2;
-  --color-info-700: #285b91;
+  --color-success-50: #ECF6F2;
+  --color-success-100: #D2EBE2;
+  --color-success-700: #0A5440;
+  --color-warning-50: #FFF8E6;
+  --color-warning-100: #F2DFB3;
+  --color-warning-700: #855200;
+  --color-warning-800: #663E00;
+  --color-error-50: #FEF0EE;
+  --color-error-100: #F7CECA;
+  --color-error-600: #B42318;
+  --color-error-700: #8F1B13;
+  --color-info-50: #EEF4FA;
+  --color-info-100: #D2E1F0;
+  --color-info-700: #1E4E80;
 
-  --color-brand-50: #edf7f3;
-  --color-brand-100: #d7eee5;
-  --color-brand-500: #16a078;
-  --color-brand-600: #0f7a59;
-  --color-brand-700: #0b674b;
-  --color-brand-900: #064734;
+  --color-brand-50: #ECF6F2;
+  --color-brand-100: #D2EBE2;
+  --color-brand-500: #117A5E;
+  --color-brand-600: #0F6B52;
+  --color-brand-700: #0A5440;
+  --color-brand-900: #06382B;
 
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-display: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-  --radius-control: 0.25rem;
-  --radius-surface: 0.375rem;
+  --radius-control: 0px;
+  --radius-surface: 0px;
 
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.06);
-  --shadow-card-hover: 0 4px 10px -2px rgba(0, 0, 0, 0.08);
-  --shadow-dialog: 0 12px 28px -8px rgba(0, 0, 0, 0.16);
+  --shadow-card: none;
+  --shadow-card-hover: 2px 2px 0px #111111;
+  --shadow-dialog: 4px 4px 0px #111111;
 }
 
 :root {
@@ -78,10 +79,10 @@
 
 .scrollbar-thin {
   scrollbar-width: thin;
-  scrollbar-color: rgba(15, 23, 42, 0.2) transparent;
+  scrollbar-color: rgba(17, 17, 17, 0.25) transparent;
 }
 
-/* Modern Web Guidance: Accessibility visually-hidden & skip link */
+/* Accessibility visually-hidden & skip link */
 .visually-hidden:where(:not(:focus-within, :active)) {
   position: absolute !important;
   clip-path: inset(50%) !important;
@@ -100,15 +101,15 @@
   inset-inline-start: 0.75rem;
   z-index: 100;
   padding: 0.5rem 0.875rem;
-  background: #111315;
-  color: #ffffff;
+  background: #111111;
+  color: #FFFFFF;
   font-size: 0.8125rem;
   font-weight: 600;
-  border-radius: 0.25rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  border-radius: 0px;
+  border: 1px solid #111111;
 }
 
-/* Modern Web Guidance: Intrinsic responsive marketplace grid & container-query card */
+/* Swiss Grid Marketplace Layout */
 .marketplace-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -117,7 +118,7 @@
 
 @media (min-width: 640px) {
   .marketplace-grid {
-    grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
     gap: 1rem;
   }
 }
@@ -144,20 +145,31 @@
 
 .market-card {
   background-color: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: var(--radius-surface);
-  box-shadow: var(--shadow-card);
-  transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
+  border: 1px solid #D8D6D0;
+  border-radius: 0px;
+  box-shadow: none;
+  transition: border-color 140ms ease-out, box-shadow 140ms ease-out, transform 140ms ease-out;
 }
 
 .market-card:hover {
-  border-color: #94A3B8;
-  box-shadow: var(--shadow-card-hover);
+  border-color: #111111;
+  box-shadow: 2px 2px 0px #111111;
+}
+
+.swiss-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5C5B57;
 }
 
 .auth-mesh {
-  background-color: #111315;
-  background-image: linear-gradient(180deg, #171a1e 0%, #0d0f12 100%);
+  background-color: #111111;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
 * {
@@ -177,6 +189,7 @@ body {
   font-size: 15px;
   line-height: 1.55;
   background-color: var(--color-background);
+  color: var(--color-primary);
 }
 
 button,
@@ -202,16 +215,15 @@ button:disabled {
 }
 
 ::selection {
-  color: #064734;
-  background: #d7eee5;
+  color: #FFFFFF;
+  background: #111111;
 }
 
 :focus-visible {
-  outline: 2px solid #0f7a59;
+  outline: 2px solid #0F6B52;
   outline-offset: 2px;
 }
 
-/* UI/UX Pro Max Animations & Micro-Interactions */
 @keyframes livePulse {
   0%, 100% {
     transform: scale(1);
@@ -227,34 +239,6 @@ button:disabled {
   animation: livePulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
-@keyframes floatSlow {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-5px);
-  }
-}
-
-.animate-float-slow {
-  animation: floatSlow 4s ease-in-out infinite;
-}
-
-.glass-panel {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-}
-
-.glass-panel-dark {
-  background: rgba(15, 23, 42, 0.88);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-/* Dilum Sanjaya-inspired Send & Action Button Animations */
 @keyframes planeTakeoff {
   0% {
     transform: translate(0, 0) scale(1) rotate(0deg);
@@ -297,93 +281,7 @@ button:disabled {
   animation: popCheck 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
 }
 
-/* Saransh Agarwal / Squareboat-inspired Liquid Spring Physics Animations */
-:root {
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --ease-liquid: cubic-bezier(0.19, 1, 0.22, 1);
-}
-
-.ease-spring {
-  transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-@keyframes liquidSquash {
-  0% {
-    transform: scale(0.92, 0.92);
-  }
-  35% {
-    transform: scale(1.18, 0.84) translateY(-3px);
-  }
-  65% {
-    transform: scale(0.94, 1.08) translateY(1px);
-  }
-  85% {
-    transform: scale(1.04, 0.98);
-  }
-  100% {
-    transform: scale(1, 1) translateY(0);
-  }
-}
-
-.animate-liquid-squash {
-  animation: liquidSquash 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-}
-
-@keyframes liquidPill {
-  0% {
-    transform: scaleX(0.75) scaleY(1.25);
-    opacity: 0.7;
-  }
-  45% {
-    transform: scaleX(1.15) scaleY(0.92);
-    opacity: 1;
-  }
-  75% {
-    transform: scaleX(0.96) scaleY(1.04);
-  }
-  100% {
-    transform: scaleX(1) scaleY(1);
-    opacity: 1;
-  }
-}
-
-.animate-liquid-pill {
-  animation: liquidPill 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-}
-
-@keyframes liquidDot {
-  0% {
-    transform: scale(0) translateY(4px);
-    opacity: 0;
-  }
-  50% {
-    transform: scale(1.4) translateY(-1px);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(1) translateY(0);
-    opacity: 1;
-  }
-}
-
-.animate-liquid-dot {
-  animation: liquidDot 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-}
-
-@keyframes liquidPulseGlow {
-  0%, 100% {
-    box-shadow: 0 4px 14px rgba(5, 150, 105, 0.28), 0 0 0 0 rgba(16, 185, 129, 0.25);
-  }
-  50% {
-    box-shadow: 0 6px 20px rgba(5, 150, 105, 0.4), 0 0 0 8px rgba(16, 185, 129, 0);
-  }
-}
-
-.animate-liquid-pulse {
-  animation: liquidPulseGlow 3s ease-in-out infinite;
-}
-
-/* Prateek Gupta Squareboat-inspired Smart Locker Lock-In Interaction */
+/* Smart Locker 3D Door Hinge & Parcel Physics (Preserved) */
 @keyframes lockerParcelDrop {
   0% {
     transform: translateY(-24px) scale(0.5);
@@ -447,7 +345,6 @@ button:disabled {
   animation: lockerMorph 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
-/* Realistic 3D Smart Locker Door Hinge & Parcel Physics */
 .locker-perspective {
   perspective: 1100px;
 }

@@ -153,7 +153,7 @@ export const Register = () => {
   };
 
   return (
-    <div className="min-h-dvh bg-[#f8f9fa] grid grid-cols-1 lg:grid-cols-12 font-sans">
+    <div className="min-h-dvh bg-[#FAFAF8] grid grid-cols-1 lg:grid-cols-12 font-sans">
       {/* Left Brand Column */}
       <div className="hidden lg:flex lg:col-span-5 auth-mesh text-white p-10 xl:p-14 flex-col justify-between">
         <div>
@@ -180,7 +180,7 @@ export const Register = () => {
 
           <div className="space-y-3.5 pt-4 border-t border-white/10">
             <div className="flex items-start gap-3">
-              <div className="w-8 h-8 rounded bg-white/5 border border-white/10 flex items-center justify-center text-emerald-400 shrink-0 mt-0.5">
+              <div className="w-8 h-8 rounded-none bg-white/5 border border-white/10 flex items-center justify-center text-emerald-400 shrink-0 mt-0.5">
                 <ShieldCheck size={16} />
               </div>
               <div>
@@ -189,7 +189,7 @@ export const Register = () => {
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <div className="w-8 h-8 rounded bg-white/5 border border-white/10 flex items-center justify-center text-emerald-400 shrink-0 mt-0.5">
+              <div className="w-8 h-8 rounded-none bg-white/5 border border-white/10 flex items-center justify-center text-emerald-400 shrink-0 mt-0.5">
                 <Lock size={16} />
               </div>
               <div>
@@ -198,7 +198,7 @@ export const Register = () => {
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <div className="w-8 h-8 rounded bg-white/5 border border-white/10 flex items-center justify-center text-emerald-400 shrink-0 mt-0.5">
+              <div className="w-8 h-8 rounded-none bg-white/5 border border-white/10 flex items-center justify-center text-emerald-400 shrink-0 mt-0.5">
                 <CreditCard size={16} />
               </div>
               <div>
@@ -209,32 +209,32 @@ export const Register = () => {
           </div>
         </div>
 
-        <div className="text-xs text-slate-500">
+        <div className="text-xs text-[#5C5B57]">
           © 2026 CampusHub Platform
         </div>
       </div>
 
       {/* Right Form Column */}
-      <div className="lg:col-span-7 flex flex-col justify-center px-6 py-10 sm:px-12 lg:px-16 bg-[#f8f9fa]">
-        <div className="w-full max-w-lg mx-auto space-y-6 bg-white p-7 sm:p-9 rounded-md border border-slate-200 shadow-[var(--shadow-card)]">
+      <div className="lg:col-span-7 flex flex-col justify-center px-6 py-10 sm:px-12 lg:px-16 bg-[#FAFAF8]">
+        <div className="w-full max-w-lg mx-auto space-y-6 bg-white p-7 sm:p-9 rounded-none border border-[#D8D6D0] shadow-[var(--shadow-card)]">
           <div className="space-y-1.5">
             <Link to="/" className="lg:hidden inline-flex items-center gap-2 mb-2">
               <BrandMark size="sm" tone="dark" />
-              <span className="font-bold text-[#111315] text-base tracking-tight">
+              <span className="font-bold text-[#111111] text-base tracking-tight">
                 CampusHub
               </span>
             </Link>
-            <h1 className="text-2xl font-bold tracking-tight text-[#111315]">
+            <h1 className="text-2xl font-bold tracking-tight text-[#111111]">
               Tạo tài khoản mới
             </h1>
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-[#5C5B57]">
               Điền thông tin cơ bản để bắt đầu mua bán và giao nhận qua Smart Locker.
             </p>
           </div>
 
           {success ? (
-            <div className="bg-emerald-50 text-emerald-950 p-6 sm:p-7 rounded-xl border border-emerald-200/80 flex flex-col items-center gap-3.5 text-center">
-              <div className="w-11 h-11 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center">
+            <div className="bg-emerald-50 text-emerald-950 p-6 sm:p-7 rounded-none border border-emerald-200/80 flex flex-col items-center gap-3.5 text-center">
+              <div className="w-11 h-11 rounded-none bg-emerald-100 text-[#0F6B52] flex items-center justify-center">
                 <CheckCircle size={24} />
               </div>
               <div className="space-y-1">
@@ -247,7 +247,7 @@ export const Register = () => {
               </div>
               <Link
                 to="/login"
-                className="mt-2 inline-flex items-center gap-2 px-5 py-2.5 bg-slate-900 text-white rounded-lg text-xs sm:text-sm font-semibold hover:bg-slate-800 transition"
+                className="mt-2 inline-flex items-center gap-2 px-5 py-2.5 bg-[#111111] text-white rounded-none text-xs sm:text-sm font-semibold hover:bg-[#2A2A2A] transition"
               >
                 <span>Đi đến trang đăng nhập</span>
                 <ArrowRight size={15} />
@@ -256,7 +256,7 @@ export const Register = () => {
           ) : (
             <form className="space-y-4" onSubmit={handleSubmit}>
               {error && (
-                <div className="bg-rose-50 text-rose-800 p-3.5 rounded-lg border border-rose-200/80 flex items-start gap-2.5 text-xs sm:text-sm">
+                <div className="bg-rose-50 text-rose-800 p-3.5 rounded-none border border-rose-200/80 flex items-start gap-2.5 text-xs sm:text-sm">
                   <AlertCircle size={16} className="text-rose-600 shrink-0 mt-0.5" />
                   <span className="leading-snug">{error}</span>
                 </div>
@@ -274,7 +274,7 @@ export const Register = () => {
                       type="text"
                       required
                       autoComplete="username"
-                      className="block w-full rounded-lg border border-slate-300 pl-10 pr-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-hidden focus:ring-2 focus:ring-slate-900/10 text-sm transition"
+                      className="block w-full rounded-none border border-[#D8D6D0] pl-10 pr-3.5 py-2.5 text-[#111111] placeholder:text-slate-400 focus:border-slate-900 focus:outline-hidden focus:ring-2 focus:ring-slate-900/10 text-sm transition"
                       placeholder="VD: sinhvien_k64"
                       value={formData.username}
                       onChange={handleChange}
@@ -294,7 +294,7 @@ export const Register = () => {
                       type="text"
                       required
                       autoComplete="name"
-                      className="block w-full rounded-lg border border-slate-300 pl-10 pr-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-hidden focus:ring-2 focus:ring-slate-900/10 text-sm transition"
+                      className="block w-full rounded-none border border-[#D8D6D0] pl-10 pr-3.5 py-2.5 text-[#111111] placeholder:text-slate-400 focus:border-slate-900 focus:outline-hidden focus:ring-2 focus:ring-slate-900/10 text-sm transition"
                       placeholder="VD: Nguyễn Văn A"
                       value={formData.fullName}
                       onChange={handleChange}
@@ -316,7 +316,7 @@ export const Register = () => {
                       type="email"
                       required
                       autoComplete="email"
-                      className="block w-full rounded-lg border border-slate-300 pl-10 pr-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-hidden focus:ring-2 focus:ring-slate-900/10 text-sm transition"
+                      className="block w-full rounded-none border border-[#D8D6D0] pl-10 pr-3.5 py-2.5 text-[#111111] placeholder:text-slate-400 focus:border-slate-900 focus:outline-hidden focus:ring-2 focus:ring-slate-900/10 text-sm transition"
                       placeholder="sinhvien@school.edu.vn"
                       value={formData.email}
                       onChange={handleChange}
@@ -336,7 +336,7 @@ export const Register = () => {
                       type="date"
                       max={maxBirthDate}
                       required
-                      className="block w-full rounded-lg border border-slate-300 pl-10 pr-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-hidden focus:ring-2 focus:ring-slate-900/10 text-sm transition"
+                      className="block w-full rounded-none border border-[#D8D6D0] pl-10 pr-3.5 py-2.5 text-[#111111] placeholder:text-slate-400 focus:border-slate-900 focus:outline-hidden focus:ring-2 focus:ring-slate-900/10 text-sm transition"
                       value={formData.dateOfBirth}
                       onChange={handleChange}
                     />
@@ -375,18 +375,18 @@ export const Register = () => {
               </div>
 
               {formData.password && (
-                <div className="space-y-1.5 p-3 bg-slate-50 rounded-lg border border-slate-200/80" aria-live="polite">
+                <div className="space-y-1.5 p-3 bg-[#FAFAF8] rounded-none border border-[#D8D6D0]" aria-live="polite">
                   <div className="flex justify-between items-center text-[11px]">
-                    <span className="text-slate-600 font-medium">Độ mạnh mật khẩu:</span>
+                    <span className="text-[#5C5B57] font-medium">Độ mạnh mật khẩu:</span>
                     <span className={`font-semibold ${passwordStrength.text}`}>{passwordStrength.label}</span>
                   </div>
                   <div className="w-full grid grid-cols-4 gap-1.5 h-1.5">
                     {[1, 2, 3, 4].map((level) => (
                       <div
                         key={level}
-                        className={`rounded-full h-full transition-colors ${
-                          level <= passwordStrength.score ? passwordStrength.color : 'bg-slate-200'
-                        }`}
+                        className={`rounded-none h-full transition-colors ${
+ level <= passwordStrength.score ? passwordStrength.color : 'bg-slate-200'
+ }`}
                       />
                     ))}
                   </div>
@@ -396,7 +396,7 @@ export const Register = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full flex justify-center items-center gap-2 rounded-lg bg-slate-900 py-2.5 sm:py-3 px-4 text-sm font-semibold text-white hover:bg-slate-800 focus:outline-hidden focus:ring-2 focus:ring-slate-900/20 disabled:opacity-60 transition cursor-pointer mt-2"
+                className="w-full flex justify-center items-center gap-2 rounded-none bg-[#111111] py-2.5 sm:py-3 px-4 text-sm font-semibold text-white hover:bg-[#2A2A2A] focus:outline-hidden focus:ring-2 focus:ring-slate-900/20 disabled:opacity-60 transition cursor-pointer mt-2"
               >
                 {loading ? (
                   <>
@@ -413,9 +413,9 @@ export const Register = () => {
 
               <div className="space-y-3.5 pt-1">
                 <div className="relative flex items-center">
-                  <div className="flex-1 border-t border-slate-200" />
+                  <div className="flex-1 border-t border-[#D8D6D0]" />
                   <span className="px-3 text-xs font-medium text-slate-400">hoặc</span>
-                  <div className="flex-1 border-t border-slate-200" />
+                  <div className="flex-1 border-t border-[#D8D6D0]" />
                 </div>
                 <GoogleSignInButton
                   mode="signup"
@@ -427,11 +427,11 @@ export const Register = () => {
             </form>
           )}
 
-          <div className="pt-5 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-slate-600">
+          <div className="pt-5 border-t border-[#D8D6D0] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-[#5C5B57]">
             <span>Đã có tài khoản?</span>
             <Link
               to="/login"
-              className="font-semibold text-emerald-700 hover:text-emerald-800 transition"
+              className="font-semibold text-[#0F6B52] hover:text-emerald-800 transition"
             >
               Đăng nhập ngay
             </Link>

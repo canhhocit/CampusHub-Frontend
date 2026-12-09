@@ -49,22 +49,22 @@ export const ReviewModal = ({ orderId, isOpen, onClose, onSuccess }: ReviewModal
   const currentDisplayRating = hoverRating || rating;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-      <div className="bg-white rounded-lg border border-slate-200 shadow-xl max-w-md w-full p-6 space-y-4 animate-in fade-in zoom-in-95 duration-150 max-h-[90vh] overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#111111]/50 p-4">
+      <div className="bg-white rounded-none border border-[#D8D6D0] shadow-dialog max-w-md w-full p-6 space-y-4 animate-in fade-in zoom-in-95 duration-150 max-h-[90vh] overflow-y-auto">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-100 pb-3">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-amber-50 text-amber-500 border border-amber-200 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-none bg-amber-50 text-amber-500 border border-amber-200 flex items-center justify-center">
               <Star size={18} fill="currentColor" />
             </div>
             <div>
-              <h3 className="font-bold text-slate-900 text-base">Đánh giá người bán & sản phẩm</h3>
-              <p className="text-xs text-slate-500">Giúp cộng đồng sinh viên mua sắm an tâm hơn</p>
+              <h3 className="font-bold text-[#111111] text-base">Đánh giá người bán & sản phẩm</h3>
+              <p className="text-xs text-[#5C5B57]">Giúp cộng đồng sinh viên mua sắm an tâm hơn</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="text-slate-400 hover:text-slate-600 p-1 rounded-md hover:bg-slate-100 transition"
+            className="text-slate-400 hover:text-[#5C5B57] p-1 rounded-none hover:bg-[#F2F1EC] transition"
           >
             <X size={18} />
           </button>
@@ -88,10 +88,10 @@ export const ReviewModal = ({ orderId, isOpen, onClose, onSuccess }: ReviewModal
                   <Star
                     size={32}
                     className={`transition-colors ${
-                      isFilled
-                        ? 'text-amber-400 fill-amber-400'
-                        : 'text-slate-300 hover:text-amber-200'
-                    }`}
+ isFilled
+ ? 'text-amber-400 fill-amber-400'
+ : 'text-slate-300 hover:text-amber-200'
+ }`}
                   />
                 </button>
               );
@@ -113,13 +113,13 @@ export const ReviewModal = ({ orderId, isOpen, onClose, onSuccess }: ReviewModal
             onChange={(e) => setComment(e.target.value)}
             rows={3}
             placeholder="Chất lượng sản phẩm đúng mô tả? Người bán hỗ trợ nhiệt tình?..."
-            className="w-full px-3 py-2 text-sm border border-slate-200 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-slate-900 placeholder:text-slate-400"
+            className="w-full px-3 py-2 text-sm border border-[#D8D6D0] rounded-none focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-[#111111] placeholder:text-slate-400"
           />
         </div>
 
         {/* Error message */}
         {errorMessage && (
-          <div className="p-2.5 rounded-md bg-rose-50 border border-rose-200 text-xs text-rose-700 flex items-center gap-1.5">
+          <div className="p-2.5 rounded-none bg-rose-50 border border-rose-200 text-xs text-rose-700 flex items-center gap-1.5">
             <AlertCircle size={14} className="shrink-0" />
             <span>{errorMessage}</span>
           </div>
@@ -130,7 +130,7 @@ export const ReviewModal = ({ orderId, isOpen, onClose, onSuccess }: ReviewModal
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 text-xs font-semibold text-slate-600 bg-slate-100 rounded-xl hover:bg-slate-200 transition"
+            className="px-4 py-2 text-xs font-semibold text-[#5C5B57] bg-[#F2F1EC] rounded-none hover:bg-slate-200 transition"
           >
             Đóng
           </button>

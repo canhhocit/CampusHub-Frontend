@@ -440,32 +440,32 @@ export const VerifyIdentity = () => {
   const isRejected = user?.identityReviewStatus === 'REJECTED' || latestAttempt?.status === 'REJECTED';
 
   return (
-    <div className="min-h-screen bg-slate-100/70 py-8 px-4 sm:px-6 lg:px-8 font-sans text-slate-800">
+    <div className="min-h-screen bg-[#F2F1EC] py-8 px-4 sm:px-6 lg:px-8 font-sans text-[#111111]">
       <div className="max-w-2xl mx-auto">
         {/* Navigation Breadcrumb */}
-        <div className="mb-4 flex items-center justify-between text-xs text-slate-500">
+        <div className="mb-4 flex items-center justify-between text-xs text-[#5C5B57]">
           <Link
             to="/marketplace"
-            className="text-slate-600 hover:text-slate-900 transition flex items-center gap-1 font-medium"
+            className="text-[#5C5B57] hover:text-[#111111] transition flex items-center gap-1 font-medium"
           >
             &larr; Quay lại Chợ sinh viên
           </Link>
-          <span className="flex items-center gap-1 text-slate-500">
+          <span className="flex items-center gap-1 text-[#5C5B57]">
             <Lock size={12} className="text-slate-400" /> Hệ thống Định danh eKYC
           </span>
         </div>
 
         {/* Official Portal Container */}
-        <div className="bg-white rounded-xl border border-slate-300/80 shadow-xs p-6 sm:p-8">
+        <div className="bg-white rounded-none border border-[#D8D6D0]/80 p-6 sm:p-8">
           {/* Header */}
-          <div className="border-b border-slate-200 pb-5 mb-6">
-            <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+          <div className="border-b border-[#D8D6D0] pb-5 mb-6">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-[#5C5B57] mb-1">
               Hệ thống Định danh Điện tử • Smart Locker Campus
             </div>
-            <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-bold text-[#111111] tracking-tight">
               Xác Minh Căn Cước Công Dân & Sinh Trắc Học (eKYC)
             </h1>
-            <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
+            <p className="text-xs text-[#5C5B57] mt-1.5 leading-relaxed">
               Quy trình đối chiếu AI khép kín gồm trích xuất thẻ CCCD, kiểm tra cử động sống chống giả mạo (Anti-Spoofing) và đối soát khuôn mặt phục vụ giao nhận an toàn qua Smart Locker.
             </p>
           </div>
@@ -473,22 +473,22 @@ export const VerifyIdentity = () => {
           {/* STATE 1: ALREADY FULLY VERIFIED */}
           {isVerified && (
             <div className="py-6 text-center space-y-4">
-              <div className="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto border border-emerald-200">
+              <div className="w-12 h-12 bg-emerald-50 text-[#0F6B52] rounded-none flex items-center justify-center mx-auto border border-emerald-200">
                 <ShieldCheck size={26} />
               </div>
               <div>
-                <h2 className="text-lg font-bold text-slate-900">
+                <h2 className="text-lg font-bold text-[#111111]">
                   Tài khoản đã được định danh và xác thực
                 </h2>
-                <p className="text-xs text-slate-600 mt-1 max-w-md mx-auto leading-relaxed">
+                <p className="text-xs text-[#5C5B57] mt-1 max-w-md mx-auto leading-relaxed">
                   Hồ sơ căn cước công dân đã được cán bộ quản trị phê duyệt hợp lệ. Bạn có toàn quyền đăng bán, giao dịch và mở tủ Smart Locker.
                 </p>
               </div>
 
               {user?.citizenId && (
-                <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 inline-block text-xs text-slate-700">
-                  <span className="text-slate-500">Số định danh cá nhân: </span>
-                  <strong className="font-mono text-slate-900 text-sm ml-1">
+                <div className="p-3 bg-[#FAFAF8] rounded-none border border-[#D8D6D0] inline-block text-xs text-slate-700">
+                  <span className="text-[#5C5B57]">Số định danh cá nhân: </span>
+                  <strong className="font-mono text-[#111111] text-sm ml-1">
                     {user.citizenId.substring(0, 4)}****{user.citizenId.substring(8)}
                   </strong>
                 </div>
@@ -498,14 +498,14 @@ export const VerifyIdentity = () => {
                 <button
                   type="button"
                   onClick={() => navigate('/marketplace/new')}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-md text-xs font-bold transition shadow-2xs"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#0F6B52] hover:bg-[#0A5440] text-white rounded-none text-xs font-bold transition"
                 >
                   <PlusCircle size={14} /> Đăng tin bán hàng
                 </button>
                 <button
                   type="button"
                   onClick={() => navigate('/marketplace')}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg text-xs font-semibold transition border border-slate-200"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#F2F1EC] hover:bg-slate-200 text-[#111111] rounded-none text-xs font-semibold transition border border-[#D8D6D0]"
                 >
                   <ShoppingBag size={14} /> Vào Chợ sinh viên
                 </button>
@@ -516,7 +516,7 @@ export const VerifyIdentity = () => {
           {/* STATE 2: PENDING REVIEW (Chờ quản trị viên phê duyệt) */}
           {!isVerified && isPendingReview && (
             <div className="space-y-6">
-              <div className="p-5 bg-amber-50/70 border border-amber-300 rounded-xl space-y-3">
+              <div className="p-5 bg-amber-50/70 border border-amber-300 rounded-none space-y-3">
                 <div className="flex items-center gap-2.5 text-amber-900 font-bold text-sm">
                   <Clock size={18} className="text-amber-600 shrink-0" />
                   <span>Hồ sơ đang chờ cán bộ quản trị phê duyệt</span>
@@ -526,13 +526,13 @@ export const VerifyIdentity = () => {
                 </p>
 
                 <div className="pt-2 border-t border-amber-200/80 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                  <div className="bg-white/80 p-2.5 rounded border border-amber-200">
-                    <span className="text-slate-500 block text-[11px]">Trạng thái hồ sơ:</span>
+                  <div className="bg-white/80 p-2.5 rounded-none border border-amber-200">
+                    <span className="text-[#5C5B57] block text-[11px]">Trạng thái hồ sơ:</span>
                     <span className="font-semibold text-amber-800">Đang kiểm duyệt (PENDING_REVIEW)</span>
                   </div>
-                  <div className="bg-white/80 p-2.5 rounded border border-amber-200">
-                    <span className="text-slate-500 block text-[11px]">Số CCCD đối soát:</span>
-                    <span className="font-mono font-semibold text-slate-800">
+                  <div className="bg-white/80 p-2.5 rounded-none border border-amber-200">
+                    <span className="text-[#5C5B57] block text-[11px]">Số CCCD đối soát:</span>
+                    <span className="font-mono font-semibold text-[#111111]">
                       {latestAttempt?.citizenIdMasked ||
                         (user?.citizenId
                           ? `${user.citizenId.substring(0, 3)}******${user.citizenId.substring(user.citizenId.length - 3)}`
@@ -550,14 +550,14 @@ export const VerifyIdentity = () => {
                     await loadLatestAttempt();
                   }}
                   disabled={isLoadingAttempt}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg border border-slate-300 transition"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-[#F2F1EC] hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-none border border-[#D8D6D0] transition"
                 >
                   <RefreshCw size={13} className={isLoadingAttempt ? 'animate-spin' : ''} />
                   Tải lại trạng thái phê duyệt
                 </button>
                 <Link
                   to="/marketplace"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-md transition shadow-2xs"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-[#0F6B52] hover:bg-[#0A5440] text-white text-xs font-bold rounded-none transition"
                 >
                   <ShoppingBag size={13} /> Quay lại Chợ sinh viên
                 </Link>
@@ -570,7 +570,7 @@ export const VerifyIdentity = () => {
             <div className="space-y-6">
               {/* Previous Rejection Alert if applicable */}
               {isRejected && (
-                <div className="p-4 bg-rose-50 border border-rose-200 rounded-lg text-xs text-rose-800 flex items-start gap-2.5">
+                <div className="p-4 bg-rose-50 border border-rose-200 rounded-none text-xs text-rose-800 flex items-start gap-2.5">
                   <AlertCircle size={16} className="text-rose-600 shrink-0 mt-0.5" />
                   <div>
                     <strong className="block font-semibold">Lần xác minh trước chưa thành công hoặc bị từ chối</strong>
@@ -583,44 +583,44 @@ export const VerifyIdentity = () => {
               )}
 
               {/* Step Navigation Indicator */}
-              <div className="border border-slate-200 rounded-lg p-3 bg-slate-50/60">
+              <div className="border border-[#D8D6D0] rounded-none p-3 bg-[#FAFAF8]">
                 <div className="grid grid-cols-3 gap-2 text-center text-xs">
                   <div
-                    className={`py-2 px-1 rounded-md font-semibold transition ${
-                      currentStep === 1
-                        ? 'bg-white text-slate-900 border border-slate-300 shadow-2xs'
-                        : currentStep > 1
-                        ? 'text-emerald-700'
-                        : 'text-slate-400'
-                    }`}
+                    className={`py-2 px-1 rounded-none font-semibold transition ${
+ currentStep === 1
+ ? 'bg-white text-[#111111] border border-[#D8D6D0] '
+ : currentStep > 1
+ ? 'text-[#0F6B52]'
+ : 'text-slate-400'
+ }`}
                   >
-                    <span className="block text-[10px] text-slate-500 uppercase tracking-wider">Bước 1</span>
+                    <span className="block text-[10px] text-[#5C5B57] uppercase tracking-wider">Bước 1</span>
                     <span className="flex items-center justify-center gap-1 text-[11px] sm:text-xs">
-                      {currentStep > 1 && <Check size={12} className="text-emerald-600" />} Thẻ CCCD
+                      {currentStep > 1 && <Check size={12} className="text-[#0F6B52]" />} Thẻ CCCD
                     </span>
                   </div>
                   <div
-                    className={`py-2 px-1 rounded-md font-semibold transition ${
-                      currentStep === 2
-                        ? 'bg-white text-slate-900 border border-slate-300 shadow-2xs'
-                        : currentStep > 2
-                        ? 'text-emerald-700'
-                        : 'text-slate-400'
-                    }`}
+                    className={`py-2 px-1 rounded-none font-semibold transition ${
+ currentStep === 2
+ ? 'bg-white text-[#111111] border border-[#D8D6D0] '
+ : currentStep > 2
+ ? 'text-[#0F6B52]'
+ : 'text-slate-400'
+ }`}
                   >
-                    <span className="block text-[10px] text-slate-500 uppercase tracking-wider">Bước 2</span>
+                    <span className="block text-[10px] text-[#5C5B57] uppercase tracking-wider">Bước 2</span>
                     <span className="flex items-center justify-center gap-1 text-[11px] sm:text-xs">
-                      {currentStep > 2 && <Check size={12} className="text-emerald-600" />} Cử động sống
+                      {currentStep > 2 && <Check size={12} className="text-[#0F6B52]" />} Cử động sống
                     </span>
                   </div>
                   <div
-                    className={`py-2 px-1 rounded-md font-semibold transition ${
-                      currentStep === 3
-                        ? 'bg-white text-slate-900 border border-slate-300 shadow-2xs'
-                        : 'text-slate-400'
-                    }`}
+                    className={`py-2 px-1 rounded-none font-semibold transition ${
+ currentStep === 3
+ ? 'bg-white text-[#111111] border border-[#D8D6D0] '
+ : 'text-slate-400'
+ }`}
                   >
-                    <span className="block text-[10px] text-slate-500 uppercase tracking-wider">Bước 3</span>
+                    <span className="block text-[10px] text-[#5C5B57] uppercase tracking-wider">Bước 3</span>
                     <span className="text-[11px] sm:text-xs">Đối chiếu khuôn mặt</span>
                   </div>
                 </div>
@@ -628,7 +628,7 @@ export const VerifyIdentity = () => {
 
               {/* Error Alert */}
               {errorMessage && (
-                <div className="p-3 bg-rose-50 border border-rose-200 rounded-lg text-xs text-rose-800 flex items-start gap-2">
+                <div className="p-3 bg-rose-50 border border-rose-200 rounded-none text-xs text-rose-800 flex items-start gap-2">
                   <AlertCircle size={15} className="shrink-0 text-rose-600 mt-0.5" />
                   <div className="flex-1">{errorMessage}</div>
                 </div>
@@ -636,8 +636,8 @@ export const VerifyIdentity = () => {
 
               {/* Success Alert */}
               {successNotice && (
-                <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-lg text-xs text-emerald-800 flex items-start gap-2">
-                  <CheckCircle2 size={15} className="shrink-0 text-emerald-600 mt-0.5" />
+                <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-none text-xs text-emerald-800 flex items-start gap-2">
+                  <CheckCircle2 size={15} className="shrink-0 text-[#0F6B52] mt-0.5" />
                   <div className="flex-1">{successNotice}</div>
                 </div>
               )}
@@ -647,22 +647,22 @@ export const VerifyIdentity = () => {
                 <form onSubmit={handleStartAttempt} className="space-y-5">
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <label className="text-xs font-bold uppercase tracking-wider text-slate-900 border-l-2 border-emerald-600 pl-2">
+                      <label className="text-xs font-bold uppercase tracking-wider text-[#111111] border-l-2 border-emerald-600 pl-2">
                         1. Tệp hình ảnh Căn cước công dân gắn chip (Mặt trước)
                       </label>
-                      <span className="text-[11px] text-slate-500">(Bắt buộc)</span>
+                      <span className="text-[11px] text-[#5C5B57]">(Bắt buộc)</span>
                     </div>
 
-                    <div className="border-2 border-dashed border-slate-300 hover:border-emerald-500 rounded-lg p-5 text-center transition bg-slate-50/50">
+                    <div className="border-2 border-dashed border-[#D8D6D0] hover:border-emerald-500 rounded-none p-5 text-center transition bg-[#FAFAF8]">
                       {cardPreviewUrl ? (
                         <div className="space-y-3">
                           <img
                             src={cardPreviewUrl}
                             alt="Mặt trước CCCD"
-                            className="max-h-56 mx-auto rounded-md border border-slate-300 shadow-xs object-contain"
+                            className="max-h-56 mx-auto rounded-none border border-[#D8D6D0] object-contain"
                           />
                           <div className="flex justify-center items-center gap-3">
-                            <label className="cursor-pointer text-xs font-bold text-emerald-700 hover:text-emerald-800 transition inline-flex items-center gap-1">
+                            <label className="cursor-pointer text-xs font-bold text-[#0F6B52] hover:text-emerald-800 transition inline-flex items-center gap-1">
                               <RotateCcw size={12} /> Chọn ảnh khác
                               <input
                                 type="file"
@@ -676,10 +676,10 @@ export const VerifyIdentity = () => {
                       ) : (
                         <label className="cursor-pointer block py-6">
                           <CreditCard size={36} className="mx-auto text-slate-400 mb-2" />
-                          <span className="block text-xs font-semibold text-slate-800 mb-0.5">
+                          <span className="block text-xs font-semibold text-[#111111] mb-0.5">
                             Bấm vào đây để tải lên ảnh mặt trước CCCD
                           </span>
-                          <span className="block text-[11px] text-slate-500">
+                          <span className="block text-[11px] text-[#5C5B57]">
                             Chụp rõ nét 4 góc, đủ ánh sáng, không lóa và rõ mã QR góc trên bên phải
                           </span>
                           <input
@@ -693,34 +693,34 @@ export const VerifyIdentity = () => {
                     </div>
 
                     {isScanningQr && (
-                      <div className="text-xs text-slate-600 flex items-center gap-2 bg-slate-50 p-2 rounded-md border border-slate-200">
-                        <Loader2 size={13} className="animate-spin text-emerald-600" />
+                      <div className="text-xs text-[#5C5B57] flex items-center gap-2 bg-[#FAFAF8] p-2 rounded-none border border-[#D8D6D0]">
+                        <Loader2 size={13} className="animate-spin text-[#0F6B52]" />
                         <span>Đang đọc dữ liệu mã QR trên thẻ CCCD...</span>
                       </div>
                     )}
 
                     {qrNotice && !isScanningQr && !qrScanResult && (
-                      <p className="text-[11px] text-slate-500 leading-relaxed">{qrNotice}</p>
+                      <p className="text-[11px] text-[#5C5B57] leading-relaxed">{qrNotice}</p>
                     )}
                   </div>
 
                   {/* QR Data Preview if detected */}
                   {qrScanResult && (
-                    <div className="border border-slate-200 rounded-lg p-3.5 bg-slate-50 text-xs space-y-2">
-                      <div className="flex items-center justify-between font-semibold text-slate-900 border-b border-slate-200 pb-2">
-                        <span className="flex items-center gap-1.5 text-emerald-700">
+                    <div className="border border-[#D8D6D0] rounded-none p-3.5 bg-[#FAFAF8] text-xs space-y-2">
+                      <div className="flex items-center justify-between font-semibold text-[#111111] border-b border-[#D8D6D0] pb-2">
+                        <span className="flex items-center gap-1.5 text-[#0F6B52]">
                           <CheckCircle2 size={13} /> Đã nhận diện mã QR trên CCCD
                         </span>
-                        <span className="text-[11px] font-mono text-slate-600">{qrScanResult.citizenId}</span>
+                        <span className="text-[11px] font-mono text-[#5C5B57]">{qrScanResult.citizenId}</span>
                       </div>
                       <div className="grid grid-cols-2 gap-2 text-[11px] text-slate-700">
                         <div>
-                          <span className="text-slate-500">Họ và tên:</span>{' '}
+                          <span className="text-[#5C5B57]">Họ và tên:</span>{' '}
                           <strong className="uppercase">{qrScanResult.fullName}</strong>
                         </div>
                         {qrScanResult.dateOfBirthFormatted && (
                           <div>
-                            <span className="text-slate-500">Ngày sinh:</span>{' '}
+                            <span className="text-[#5C5B57]">Ngày sinh:</span>{' '}
                             <span>{qrScanResult.dateOfBirthFormatted}</span>
                           </div>
                         )}
@@ -735,9 +735,9 @@ export const VerifyIdentity = () => {
                         type="checkbox"
                         checked={confirmedCommitment}
                         onChange={(e) => setConfirmedCommitment(e.target.checked)}
-                        className="mt-0.5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500/20"
+                        className="mt-0.5 rounded-none border-[#D8D6D0] text-[#0F6B52] focus:ring-emerald-500/20"
                       />
-                      <span className="leading-relaxed text-[11px] text-slate-600">
+                      <span className="leading-relaxed text-[11px] text-[#5C5B57]">
                         Tôi cam đoan tệp ảnh giấy tờ tùy thân cung cấp trên đây là chính chủ, chính xác và đồng ý sử dụng dữ liệu sinh trắc học để phục vụ việc xác thực qua Smart Locker.
                       </span>
                     </label>
@@ -747,7 +747,7 @@ export const VerifyIdentity = () => {
                   <button
                     type="submit"
                     disabled={loading || !rawCardFile || !confirmedCommitment}
-                    className="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm rounded-md transition shadow-2xs disabled:opacity-50"
+                    className="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-[#0F6B52] hover:bg-[#0A5440] text-white font-bold text-xs sm:text-sm rounded-none transition disabled:opacity-50"
                   >
                     {loading ? (
                       <>
@@ -767,21 +767,21 @@ export const VerifyIdentity = () => {
                     <button
                       type="button"
                       onClick={() => setShowDemoQr(!showDemoQr)}
-                      className="text-[11px] text-slate-400 hover:text-slate-600 transition inline-flex items-center gap-1"
+                      className="text-[11px] text-slate-400 hover:text-[#5C5B57] transition inline-flex items-center gap-1"
                     >
                       <QrCode size={12} />
                       {showDemoQr ? 'Ẩn bộ dữ liệu kiểm thử' : 'Chế độ thử nghiệm đồ án (Demo QR)'}
                     </button>
                     {showDemoQr && (
-                      <div className="mt-2.5 p-3 bg-slate-50 border border-slate-200 rounded-lg text-left space-y-2">
-                        <p className="text-[11px] text-slate-600 font-medium">Chọn chuỗi QR mẫu:</p>
+                      <div className="mt-2.5 p-3 bg-[#FAFAF8] border border-[#D8D6D0] rounded-none text-left space-y-2">
+                        <p className="text-[11px] text-[#5C5B57] font-medium">Chọn chuỗi QR mẫu:</p>
                         <div className="flex flex-wrap gap-1.5">
                           <button
                             type="button"
                             onClick={() =>
                               applySampleQr('001201000001||Nguyễn Văn An (K64)|15052003|Nam|Cầu Giấy, Hà Nội|25122021')
                             }
-                            className="px-2.5 py-1 bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 rounded text-[11px] transition"
+                            className="px-2.5 py-1 bg-white hover:bg-[#F2F1EC] border border-[#D8D6D0] text-slate-700 rounded-none text-[11px] transition"
                           >
                             user01 (Nguyễn Văn An)
                           </button>
@@ -790,7 +790,7 @@ export const VerifyIdentity = () => {
                             onClick={() =>
                               applySampleQr('001205000004||Phạm Đức Huy (K66)|24032005|Nam|Hai Bà Trưng, Hà Nội|15082023')
                             }
-                            className="px-2.5 py-1 bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 rounded text-[11px] transition"
+                            className="px-2.5 py-1 bg-white hover:bg-[#F2F1EC] border border-[#D8D6D0] text-slate-700 rounded-none text-[11px] transition"
                           >
                             user04 (Phạm Đức Huy)
                           </button>
@@ -804,16 +804,16 @@ export const VerifyIdentity = () => {
               {/* -------------------- STEP 2: ACTIVE LIVENESS -------------------- */}
               {currentStep === 2 && (
                 <div className="space-y-5">
-                  <div className="text-xs font-bold uppercase tracking-wider text-slate-900 border-l-2 border-emerald-600 pl-2 flex items-center justify-between">
+                  <div className="text-xs font-bold uppercase tracking-wider text-[#111111] border-l-2 border-emerald-600 pl-2 flex items-center justify-between">
                     <span>2. Kiểm tra cử động khuôn mặt chống giả mạo</span>
-                    <span className="text-[11px] font-mono text-emerald-700 font-bold">
+                    <span className="text-[11px] font-mono text-[#0F6B52] font-bold">
                       Động tác {stepIndex + 1} / {totalChallenges}
                     </span>
                   </div>
 
                   {/* Challenge Action Instruction Box */}
-                  <div className="p-4 bg-slate-900 text-white rounded-lg flex items-center gap-3 shadow-xs">
-                    <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+                  <div className="p-4 bg-[#111111] text-white rounded-none flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-none bg-white/10 flex items-center justify-center shrink-0">
                       {currentChallenge?.action === 'TURN_HEAD_LEFT' && <ArrowLeft size={20} className="text-emerald-400" />}
                       {currentChallenge?.action === 'TURN_HEAD_RIGHT' && <ArrowRightIcon size={20} className="text-emerald-400" />}
                       {currentChallenge?.action === 'NOD_HEAD' && <RotateCcw size={20} className="text-emerald-400" />}
@@ -833,14 +833,14 @@ export const VerifyIdentity = () => {
                   </div>
 
                   {/* Camera Viewport with Face Oval Overlay */}
-                  <div className="relative bg-black rounded-xl overflow-hidden aspect-4/3 max-h-[50vh] w-full max-w-md mx-auto flex items-center justify-center border border-slate-300 shadow-inner">
+                  <div className="relative bg-black rounded-none overflow-hidden aspect-4/3 max-h-[50vh] w-full max-w-md mx-auto flex items-center justify-center border border-[#D8D6D0] shadow-inner">
                     {cameraError ? (
                       <div className="p-4 sm:p-6 text-center text-rose-200 space-y-3 max-w-sm">
                         <CameraOff size={32} className="mx-auto text-rose-400" />
                         <p className="text-xs font-semibold text-rose-300">{cameraError}</p>
 
                         {/* Step-by-step recovery guide for mobile & desktop */}
-                        <div className="p-3 bg-slate-900/90 rounded-lg text-left text-[11px] text-slate-300 space-y-1.5 border border-white/10">
+                        <div className="p-3 bg-[#111111]/90 rounded-none text-left text-[11px] text-slate-300 space-y-1.5 border border-white/10">
                           <p className="font-bold text-white flex items-center gap-1.5">
                             <Info size={13} className="text-amber-400" />
                             Cách gỡ chặn quyền Camera:
@@ -852,7 +852,7 @@ export const VerifyIdentity = () => {
                         <button
                           type="button"
                           onClick={startCamera}
-                          className="mt-1 px-4 py-2 bg-white hover:bg-slate-100 text-slate-900 text-xs font-bold rounded-lg shadow-xs transition"
+                          className="mt-1 px-4 py-2 bg-white hover:bg-[#F2F1EC] text-[#111111] text-xs font-bold rounded-none transition"
                         >
                           Thử mở lại Camera
                         </button>
@@ -883,7 +883,7 @@ export const VerifyIdentity = () => {
 
                         {/* Recording Progress Indicator */}
                         {isCapturingFrames && (
-                          <div className="absolute bottom-4 inset-x-4 bg-black/80 backdrop-blur-xs py-2 px-3 rounded-lg text-center text-xs text-white flex items-center justify-center gap-2 border border-white/20">
+                          <div className="absolute bottom-4 inset-x-4 bg-black/80 py-2 px-3 rounded-none text-center text-xs text-white flex items-center justify-center gap-2 border border-white/20">
                             <span className="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping" />
                             <span>
                               Đang ghi hình cử động: {capturedFramesCount} / 7 khung hình...
@@ -900,7 +900,7 @@ export const VerifyIdentity = () => {
                       type="button"
                       onClick={handlePerformLivenessStep}
                       disabled={loading || isCapturingFrames || !cameraActive}
-                      className="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm rounded-md transition shadow-2xs disabled:opacity-50"
+                      className="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-[#0F6B52] hover:bg-[#0A5440] text-white font-bold text-xs sm:text-sm rounded-none transition disabled:opacity-50"
                     >
                       {loading ? (
                         <>
@@ -920,7 +920,7 @@ export const VerifyIdentity = () => {
                       )}
                     </button>
 
-                    <p className="text-[11px] text-center text-slate-500">
+                    <p className="text-[11px] text-center text-[#5C5B57]">
                       Giữ khuôn mặt trong khung hình oval và thực hiện động tác chậm rãi khi bắt đầu ghi hình.
                     </p>
                   </div>
@@ -930,7 +930,7 @@ export const VerifyIdentity = () => {
               {/* -------------------- STEP 3: FACE MATCH VERIFICATION -------------------- */}
               {currentStep === 3 && (
                 <div className="space-y-5">
-                  <div className="text-xs font-bold uppercase tracking-wider text-slate-900 border-l-2 border-emerald-600 pl-2">
+                  <div className="text-xs font-bold uppercase tracking-wider text-[#111111] border-l-2 border-emerald-600 pl-2">
                     3. Chụp ảnh chân dung & đối chiếu với thẻ CCCD
                   </div>
 
@@ -938,26 +938,26 @@ export const VerifyIdentity = () => {
                     /* Side-by-side comparison preview */
                     <div className="space-y-4">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div className="border border-slate-300 rounded-lg p-2.5 bg-slate-50 text-center">
-                          <span className="block text-[11px] font-semibold text-slate-600 mb-1.5">
+                        <div className="border border-[#D8D6D0] rounded-none p-2.5 bg-[#FAFAF8] text-center">
+                          <span className="block text-[11px] font-semibold text-[#5C5B57] mb-1.5">
                             Ảnh thẻ CCCD gốc (Bước 1)
                           </span>
                           {cardPreviewUrl && (
                             <img
                               src={cardPreviewUrl}
                               alt="CCCD gốc"
-                              className="w-full h-40 object-contain rounded border border-slate-200 bg-white"
+                              className="w-full h-40 object-contain rounded-none border border-[#D8D6D0] bg-white"
                             />
                           )}
                         </div>
-                        <div className="border border-slate-300 rounded-lg p-2.5 bg-slate-50 text-center">
-                          <span className="block text-[11px] font-semibold text-slate-600 mb-1.5">
+                        <div className="border border-[#D8D6D0] rounded-none p-2.5 bg-[#FAFAF8] text-center">
+                          <span className="block text-[11px] font-semibold text-[#5C5B57] mb-1.5">
                             Ảnh chân dung vừa chụp
                           </span>
                           <img
                             src={selfiePreviewUrl}
                             alt="Selfie"
-                            className="w-full h-40 object-contain rounded border border-slate-200 bg-white scale-x-[-1]"
+                            className="w-full h-40 object-contain rounded-none border border-[#D8D6D0] bg-white scale-x-[-1]"
                           />
                         </div>
                       </div>
@@ -967,7 +967,7 @@ export const VerifyIdentity = () => {
                           type="button"
                           onClick={handleRetakeSelfie}
                           disabled={loading}
-                          className="flex-1 py-2 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg border border-slate-300 transition inline-flex items-center justify-center gap-1.5"
+                          className="flex-1 py-2 px-3 bg-[#F2F1EC] hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-none border border-[#D8D6D0] transition inline-flex items-center justify-center gap-1.5"
                         >
                           <RotateCcw size={13} /> Chụp lại ảnh khác
                         </button>
@@ -975,7 +975,7 @@ export const VerifyIdentity = () => {
                           type="button"
                           onClick={handleCompleteFaceVerification}
                           disabled={loading}
-                          className="flex-2 py-2 px-4 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold rounded-md transition inline-flex items-center justify-center gap-2 shadow-2xs disabled:opacity-50"
+                          className="flex-2 py-2 px-4 bg-[#0F6B52] hover:bg-[#0A5440] text-white text-xs sm:text-sm font-bold rounded-none transition inline-flex items-center justify-center gap-2 disabled:opacity-50"
                         >
                           {loading ? (
                             <>
@@ -994,14 +994,14 @@ export const VerifyIdentity = () => {
                   ) : (
                     /* Selfie Camera Viewport */
                     <div className="space-y-4">
-                      <div className="relative bg-black rounded-xl overflow-hidden aspect-4/3 max-h-[50vh] w-full max-w-md mx-auto flex items-center justify-center border border-slate-300 shadow-inner">
+                      <div className="relative bg-black rounded-none overflow-hidden aspect-4/3 max-h-[50vh] w-full max-w-md mx-auto flex items-center justify-center border border-[#D8D6D0] shadow-inner">
                         {cameraError ? (
                           <div className="p-4 sm:p-6 text-center text-rose-200 space-y-3 max-w-sm">
                             <CameraOff size={32} className="mx-auto text-rose-400" />
                             <p className="text-xs font-semibold text-rose-300">{cameraError}</p>
 
                             {/* Step-by-step recovery guide */}
-                            <div className="p-3 bg-slate-900/90 rounded-lg text-left text-[11px] text-slate-300 space-y-1.5 border border-white/10">
+                            <div className="p-3 bg-[#111111]/90 rounded-none text-left text-[11px] text-slate-300 space-y-1.5 border border-white/10">
                               <p className="font-bold text-white flex items-center gap-1.5">
                                 <Info size={13} className="text-amber-400" />
                                 Cách gỡ chặn quyền Camera:
@@ -1013,7 +1013,7 @@ export const VerifyIdentity = () => {
                             <button
                               type="button"
                               onClick={startCamera}
-                              className="mt-1 px-4 py-2 bg-white hover:bg-slate-100 text-slate-900 text-xs font-bold rounded-lg shadow-xs transition"
+                              className="mt-1 px-4 py-2 bg-white hover:bg-[#F2F1EC] text-[#111111] text-xs font-bold rounded-none transition"
                             >
                               Thử mở lại Camera
                             </button>
@@ -1047,13 +1047,13 @@ export const VerifyIdentity = () => {
                         type="button"
                         onClick={handleTakeSelfie}
                         disabled={!cameraActive}
-                        className="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm rounded-md transition shadow-2xs disabled:opacity-50"
+                        className="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-[#0F6B52] hover:bg-[#0A5440] text-white font-bold text-xs sm:text-sm rounded-none transition disabled:opacity-50"
                       >
                         <Camera size={15} />
                         Chụp ảnh chân dung
                       </button>
 
-                      <p className="text-[11px] text-center text-slate-500">
+                      <p className="text-[11px] text-center text-[#5C5B57]">
                         Căn chỉnh khuôn mặt vào giữa khung oval, nhìn thẳng và bảo đảm ánh sáng rõ ràng.
                       </p>
                     </div>

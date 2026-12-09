@@ -61,9 +61,9 @@ export const Login = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F9FA] grid grid-cols-1 lg:grid-cols-12 font-sans">
+    <div className="min-h-screen bg-[#FAFAF8] grid grid-cols-1 lg:grid-cols-12 font-sans">
       {/* Left Brand Column */}
-      <div className="hidden lg:flex lg:col-span-5 xl:col-span-5 bg-[#202223] text-white p-10 xl:p-14 flex-col justify-between">
+      <div className="hidden lg:flex lg:col-span-5 xl:col-span-5 bg-[#111111] text-white p-10 xl:p-14 flex-col justify-between">
         <div className="flex items-center justify-between">
           <Link to="/" className="inline-flex items-center gap-3 group">
             <BrandMark size="md" tone="emerald" />
@@ -78,7 +78,7 @@ export const Login = () => {
 
         <div className="space-y-6 max-w-md">
           <div className="space-y-3">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-white/10 text-xs font-medium text-teal-300">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-none bg-white/10 text-xs font-medium text-teal-300">
               Giao dịch an toàn
             </span>
             <h2 className="font-display text-3xl font-bold tracking-tight leading-tight text-white">
@@ -91,7 +91,7 @@ export const Login = () => {
 
           <div className="space-y-3.5 pt-4 border-t border-white/15">
             <div className="flex items-start gap-3">
-              <div className="w-8 h-8 rounded bg-white/10 flex items-center justify-center text-teal-300 shrink-0 mt-0.5">
+              <div className="w-8 h-8 rounded-none bg-white/10 flex items-center justify-center text-teal-300 shrink-0 mt-0.5">
                 <ShieldCheck size={16} />
               </div>
               <div>
@@ -100,7 +100,7 @@ export const Login = () => {
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <div className="w-8 h-8 rounded bg-white/10 flex items-center justify-center text-teal-300 shrink-0 mt-0.5">
+              <div className="w-8 h-8 rounded-none bg-white/10 flex items-center justify-center text-teal-300 shrink-0 mt-0.5">
                 <CreditCard size={16} />
               </div>
               <div>
@@ -109,7 +109,7 @@ export const Login = () => {
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <div className="w-8 h-8 rounded bg-white/10 flex items-center justify-center text-teal-300 shrink-0 mt-0.5">
+              <div className="w-8 h-8 rounded-none bg-white/10 flex items-center justify-center text-teal-300 shrink-0 mt-0.5">
                 <Lock size={16} />
               </div>
               <div>
@@ -126,29 +126,29 @@ export const Login = () => {
       </div>
 
       {/* Right Form Column */}
-      <div className="lg:col-span-7 xl:col-span-7 flex flex-col justify-center px-6 py-10 sm:px-12 lg:px-16 bg-[#F8F9FA]">
-        <div className="w-full max-w-md mx-auto space-y-7 bg-white p-7 sm:p-9 rounded-md border border-slate-200 shadow-[0_1px_2px_rgba(0,0,0,0.06)]">
+      <div className="lg:col-span-7 xl:col-span-7 flex flex-col justify-center px-6 py-10 sm:px-12 lg:px-16 bg-[#FAFAF8]">
+        <div className="w-full max-w-md mx-auto space-y-7 bg-white p-7 sm:p-9 rounded-none border border-[#D8D6D0]">
           <div className="space-y-2">
             <Link to="/" className="lg:hidden inline-flex items-center gap-2 mb-2">
               <BrandMark size="sm" tone="dark" />
-              <span className="font-display font-bold text-slate-900 text-base tracking-tight">
+              <span className="font-display font-bold text-[#111111] text-base tracking-tight">
                 CampusHub
               </span>
             </Link>
             <span className="text-xs font-semibold uppercase tracking-wider text-teal-700 block">
               Đăng nhập thành viên
             </span>
-            <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900">
+            <h1 className="font-display text-2xl font-bold tracking-tight text-[#111111]">
               Đăng nhập tài khoản
             </h1>
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-[#5C5B57]">
               Nhập thông tin tài khoản sinh viên của bạn để tiếp tục giao dịch.
             </p>
           </div>
 
           <form className="space-y-4" onSubmit={handleSubmit}>
             {error && (
-              <div className="bg-rose-50 text-rose-800 p-3.5 rounded-lg border border-rose-200/80 flex items-start gap-2.5 text-xs sm:text-sm">
+              <div className="bg-rose-50 text-rose-800 p-3.5 rounded-none border border-rose-200/80 flex items-start gap-2.5 text-xs sm:text-sm">
                 <AlertCircle size={16} className="text-rose-600 shrink-0 mt-0.5" />
                 <span className="leading-snug">{error}</span>
               </div>
@@ -166,7 +166,7 @@ export const Login = () => {
                     type="text"
                     required
                     autoComplete="username"
-                    className="block w-full rounded-lg border border-slate-300 pl-10 pr-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-hidden focus:ring-2 focus:ring-slate-900/10 text-sm transition"
+                    className="block w-full rounded-none border border-[#D8D6D0] pl-10 pr-3.5 py-2.5 text-[#111111] placeholder:text-slate-400 focus:border-slate-900 focus:outline-hidden focus:ring-2 focus:ring-slate-900/10 text-sm transition"
                     placeholder="username hoặc email@domain.edu.vn"
                     value={usernameOrEmail}
                     onChange={(e) => setUsernameOrEmail(e.target.value)}
@@ -182,7 +182,7 @@ export const Login = () => {
                   </label>
                   <Link
                     to="/forgot-password"
-                    className="text-xs font-medium text-emerald-700 hover:text-emerald-800 transition"
+                    className="text-xs font-medium text-[#0F6B52] hover:text-emerald-800 transition"
                   >
                     Quên mật khẩu?
                   </Link>
@@ -202,7 +202,7 @@ export const Login = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full flex justify-center items-center gap-2 rounded-lg bg-slate-900 py-2.5 sm:py-3 px-4 text-sm font-semibold text-white hover:bg-slate-800 focus:outline-hidden focus:ring-2 focus:ring-slate-900/20 disabled:opacity-60 transition cursor-pointer mt-2"
+              className="w-full flex justify-center items-center gap-2 rounded-none bg-[#111111] py-2.5 sm:py-3 px-4 text-sm font-semibold text-white hover:bg-[#2A2A2A] focus:outline-hidden focus:ring-2 focus:ring-slate-900/20 disabled:opacity-60 transition cursor-pointer mt-2"
             >
               {loading ? (
                 <>
@@ -220,9 +220,9 @@ export const Login = () => {
 
           <div className="space-y-4">
             <div className="relative flex items-center">
-              <div className="flex-1 border-t border-slate-200" />
+              <div className="flex-1 border-t border-[#D8D6D0]" />
               <span className="px-3 text-xs font-medium text-slate-400">hoặc</span>
-              <div className="flex-1 border-t border-slate-200" />
+              <div className="flex-1 border-t border-[#D8D6D0]" />
             </div>
             <GoogleSignInButton
               mode="signin"
@@ -232,7 +232,7 @@ export const Login = () => {
             />
           </div>
 
-          <div className="pt-4 border-t border-slate-200/80 space-y-2">
+          <div className="pt-4 border-t border-[#D8D6D0] space-y-2">
             <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400 block">
               Điền nhanh tài khoản trải nghiệm
             </span>
@@ -244,7 +244,7 @@ export const Login = () => {
                   setPassword('admin123');
                   setError('');
                 }}
-                className="min-h-[44px] px-3 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition text-center"
+                className="min-h-[44px] px-3 py-2 rounded-none border border-[#D8D6D0] bg-white hover:bg-[#FAFAF8] text-xs font-semibold text-slate-700 transition text-center"
               >
                 Sinh viên (user01)
               </button>
@@ -255,18 +255,18 @@ export const Login = () => {
                   setPassword('StrongAdminP@ssw0rd!');
                   setError('');
                 }}
-                className="min-h-[44px] px-3 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition text-center"
+                className="min-h-[44px] px-3 py-2 rounded-none border border-[#D8D6D0] bg-white hover:bg-[#FAFAF8] text-xs font-semibold text-slate-700 transition text-center"
               >
                 Quản trị viên (admin)
               </button>
             </div>
           </div>
 
-          <div className="pt-5 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-slate-600">
+          <div className="pt-5 border-t border-[#D8D6D0] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-[#5C5B57]">
             <span>Chưa có tài khoản?</span>
             <Link
               to="/register"
-              className="font-semibold text-emerald-700 hover:text-emerald-800 transition"
+              className="font-semibold text-[#0F6B52] hover:text-emerald-800 transition"
             >
               Đăng ký tài khoản mới
             </Link>

@@ -121,34 +121,34 @@ export function OrderMessagePanel({ orderId, isActive }: { orderId: number; isAc
   };
 
   return (
-    <section className="bg-white rounded-lg border border-slate-200 p-4 sm:p-6 shadow-xs space-y-4" aria-labelledby="order-messages-heading">
+    <section className="bg-white rounded-none border border-[#D8D6D0] p-4 sm:p-6 space-y-4" aria-labelledby="order-messages-heading">
       <div className="flex items-start gap-3">
-        <div className="w-10 h-10 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center shrink-0" aria-hidden="true">
+        <div className="w-10 h-10 rounded-none bg-[#F2F1EC] text-slate-700 flex items-center justify-center shrink-0" aria-hidden="true">
           <MessageSquare size={19} />
         </div>
         <div>
-          <h2 id="order-messages-heading" className="text-sm font-bold text-slate-900">Tin nhắn giao dịch</h2>
-          <p className="text-xs text-slate-500 mt-0.5">Chỉ người mua và người bán của đơn hàng có thể xem và nhắn tin.</p>
+          <h2 id="order-messages-heading" className="text-sm font-bold text-[#111111]">Tin nhắn giao dịch</h2>
+          <p className="text-xs text-[#5C5B57] mt-0.5">Chỉ người mua và người bán của đơn hàng có thể xem và nhắn tin.</p>
         </div>
       </div>
 
-      <div className="max-h-96 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-3" aria-live="polite" aria-label="Nội dung tin nhắn giao dịch">
+      <div className="max-h-96 overflow-y-auto rounded-none border border-[#D8D6D0] bg-[#FAFAF8] p-3 space-y-3" aria-live="polite" aria-label="Nội dung tin nhắn giao dịch">
         {canLoadOlder && messages.length > 0 && (
-          <button type="button" onClick={() => olderMessagesMutation.mutate()} disabled={olderMessagesMutation.isPending} className="min-h-11 w-full rounded-lg border border-slate-300 bg-white text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50">
+          <button type="button" onClick={() => olderMessagesMutation.mutate()} disabled={olderMessagesMutation.isPending} className="min-h-11 w-full rounded-none border border-[#D8D6D0] bg-white text-xs font-medium text-slate-700 hover:bg-[#FAFAF8] disabled:opacity-50">
             {olderMessagesMutation.isPending ? 'Đang tải tin nhắn cũ...' : 'Tải tin nhắn cũ hơn'}
           </button>
         )}
         {messagesQuery.isLoading ? (
-          <p className="py-8 text-center text-xs text-slate-500" role="status">Đang tải tin nhắn...</p>
+          <p className="py-8 text-center text-xs text-[#5C5B57]" role="status">Đang tải tin nhắn...</p>
         ) : messagesQuery.isError ? (
           <div className="py-6 text-center space-y-2" role="alert">
             <p className="text-xs text-rose-700">Không thể tải tin nhắn giao dịch.</p>
-            <button type="button" onClick={() => messagesQuery.refetch()} className="min-h-11 px-3 text-xs font-semibold text-slate-800 underline">Thử lại</button>
+            <button type="button" onClick={() => messagesQuery.refetch()} className="min-h-11 px-3 text-xs font-semibold text-[#111111] underline">Thử lại</button>
           </div>
         ) : messages.length === 0 ? (
-          <p className="py-8 text-center text-xs text-slate-500">Chưa có tin nhắn. Trao đổi ngay trong CampusHub để giao dịch an toàn.</p>
+          <p className="py-8 text-center text-xs text-[#5C5B57]">Chưa có tin nhắn. Trao đổi ngay trong CampusHub để giao dịch an toàn.</p>
         ) : messages.map((message) => (
-          <article key={message.id} className={`max-w-[88%] rounded-xl px-3 py-2.5 text-xs ${message.sentByMe ? 'ml-auto bg-slate-900 text-white' : 'bg-white border border-slate-200 text-slate-800'}`}>
+          <article key={message.id} className={`max-w-[88%] rounded-none px-3 py-2.5 text-xs ${message.sentByMe ? 'ml-auto bg-[#111111] text-white' : 'bg-white border border-[#D8D6D0] text-[#111111]'}`}>
             <div className={`font-semibold ${message.sentByMe ? 'text-slate-200' : 'text-slate-700'}`}>{message.sentByMe ? 'Bạn' : 'Người giao dịch'}</div>
             <p className="mt-1 whitespace-pre-wrap break-words">{message.body}</p>
             <time className={`mt-1.5 block text-[10px] ${message.sentByMe ? 'text-slate-300' : 'text-slate-400'}`} dateTime={message.createdAt}>{formatMessageTime(message.createdAt)}</time>
@@ -157,20 +157,20 @@ export function OrderMessagePanel({ orderId, isActive }: { orderId: number; isAc
       </div>
 
       {!isActive ? (
-        <p className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs text-slate-600">Đơn hàng đã kết thúc nên không thể gửi thêm tin nhắn.</p>
+        <p className="rounded-none border border-[#D8D6D0] bg-[#FAFAF8] p-3 text-xs text-[#5C5B57]">Đơn hàng đã kết thúc nên không thể gửi thêm tin nhắn.</p>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-2">
           <label htmlFor={`order-message-${orderId}`} className="sr-only">Nội dung tin nhắn</label>
-          <textarea id={`order-message-${orderId}`} value={body} onChange={(event) => { setBody(event.target.value); setValidationError(null); }} maxLength={1000} rows={3} disabled={sendMessageMutation.isPending} className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-slate-900 focus:ring-2 focus:ring-slate-200 disabled:bg-slate-50" placeholder="Nhập tin nhắn về đơn hàng" aria-describedby={`order-message-help-${orderId} ${validationError || sendMessageMutation.isError ? `order-message-error-${orderId}` : ''}`} />
+          <textarea id={`order-message-${orderId}`} value={body} onChange={(event) => { setBody(event.target.value); setValidationError(null); }} maxLength={1000} rows={3} disabled={sendMessageMutation.isPending} className="w-full rounded-none border border-[#D8D6D0] px-3 py-2.5 text-sm text-[#111111] outline-none focus:border-slate-900 focus:ring-2 focus:ring-slate-200 disabled:bg-[#FAFAF8]" placeholder="Nhập tin nhắn về đơn hàng" aria-describedby={`order-message-help-${orderId} ${validationError || sendMessageMutation.isError ? `order-message-error-${orderId}` : ''}`} />
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <p id={`order-message-help-${orderId}`} className="text-[11px] text-slate-500">Không chia sẻ liên kết, email, số điện thoại, mã định danh hoặc mã PIN. {body.length}/1000</p>
-            <button type="submit" disabled={sendMessageMutation.isPending || !body.trim()} className="min-h-11 shrink-0 inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-4 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-50">
+            <p id={`order-message-help-${orderId}`} className="text-[11px] text-[#5C5B57]">Không chia sẻ liên kết, email, số điện thoại, mã định danh hoặc mã PIN. {body.length}/1000</p>
+            <button type="submit" disabled={sendMessageMutation.isPending || !body.trim()} className="min-h-11 shrink-0 inline-flex items-center justify-center gap-1.5 rounded-none bg-[#111111] px-4 text-xs font-semibold text-white hover:bg-[#2A2A2A] disabled:opacity-50">
               {sendMessageMutation.isPending ? <LoaderCircle size={15} className="animate-spin" aria-hidden="true" /> : <Send size={15} aria-hidden="true" />}
               {sendMessageMutation.isPending ? 'Đang gửi...' : 'Gửi tin nhắn'}
             </button>
           </div>
           {(validationError || sendMessageMutation.isError) && <p id={`order-message-error-${orderId}`} role="alert" className="text-xs text-rose-700">{validationError || 'Không thể gửi tin nhắn. Nội dung của bạn vẫn được giữ lại để thử lại.'}</p>}
-          {sendMessageMutation.isSuccess && <p role="status" className="text-xs text-emerald-700">Đã gửi tin nhắn.</p>}
+          {sendMessageMutation.isSuccess && <p role="status" className="text-xs text-[#0F6B52]">Đã gửi tin nhắn.</p>}
         </form>
       )}
     </section>
