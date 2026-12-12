@@ -13,19 +13,22 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
 }) => {
   const dimensions =
     size === 'sm'
-      ? 'w-8 h-8 rounded-none'
+      ? 'w-8 h-8 rounded-lg'
       : size === 'lg'
-        ? 'w-10 h-10 rounded-none'
-        : 'w-9 h-9 rounded-none';
+        ? 'w-11 h-11 rounded-xl'
+        : 'w-9 h-9 rounded-[10px]';
 
-  const iconSize = size === 'sm' ? 16 : size === 'lg' ? 20 : 18;
+  const iconSize = size === 'sm' ? 20 : size === 'lg' ? 26 : 22;
 
   const surface =
     tone === 'dark'
-      ? 'bg-[#111111] text-white border border-[#111111]'
+      ? 'bg-[#FAF5EB] border border-[#DFD3BE]'
       : tone === 'light'
-        ? 'bg-white text-[#111111] border border-[#111111]'
-        : 'bg-[#0F6B52] text-white border border-[#0A5440]';
+        ? 'bg-[#2C241B] border border-white/15'
+        : 'bg-[#0F6B52] border border-[#0A5440]';
+
+  const cColor = tone === 'dark' ? '#2C241B' : '#FAF5EB';
+  const hDoorColor = tone === 'dark' ? '#0F6B52' : '#6EE7B7';
 
   return (
     <div
@@ -35,30 +38,21 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
       <svg
         width={iconSize}
         height={iconSize}
-        viewBox="0 0 24 24"
+        viewBox="0 0 32 32"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
-        <rect
-          x="3.5"
-          y="4.5"
-          width="17"
-          height="15"
-          stroke="currentColor"
-          strokeWidth="2"
-        />
-        <path d="M9.5 4.5V19.5" stroke="currentColor" strokeWidth="1.75" />
+        {/* Architectural outer "C" */}
         <path
-          d="M14 10.5H16.5"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="square"
+          d="M7 5.5H20V8.5H10.2V23.5H20V26.5H7V5.5Z"
+          fill={cColor}
         />
+        {/* Interlocking "H" + open Smart Locker door with negative-space latch */}
         <path
-          d="M14 13.5H16.5"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="square"
+          fillRule="evenodd"
+          clipRule="evenodd"
+          d="M12.6 10.2H15.4V14.7H18.2V10.2L25 12.5V23.6L18.2 21.3V17.3H15.4V21.3H12.6V10.2ZM21.8 15.6H23V18.5H21.8V15.6Z"
+          fill={hDoorColor}
         />
       </svg>
     </div>
