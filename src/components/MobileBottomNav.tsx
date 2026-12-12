@@ -23,7 +23,7 @@ export const MobileBottomNav = () => {
   return (
     <nav
       aria-label="Thanh điều hướng di động"
-      className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#FAF5EB] border-t border-[#2C241B] px-1 select-none"
+      className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#FAF5EB]/95 backdrop-blur-md border-t border-[#DFD3BE] px-1 select-none"
       style={{ paddingBottom: 'max(0.35rem, env(safe-area-inset-bottom))' }}
     >
       <div className="flex items-stretch justify-around max-w-md mx-auto">
@@ -58,7 +58,7 @@ export const MobileBottomNav = () => {
           className="flex flex-col items-center justify-center flex-1 py-1.5 group"
           aria-label="Đăng bán đồ cũ"
         >
-          <div className="w-9 h-9 rounded-none bg-[#0F6B52] group-hover:bg-[#0A5440] text-white flex items-center justify-center transition-colors">
+          <div className="w-9 h-9 rounded-full bg-[#0F6B52] group-hover:bg-[#0A5440] text-white flex items-center justify-center transition-colors">
             <Plus size={18} strokeWidth={2.5} />
           </div>
           <span className="font-mono text-[10px] font-semibold text-[#2C241B] mt-0.5">Đăng bán</span>

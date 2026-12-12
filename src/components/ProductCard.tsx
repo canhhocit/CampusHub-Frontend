@@ -29,11 +29,11 @@ export const ProductCard = ({ product }: ProductCardProps) => {
   return (
     <Link
       to={`/marketplace/${product.id}`}
-      className="product-card-container group block h-full rounded-none focus-visible:outline-none"
+      className="product-card-container group block h-full rounded-[10px] focus-visible:outline-none"
     >
       <article className="market-card flex h-full flex-col overflow-hidden">
         {/* Media Region */}
-        <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-[#ECE3D0] border-b border-[#D5C7AE]">
+        <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-[#ECE3D0] border-b border-[#DFD3BE]">
           {product.imageUrl ? (
             <img
               src={product.imageUrl}
@@ -49,8 +49,8 @@ export const ProductCard = ({ product }: ProductCardProps) => {
           )}
 
           {(product.listingType === 'BOTH' || product.listingType === 'RENT') && (
-            <div className="absolute top-0 left-0 pointer-events-none">
-              <span className="inline-block rounded-none bg-[#2C241B] px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#FAF5EB]">
+            <div className="absolute top-2 left-2 pointer-events-none">
+              <span className="inline-block rounded-full bg-[#2C241B]/90 backdrop-blur-sm px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#FAF5EB]">
                 {product.listingType === 'RENT' ? 'Cho thuê' : 'Bán & Thuê'}
               </span>
             </div>
@@ -107,9 +107,9 @@ export const ProductCard = ({ product }: ProductCardProps) => {
             </div>
           </div>
 
-          <footer className="flex items-center justify-between gap-2 border-t border-dashed border-[#D5C7AE] pt-2 text-xs text-[#5C4F3E]">
+          <footer className="flex items-center justify-between gap-2 border-t border-dashed border-[#DFD3BE] pt-2 text-xs text-[#5C4F3E]">
             <div className="flex items-center gap-1.5 min-w-0">
-              <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-none bg-[#ECE3D0] border border-[#D5C7AE] font-mono text-[10px] font-bold text-[#2C241B]">
+              <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#ECE3D0] border border-[#DFD3BE] font-mono text-[10px] font-bold text-[#2C241B]">
                 {product.owner?.fullName?.charAt(0) || product.owner?.username?.charAt(0) || 'U'}
               </div>
               <span className="truncate text-[12px] font-medium text-[#2C241B]">

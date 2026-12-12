@@ -109,7 +109,7 @@ export const Navbar = () => {
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-[#FAF5EB]/95 backdrop-blur-sm border-b border-[#2C241B] font-sans">
+    <header className="sticky top-0 z-40 bg-[#FAF5EB]/92 backdrop-blur-md border-b border-[#DFD3BE] font-sans">
       <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16 gap-3 lg:gap-4">
           {/* Left: Brand & Primary Navigation */}
@@ -165,8 +165,8 @@ export const Navbar = () => {
             onSubmit={handleGlobalSearch}
             className="hidden md:flex flex-1 min-w-40 max-w-md items-center"
           >
-            <div className="flex w-full items-center bg-[#F5EFE2] hover:border-[#2C241B] focus-within:bg-[#FAF5EB] focus-within:border-[#2C241B] border border-[#D5C7AE] rounded-none overflow-hidden transition-colors">
-              <div className="pl-3 text-[#7A6A55] shrink-0" aria-hidden="true">
+            <div className="flex w-full items-center bg-[#F5EFE2] hover:border-[#B8A58B] focus-within:bg-[#FAF5EB] focus-within:border-[#2C241B] border border-[#DFD3BE] rounded-full overflow-hidden transition-colors">
+              <div className="pl-3.5 text-[#7A6A55] shrink-0" aria-hidden="true">
                 <Search size={15} />
               </div>
               <input
@@ -189,7 +189,7 @@ export const Navbar = () => {
               )}
               <button
                 type="submit"
-                className="px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider font-semibold text-[#2C241B] hover:text-[#FAF5EB] hover:bg-[#2C241B] border-l border-[#D5C7AE] shrink-0 transition-colors"
+                className="px-4 py-1.5 text-xs font-medium text-[#2C241B] hover:text-[#FAF5EB] hover:bg-[#2C241B] border-l border-[#DFD3BE] shrink-0 transition-colors"
               >
                 Tìm
               </button>
@@ -201,7 +201,7 @@ export const Navbar = () => {
             {isAdmin && (
               <Link
                 to="/admin/dashboard"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-[#2C241B] bg-[#ECE3D0] hover:bg-[#E2D6BE] border border-[#D5C7AE] transition shrink-0 min-h-[36px]"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium text-[#2C241B] bg-[#ECE3D0] hover:bg-[#E2D6BE] border border-[#DFD3BE] transition shrink-0 min-h-[36px]"
               >
                 <LayoutDashboard size={14} />
                 <span>Quản trị</span>
@@ -210,7 +210,7 @@ export const Navbar = () => {
 
             <Link
               to={isAuthenticated ? '/marketplace/new' : '/login'}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-none text-[13px] font-semibold bg-[#0F6B52] hover:bg-[#0A5440] text-white shrink-0 transition-colors min-h-[36px]"
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-[13px] font-semibold bg-[#0F6B52] hover:bg-[#0A5440] text-white shrink-0 transition-all active:scale-[0.98] min-h-[36px]"
             >
               <Plus size={14} strokeWidth={2.5} />
               <span>Đăng bán</span>
@@ -219,16 +219,16 @@ export const Navbar = () => {
             {isAuthenticated && <NotificationBell />}
 
             {isAuthenticated ? (
-              <div className="relative pl-2 ml-0.5 border-l border-[#D5C7AE] shrink-0" ref={userMenuRef}>
+              <div className="relative pl-2 ml-0.5 border-l border-[#DFD3BE] shrink-0" ref={userMenuRef}>
                 <button
                   type="button"
                   onClick={() => setUserMenuOpen((prev) => !prev)}
                   aria-expanded={userMenuOpen}
                   aria-haspopup="true"
                   aria-label="Menu tài khoản cá nhân"
-                  className="flex items-center gap-2 pl-1.5 pr-2 py-1 rounded-none hover:bg-[#ECE3D0] transition min-h-[44px]"
+                  className="flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-full hover:bg-[#ECE3D0]/70 transition min-h-[44px]"
                 >
-                  <div className="w-7 h-7 rounded-none bg-[#2C241B] text-[#FAF5EB] font-mono font-semibold flex items-center justify-center text-xs shrink-0">
+                  <div className="w-7 h-7 rounded-full bg-[#2C241B] text-[#FAF5EB] font-mono font-semibold flex items-center justify-center text-xs shrink-0">
                     {user?.fullName?.charAt(0) || user?.username?.charAt(0).toUpperCase() || 'U'}
                   </div>
                   <span className="text-[13px] font-medium text-[#2C241B] max-w-[110px] truncate text-left">
@@ -242,7 +242,7 @@ export const Navbar = () => {
 
                 {userMenuOpen && (
                   <div
-                    className="absolute right-0 mt-1.5 w-64 bg-[#FAF5EB] rounded-none shadow-dialog border border-[#2C241B] py-1.5 z-50"
+                    className="absolute right-0 mt-2 w-64 bg-[#FAF5EB] rounded-xl shadow-dialog border border-[#DFD3BE] py-1.5 z-50 overflow-hidden"
                     role="menu"
                     aria-orientation="vertical"
                     aria-label="Tùy chọn tài khoản"
@@ -353,7 +353,7 @@ export const Navbar = () => {
                 )}
               </div>
             ) : (
-              <div className="flex items-center gap-1.5 pl-2 border-l border-[#D5C7AE]">
+              <div className="flex items-center gap-2 pl-2 border-l border-[#DFD3BE]">
                 <Link
                   to="/login"
                   className="px-3 py-1.5 text-[13px] font-medium text-[#5C4F3E] hover:text-[#2C241B] min-h-[36px] flex items-center transition"
@@ -362,7 +362,7 @@ export const Navbar = () => {
                 </Link>
                 <Link
                   to="/register"
-                  className="px-3.5 py-1.5 text-[13px] font-semibold text-[#FAF5EB] bg-[#2C241B] hover:bg-[#423629] rounded-none min-h-[36px] flex items-center transition"
+                  className="px-4 py-1.5 text-[13px] font-semibold text-[#FAF5EB] bg-[#2C241B] hover:bg-[#423629] rounded-full min-h-[36px] flex items-center transition"
                 >
                   Đăng ký
                 </Link>

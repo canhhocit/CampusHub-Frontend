@@ -4,8 +4,8 @@ import { Lock, ShieldCheck, CreditCard } from 'lucide-react';
 
 export const Footer = () => {
   return (
-    <footer className="bg-[#FAF5EB] border-t border-[#2C241B] text-[#5C4F3E] font-sans mt-auto">
-      <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <footer className="bg-[#FAF5EB] border-t border-[#DFD3BE] text-[#5C4F3E] font-sans mt-auto">
+      <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8">
           {/* Brand */}
           <div className="lg:col-span-5 space-y-3.5">
@@ -20,17 +20,17 @@ export const Footer = () => {
               Chợ sinh viên &amp; cho thuê đồ dùng học tập. Mọi giao dịch đều được bảo vệ ký quỹ qua PayOS và nhận đồ chủ động 24/7 tại hệ thống Smart Locker.
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 pt-1 font-mono text-[11px] uppercase tracking-wider text-[#2C241B]">
+            <div className="flex flex-wrap items-center gap-4 pt-1 text-xs font-medium text-[#2C241B]">
               <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck size={13} className="text-[#0F6B52]" />
+                <ShieldCheck size={14} className="text-[#0F6B52]" />
                 Ký quỹ 0% phí
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Lock size={13} className="text-[#0F6B52]" />
+                <Lock size={14} className="text-[#0F6B52]" />
                 Smart Locker 24/7
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <CreditCard size={13} className="text-[#0F6B52]" />
+                <CreditCard size={14} className="text-[#0F6B52]" />
                 VietQR PayOS
               </span>
             </div>
@@ -38,8 +38,8 @@ export const Footer = () => {
 
           {/* Marketplace Links */}
           <div className="lg:col-span-2 space-y-2.5">
-            <h4 className="font-mono text-[11px] font-semibold text-[#2C241B] uppercase tracking-[0.08em]">
-              // 01 Giao dịch
+            <h4 className="text-xs font-semibold text-[#2C241B]">
+              Giao dịch
             </h4>
             <ul className="space-y-2 text-[13px]">
               <li>
@@ -72,8 +72,8 @@ export const Footer = () => {
 
           {/* Guide Links */}
           <div className="lg:col-span-2 space-y-2.5">
-            <h4 className="font-mono text-[11px] font-semibold text-[#2C241B] uppercase tracking-[0.08em]">
-              // 02 Hướng dẫn
+            <h4 className="text-xs font-semibold text-[#2C241B]">
+              Hướng dẫn
             </h4>
             <ul className="space-y-2 text-[13px]">
               <li>
@@ -101,14 +101,14 @@ export const Footer = () => {
 
           {/* Support */}
           <div className="lg:col-span-3 space-y-2.5">
-            <h4 className="font-mono text-[11px] font-semibold text-[#2C241B] uppercase tracking-[0.08em]">
-              // 03 Bảo vệ người mua
+            <h4 className="text-xs font-semibold text-[#2C241B]">
+              Bảo vệ người mua
             </h4>
-            <div className="p-3.5 rounded-none bg-[#F5EFE2] border border-[#D5C7AE] space-y-2 text-xs text-[#514537]">
+            <div className="p-4 rounded-xl bg-[#F5EFE2] border border-[#DFD3BE] space-y-2 text-xs text-[#514537]">
               <p className="leading-relaxed">
                 Tiền được giữ an toàn cho đến khi người mua mở tủ nhận đúng hàng.
               </p>
-              <p className="text-[11px] font-mono text-[#2C241B] pt-1.5 border-t border-dashed border-[#D5C7AE]">
+              <p className="text-[11px] font-mono text-[#2C241B] pt-2 border-t border-dashed border-[#DFD3BE]">
                 support@campushub.vn
               </p>
             </div>
@@ -116,10 +116,10 @@ export const Footer = () => {
         </div>
       </div>
 
-      <div className="border-t border-[#D5C7AE] bg-[#F5EFE2] py-3.5">
-        <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] text-[#5C4F3E]">
-          <span>CAMPUSHUB — SỔ CÁI GIAO DỊCH &amp; SMART LOCKER</span>
-          <span>© 2026 CAMPUSHUB</span>
+      <div className="border-t border-[#DFD3BE] bg-[#F5EFE2] py-4">
+        <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#5C4F3E]">
+          <span>CampusHub — Chợ sinh viên &amp; Smart Locker</span>
+          <span className="font-mono text-[11px]">© 2026 CampusHub</span>
         </div>
       </div>
     </footer>
