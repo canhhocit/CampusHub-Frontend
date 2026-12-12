@@ -2,7 +2,12 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import { axiosInstance } from '../../api/axios';
-import type { KioskLockerInfo, KioskCompartmentInfo, KioskActionResponse } from '../../types/kiosk';
+import type {
+  KioskLockerInfo,
+  KioskCompartmentInfo,
+  KioskActionResponse,
+  KioskSessionStatusResponse,
+} from '../../types/kiosk';
 import { BrandMark } from '../../components/common/BrandMark';
 import {
   Unlock,
@@ -69,7 +74,7 @@ export const LockerKiosk = () => {
     }
   }, [lockers, selectedLockerId]);
 
-  // Fetch compartments for selected locker
+  // Fetch compartments for selected locker (auto-refresh every 5s to reflect hardware actions)
   const { data: compartments = [], refetch: refetchCompartments } = useQuery<KioskCompartmentInfo[]>({
     queryKey: ['kiosk-compartments', selectedLockerId],
     queryFn: () =>
@@ -79,6 +84,7 @@ export const LockerKiosk = () => {
         return [];
       }),
     enabled: !!selectedLockerId,
+    refetchInterval: 5000,
   });
 
   const handleReset = () => {
@@ -102,6 +108,53 @@ export const LockerKiosk = () => {
     }
     return () => clearTimeout(timer);
   }, [activeMode, countdown]);
+
+  // Poll session status while DOOR_OPEN so Webapp auto-completes when ESP32 hardware confirms
+  useEffect(() => {
+    if (activeMode !== 'DOOR_OPEN' || !selectedLockerId || !openSession?.sessionToken) {
+      return;
+    }
+
+    const interval = setInterval(async () => {
+      try {
+        const res = await axiosInstance.get<KioskSessionStatusResponse>(
+          `/api/v1/kiosk/lockers/${selectedLockerId}/sessions/${openSession.sessionToken}/status`
+        );
+        const data = res.data;
+        if (data.state === 'COMPLETED') {
+          setActionResult({
+            success: true,
+            actionType: data.actionType || openSession.actionType,
+            lockerId: data.lockerId,
+            lockerCode: openSession.lockerCode,
+            lockerName: openSession.lockerName,
+            compartmentId: data.compartmentId ?? openSession.compartmentId,
+            compartmentCode: data.compartmentCode ?? openSession.compartmentCode,
+            orderNumber: data.orderNumber ?? openSession.orderNumber,
+            orderStatus: data.orderStatus ?? openSession.orderStatus,
+            productTitle: data.productTitle ?? openSession.productTitle,
+            doorState: 'CLOSED',
+            sensorItemDetected: data.sensorItemDetected,
+            message: data.message || 'Phần cứng đã xác nhận đóng cửa và hoàn tất giao dịch.',
+            timestamp: data.timestamp,
+          });
+          setOpenSession(null);
+          setActiveMode('SUCCESS');
+          setCountdown(20);
+          setErrorMessage('');
+          refetchCompartments();
+        } else if (data.state === 'CANCELLED' || data.state === 'EXPIRED') {
+          handleReset();
+          setErrorMessage(data.message || 'Phiên mở tủ đã được hủy hoặc hết hạn từ thiết bị.');
+          refetchCompartments();
+        }
+      } catch {
+        // Ignore transient polling errors
+      }
+    }, 2000);
+
+    return () => clearInterval(interval);
+  }, [activeMode, selectedLockerId, openSession, refetchCompartments]);
 
   // Phase 1: Pickup Session (Unlock Latch by 6-digit PIN)
   const openPickupMutation = useMutation({

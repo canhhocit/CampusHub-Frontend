@@ -30,3 +30,18 @@ export interface KioskActionResponse {
   message: string;
   timestamp?: string;
 }
+
+export interface KioskSessionStatusResponse {
+  sessionToken: string;
+  state: 'ACTIVE' | 'COMPLETED' | 'CANCELLED' | 'EXPIRED';
+  actionType?: 'BUYER_PICKUP' | 'RETURN_PICKUP' | 'SELLER_DEPOSIT' | 'RETURN_DEPOSIT';
+  lockerId: number;
+  compartmentId?: number;
+  compartmentCode?: string;
+  orderNumber?: string;
+  orderStatus?: string;
+  productTitle?: string;
+  sensorItemDetected?: boolean;
+  message?: string;
+  timestamp?: string;
+}
