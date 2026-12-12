@@ -23,7 +23,7 @@ export const MobileBottomNav = () => {
   return (
     <nav
       aria-label="Thanh điều hướng di động"
-      className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-[#111111] px-1 select-none"
+      className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#FAF5EB] border-t border-[#2C241B] px-1 select-none"
       style={{ paddingBottom: 'max(0.35rem, env(safe-area-inset-bottom))' }}
     >
       <div className="flex items-stretch justify-around max-w-md mx-auto">
@@ -32,8 +32,8 @@ export const MobileBottomNav = () => {
           aria-current={isMarketplace ? 'page' : undefined}
           className={`flex flex-col items-center justify-center flex-1 py-2 border-t-2 transition-colors ${
             isMarketplace
-              ? 'border-[#111111] text-[#111111] font-semibold'
-              : 'border-transparent text-[#5C5B57] hover:text-[#111111]'
+              ? 'border-[#2C241B] text-[#2C241B] font-semibold'
+              : 'border-transparent text-[#5C4F3E] hover:text-[#2C241B]'
           }`}
         >
           <ShoppingBag size={19} strokeWidth={isMarketplace ? 2.2 : 1.75} />
@@ -45,8 +45,8 @@ export const MobileBottomNav = () => {
           aria-current={isBuying ? 'page' : undefined}
           className={`flex flex-col items-center justify-center flex-1 py-2 border-t-2 transition-colors ${
             isBuying
-              ? 'border-[#111111] text-[#111111] font-semibold'
-              : 'border-transparent text-[#5C5B57] hover:text-[#111111]'
+              ? 'border-[#2C241B] text-[#2C241B] font-semibold'
+              : 'border-transparent text-[#5C4F3E] hover:text-[#2C241B]'
           }`}
         >
           <Inbox size={19} strokeWidth={isBuying ? 2.2 : 1.75} />
@@ -61,7 +61,7 @@ export const MobileBottomNav = () => {
           <div className="w-9 h-9 rounded-none bg-[#0F6B52] group-hover:bg-[#0A5440] text-white flex items-center justify-center transition-colors">
             <Plus size={18} strokeWidth={2.5} />
           </div>
-          <span className="font-mono text-[10px] font-semibold text-[#111111] mt-0.5">Đăng bán</span>
+          <span className="font-mono text-[10px] font-semibold text-[#2C241B] mt-0.5">Đăng bán</span>
         </Link>
 
         <Link
@@ -69,8 +69,8 @@ export const MobileBottomNav = () => {
           aria-current={isWallet ? 'page' : undefined}
           className={`flex flex-col items-center justify-center flex-1 py-2 border-t-2 transition-colors ${
             isWallet
-              ? 'border-[#111111] text-[#111111] font-semibold'
-              : 'border-transparent text-[#5C5B57] hover:text-[#111111]'
+              ? 'border-[#2C241B] text-[#2C241B] font-semibold'
+              : 'border-transparent text-[#5C4F3E] hover:text-[#2C241B]'
           }`}
         >
           <Wallet size={19} strokeWidth={isWallet ? 2.2 : 1.75} />
@@ -82,8 +82,8 @@ export const MobileBottomNav = () => {
           aria-current={isAccount ? 'page' : undefined}
           className={`relative flex flex-col items-center justify-center flex-1 py-2 border-t-2 transition-colors ${
             isAccount
-              ? 'border-[#111111] text-[#111111] font-semibold'
-              : 'border-transparent text-[#5C5B57] hover:text-[#111111]'
+              ? 'border-[#2C241B] text-[#2C241B] font-semibold'
+              : 'border-transparent text-[#5C4F3E] hover:text-[#2C241B]'
           }`}
         >
           <div className="relative">

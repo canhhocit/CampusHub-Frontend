@@ -190,21 +190,21 @@ export const WalletPage = () => {
 
         {/* 1. Header & Balance Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {/* Card 1: Available Balance */}
-          <div className="bg-white rounded-none border border-[#D8D6D0] p-5 shadow-[var(--shadow-card)] space-y-3 flex flex-col justify-between">
+          {/* Card 1: Available Balance (Neoclassical Dark Ledger Panel) */}
+          <div className="ledger-glass-panel rounded-none p-5 space-y-3 flex flex-col justify-between">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#5C5B57] uppercase tracking-wider">
-                Số dư khả dụng
+              <span className="font-mono text-[11px] font-semibold text-[#D4D4D4] uppercase tracking-wider">
+                // Số dư khả dụng
               </span>
-              <div className="w-8 h-8 rounded-none bg-emerald-50 text-[#0F6B52] flex items-center justify-center border border-emerald-200">
+              <div className="w-8 h-8 rounded-none bg-[#0F6B52]/30 text-[#6EE7B7] flex items-center justify-center border border-[#0F6B52]/60">
                 <Wallet size={16} />
               </div>
             </div>
             <div>
-              <div className="font-mono text-2xl sm:text-3xl font-bold text-[#0F6B52] tracking-tight tabular-nums">
+              <div className="font-mono text-2xl sm:text-3xl font-bold text-[#FAF5EB] tracking-tight tabular-nums">
                 {isWalletLoading ? '...' : formatVND(wallet?.balance || 0)}
               </div>
-              <span className="text-[11px] text-[#5C5B57] mt-1 block">
+              <span className="text-[11px] text-[#C9C9C9] mt-1 block">
                 Tiền bán hàng &amp; cọc đã hoàn tất
               </span>
             </div>
@@ -214,7 +214,7 @@ export const WalletPage = () => {
                 setWithdrawModalOpen(true);
               }}
               disabled={!wallet || wallet.balance < 50000 || bankAccounts.length === 0}
-              className="w-full py-2 bg-[#0F6B52] hover:bg-[#0A5440] disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-semibold rounded-none transition flex items-center justify-center gap-1.5"
+              className="w-full py-2.5 bg-[#0F6B52] hover:bg-[#117A5E] disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-semibold rounded-none transition flex items-center justify-center gap-1.5 min-h-[40px]"
             >
               <ArrowDownLeft size={14} />
               <span>Rút tiền về ngân hàng</span>
@@ -222,33 +222,33 @@ export const WalletPage = () => {
           </div>
 
           {/* Card 2: Frozen Balance */}
-          <div className="bg-white rounded-none border border-[#D8D6D0] p-5 shadow-[var(--shadow-card)] space-y-3 flex flex-col justify-between">
+          <div className="bg-[#FAF5EB] rounded-none border border-[#D5C7AE] p-5 shadow-[var(--shadow-card)] space-y-3 flex flex-col justify-between">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#5C5B57] uppercase tracking-wider">
+              <span className="font-mono text-[11px] font-semibold text-[#5C4F3E] uppercase tracking-wider">
                 Đang xử lý rút
               </span>
-              <div className="w-8 h-8 rounded-none bg-[#F2F1EC] text-[#5C5B57] flex items-center justify-center border border-[#D8D6D0]">
+              <div className="w-8 h-8 rounded-none bg-[#ECE3D0] text-[#5C4F3E] flex items-center justify-center border border-[#D5C7AE]">
                 <Clock size={16} />
               </div>
             </div>
             <div>
-              <div className="font-mono text-2xl sm:text-3xl font-bold text-[#111111] tracking-tight tabular-nums">
+              <div className="font-mono text-2xl sm:text-3xl font-bold text-[#2C241B] tracking-tight tabular-nums">
                 {isWalletLoading ? '...' : formatVND(wallet?.frozenBalance || 0)}
               </div>
-              <span className="text-[11px] text-[#5C5B57] mt-1 block">
+              <span className="text-[11px] text-[#5C4F3E] mt-1 block">
                 Yêu cầu rút đang chờ đối soát duyệt chi
               </span>
             </div>
-            <div className="text-[11px] text-[#5C5B57] bg-[#FAFAF8] p-2.5 rounded-none border border-[#D8D6D0] flex items-center gap-1.5">
+            <div className="text-[11px] text-[#514537] bg-[#F5EFE2] p-2.5 rounded-none border border-[#D5C7AE] flex items-center gap-1.5">
               <ShieldCheck size={13} className="text-[#0F6B52] shrink-0" />
               <span>Tự động hoàn lại nếu lệnh rút bị hủy</span>
             </div>
           </div>
 
           {/* Card 3: Bank Accounts Widget */}
-          <div className="bg-white rounded-none border border-[#D8D6D0] p-5 shadow-[var(--shadow-card)] space-y-3 flex flex-col justify-between">
+          <div className="bg-[#FAF5EB] rounded-none border border-[#D5C7AE] p-5 shadow-[var(--shadow-card)] space-y-3 flex flex-col justify-between">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#5C5B57] uppercase tracking-wider">
+              <span className="font-mono text-[11px] font-semibold text-[#5C4F3E] uppercase tracking-wider">
                 Tài khoản ngân hàng
               </span>
               <button
@@ -310,10 +310,10 @@ export const WalletPage = () => {
           </div>
         </div>
 
-        {/* 2. Main Tabbed History (Oreka Clean Style) */}
-        <div className="bg-white rounded-none border border-[#D8D6D0] overflow-hidden">
+        {/* 2. Main Tabbed History (Ledger Style) */}
+        <div className="bg-[#FAF5EB] rounded-none border border-[#D5C7AE] overflow-hidden">
           {/* Tabs Navigation */}
-          <div className="flex border-b border-[#D8D6D0] px-5 pt-3 gap-6 text-xs sm:text-sm font-semibold">
+          <div className="flex border-b border-[#D5C7AE] px-5 pt-3 gap-6 text-xs sm:text-sm font-semibold">
             <button
               onClick={() => setActiveTab('transactions')}
               className={`pb-3 transition relative flex items-center gap-2 ${

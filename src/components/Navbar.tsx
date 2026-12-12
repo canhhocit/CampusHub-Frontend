@@ -109,7 +109,7 @@ export const Navbar = () => {
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-white border-b border-[#111111] font-sans">
+    <header className="sticky top-0 z-40 bg-[#FAF5EB]/95 backdrop-blur-sm border-b border-[#2C241B] font-sans">
       <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16 gap-3 lg:gap-4">
           {/* Left: Brand & Primary Navigation */}
@@ -119,7 +119,7 @@ export const Navbar = () => {
               className="flex items-center gap-2.5 shrink-0"
             >
               <BrandMark size="md" tone="dark" />
-              <span className="font-display font-bold text-[#111111] text-[17px] tracking-tight uppercase">
+              <span className="font-display font-bold text-[#2C241B] text-[17px] tracking-tight uppercase">
                 CampusHub
               </span>
             </Link>
@@ -141,8 +141,8 @@ export const Navbar = () => {
                     aria-current={isActive ? 'page' : undefined}
                     className={`relative inline-flex items-center gap-1.5 px-2.5 py-2 text-[13px] transition-colors border-b-2 ${
                       isActive
-                        ? 'border-[#111111] text-[#111111] font-semibold'
-                        : 'border-transparent text-[#5C5B57] hover:text-[#111111] font-medium'
+                        ? 'border-[#2C241B] text-[#2C241B] font-semibold'
+                        : 'border-transparent text-[#5C4F3E] hover:text-[#2C241B] font-medium'
                     }`}
                   >
                     <span>{link.label}</span>
@@ -165,8 +165,8 @@ export const Navbar = () => {
             onSubmit={handleGlobalSearch}
             className="hidden md:flex flex-1 min-w-40 max-w-md items-center"
           >
-            <div className="flex w-full items-center bg-[#FAFAF8] hover:border-[#111111] focus-within:bg-white focus-within:border-[#111111] border border-[#D8D6D0] rounded-none overflow-hidden transition-colors">
-              <div className="pl-3 text-[#8E8C86] shrink-0" aria-hidden="true">
+            <div className="flex w-full items-center bg-[#F5EFE2] hover:border-[#2C241B] focus-within:bg-[#FAF5EB] focus-within:border-[#2C241B] border border-[#D5C7AE] rounded-none overflow-hidden transition-colors">
+              <div className="pl-3 text-[#7A6A55] shrink-0" aria-hidden="true">
                 <Search size={15} />
               </div>
               <input
@@ -175,13 +175,13 @@ export const Navbar = () => {
                 onChange={(e) => setNavSearch(e.target.value)}
                 placeholder="Tìm giáo trình, máy tính, đồ ký túc xá..."
                 aria-label="Tìm kiếm sản phẩm"
-                className="w-full px-2.5 py-1.5 text-[13px] bg-transparent border-none text-[#111111] focus:outline-none placeholder:text-[#8E8C86] min-w-0"
+                className="w-full px-2.5 py-1.5 text-[13px] bg-transparent border-none text-[#2C241B] focus:outline-none placeholder:text-[#7A6A55] min-w-0"
               />
               {navSearch && (
                 <button
                   type="button"
                   onClick={() => setNavSearch('')}
-                  className="p-1.5 text-[#8E8C86] hover:text-[#111111]"
+                  className="p-1.5 text-[#7A6A55] hover:text-[#2C241B]"
                   aria-label="Xóa từ khóa tìm kiếm"
                 >
                   <X size={13} />
@@ -189,7 +189,7 @@ export const Navbar = () => {
               )}
               <button
                 type="submit"
-                className="px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider font-semibold text-[#111111] hover:text-white hover:bg-[#111111] border-l border-[#D8D6D0] shrink-0 transition-colors"
+                className="px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider font-semibold text-[#2C241B] hover:text-[#FAF5EB] hover:bg-[#2C241B] border-l border-[#D5C7AE] shrink-0 transition-colors"
               >
                 Tìm
               </button>
@@ -201,7 +201,7 @@ export const Navbar = () => {
             {isAdmin && (
               <Link
                 to="/admin/dashboard"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-[#111111] bg-[#F2F1EC] hover:bg-[#E8E6E0] border border-[#D8D6D0] transition shrink-0 min-h-[36px]"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-[#2C241B] bg-[#ECE3D0] hover:bg-[#E2D6BE] border border-[#D5C7AE] transition shrink-0 min-h-[36px]"
               >
                 <LayoutDashboard size={14} />
                 <span>Quản trị</span>
@@ -219,39 +219,39 @@ export const Navbar = () => {
             {isAuthenticated && <NotificationBell />}
 
             {isAuthenticated ? (
-              <div className="relative pl-2 ml-0.5 border-l border-[#D8D6D0] shrink-0" ref={userMenuRef}>
+              <div className="relative pl-2 ml-0.5 border-l border-[#D5C7AE] shrink-0" ref={userMenuRef}>
                 <button
                   type="button"
                   onClick={() => setUserMenuOpen((prev) => !prev)}
                   aria-expanded={userMenuOpen}
                   aria-haspopup="true"
                   aria-label="Menu tài khoản cá nhân"
-                  className="flex items-center gap-2 pl-1.5 pr-2 py-1 rounded-none hover:bg-[#F2F1EC] transition min-h-[44px]"
+                  className="flex items-center gap-2 pl-1.5 pr-2 py-1 rounded-none hover:bg-[#ECE3D0] transition min-h-[44px]"
                 >
-                  <div className="w-7 h-7 rounded-none bg-[#111111] text-white font-mono font-semibold flex items-center justify-center text-xs shrink-0">
+                  <div className="w-7 h-7 rounded-none bg-[#2C241B] text-[#FAF5EB] font-mono font-semibold flex items-center justify-center text-xs shrink-0">
                     {user?.fullName?.charAt(0) || user?.username?.charAt(0).toUpperCase() || 'U'}
                   </div>
-                  <span className="text-[13px] font-medium text-[#111111] max-w-[110px] truncate text-left">
+                  <span className="text-[13px] font-medium text-[#2C241B] max-w-[110px] truncate text-left">
                     {user?.fullName || user?.username}
                   </span>
                   <ChevronDown
                     size={14}
-                    className={`text-[#5C5B57] transition-transform duration-150 ${userMenuOpen ? 'rotate-180 text-[#111111]' : ''}`}
+                    className={`text-[#5C4F3E] transition-transform duration-150 ${userMenuOpen ? 'rotate-180 text-[#2C241B]' : ''}`}
                   />
                 </button>
 
                 {userMenuOpen && (
                   <div
-                    className="absolute right-0 mt-1.5 w-64 bg-white rounded-none shadow-dialog border border-[#111111] py-1.5 z-50"
+                    className="absolute right-0 mt-1.5 w-64 bg-[#FAF5EB] rounded-none shadow-dialog border border-[#2C241B] py-1.5 z-50"
                     role="menu"
                     aria-orientation="vertical"
                     aria-label="Tùy chọn tài khoản"
                   >
-                    <div className="px-3.5 py-2.5 border-b border-[#D8D6D0] bg-[#FAFAF8]">
-                      <p className="text-[13px] font-semibold text-[#111111] truncate">
+                    <div className="px-3.5 py-2.5 border-b border-[#D5C7AE] bg-[#F5EFE2]">
+                      <p className="text-[13px] font-semibold text-[#2C241B] truncate">
                         {user?.fullName || user?.username}
                       </p>
-                      <p className="text-xs font-mono text-[#5C5B57] truncate mt-0.5">
+                      <p className="text-xs font-mono text-[#5C4F3E] truncate mt-0.5">
                         {user?.email}
                       </p>
                       {user?.identityVerified ? (
@@ -335,7 +335,7 @@ export const Navbar = () => {
                       </Link>
                     </div>
 
-                    <div className="border-t border-[#D8D6D0] pt-1">
+                    <div className="border-t border-[#D5C7AE] pt-1">
                       <button
                         type="button"
                         onClick={() => {
@@ -353,16 +353,16 @@ export const Navbar = () => {
                 )}
               </div>
             ) : (
-              <div className="flex items-center gap-1.5 pl-2 border-l border-[#D8D6D0]">
+              <div className="flex items-center gap-1.5 pl-2 border-l border-[#D5C7AE]">
                 <Link
                   to="/login"
-                  className="px-3 py-1.5 text-[13px] font-medium text-[#5C5B57] hover:text-[#111111] min-h-[36px] flex items-center transition"
+                  className="px-3 py-1.5 text-[13px] font-medium text-[#5C4F3E] hover:text-[#2C241B] min-h-[36px] flex items-center transition"
                 >
                   Đăng nhập
                 </Link>
                 <Link
                   to="/register"
-                  className="px-3.5 py-1.5 text-[13px] font-semibold text-white bg-[#111111] hover:bg-[#2A2A2A] rounded-none min-h-[36px] flex items-center transition"
+                  className="px-3.5 py-1.5 text-[13px] font-semibold text-[#FAF5EB] bg-[#2C241B] hover:bg-[#423629] rounded-none min-h-[36px] flex items-center transition"
                 >
                   Đăng ký
                 </Link>
@@ -383,7 +383,7 @@ export const Navbar = () => {
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="p-2 text-[#111111] hover:bg-[#F2F1EC] rounded-none shrink-0 min-h-[44px] min-w-[44px] flex items-center justify-center transition"
+              className="p-2 text-[#2C241B] hover:bg-[#ECE3D0] rounded-none shrink-0 min-h-[44px] min-w-[44px] flex items-center justify-center transition"
               aria-label={mobileMenuOpen ? 'Đóng menu điều hướng' : 'Mở menu điều hướng'}
               aria-expanded={mobileMenuOpen}
             >
@@ -403,19 +403,19 @@ export const Navbar = () => {
           />
 
           <aside
-            className="relative w-full max-w-xs sm:max-w-sm bg-white h-dvh shadow-dialog flex flex-col z-10 overflow-y-auto overscroll-contain border-l border-[#111111]"
+            className="relative w-full max-w-xs sm:max-w-sm bg-[#FAF5EB] h-dvh shadow-dialog flex flex-col z-10 overflow-y-auto overscroll-contain border-l border-[#2C241B]"
             role="dialog"
             aria-modal="true"
             aria-label="Menu điều hướng di động"
           >
-            <div className="flex items-center justify-between px-4 py-3 border-b border-[#111111] shrink-0">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-[#2C241B] shrink-0">
               <div className="flex items-center gap-2.5">
                 <BrandMark size="sm" tone="dark" />
                 <div>
-                  <span className="font-display font-bold text-[#111111] text-sm tracking-tight leading-none block uppercase">
+                  <span className="font-display font-bold text-[#2C241B] text-sm tracking-tight leading-none block uppercase">
                     CampusHub
                   </span>
-                  <span className="font-mono text-[10px] text-[#5C5B57] uppercase tracking-wider">
+                  <span className="font-mono text-[10px] text-[#5C4F3E] uppercase tracking-wider">
                     Chợ sinh viên &amp; Smart Locker
                   </span>
                 </div>
@@ -423,7 +423,7 @@ export const Navbar = () => {
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
-                className="p-2 text-[#5C5B57] hover:text-[#111111] hover:bg-[#F2F1EC] rounded-none min-h-[44px] min-w-[44px] flex items-center justify-center transition"
+                className="p-2 text-[#5C4F3E] hover:text-[#2C241B] hover:bg-[#ECE3D0] rounded-none min-h-[44px] min-w-[44px] flex items-center justify-center transition"
                 aria-label="Đóng menu"
               >
                 <X size={20} />
@@ -432,8 +432,8 @@ export const Navbar = () => {
 
             <div className="p-4 space-y-4 flex-1 overflow-y-auto scrollable-region">
               <form onSubmit={handleGlobalSearch} className="flex items-center">
-                <div className="flex w-full items-center bg-[#FAFAF8] border border-[#D8D6D0] focus-within:bg-white focus-within:border-[#111111] rounded-none overflow-hidden transition">
-                  <div className="pl-3 text-[#8E8C86] shrink-0" aria-hidden="true">
+                <div className="flex w-full items-center bg-[#F5EFE2] border border-[#D5C7AE] focus-within:bg-[#FAF5EB] focus-within:border-[#2C241B] rounded-none overflow-hidden transition">
+                  <div className="pl-3 text-[#7A6A55] shrink-0" aria-hidden="true">
                     <Search size={15} />
                   </div>
                   <input
@@ -441,11 +441,11 @@ export const Navbar = () => {
                     value={navSearch}
                     onChange={(e) => setNavSearch(e.target.value)}
                     placeholder="Tìm sản phẩm, giáo trình..."
-                    className="w-full px-2.5 py-2 text-xs bg-transparent border-none focus:outline-none placeholder:text-[#8E8C86] min-w-0"
+                    className="w-full px-2.5 py-2 text-xs bg-transparent border-none text-[#2C241B] focus:outline-none placeholder:text-[#7A6A55] min-w-0"
                   />
                   <button
                     type="submit"
-                    className="px-3.5 py-2 bg-[#111111] hover:bg-[#2A2A2A] text-white text-xs font-semibold shrink-0 transition min-h-[44px]"
+                    className="px-3.5 py-2 bg-[#2C241B] hover:bg-[#423629] text-[#FAF5EB] text-xs font-semibold shrink-0 transition min-h-[44px]"
                   >
                     Tìm
                   </button>

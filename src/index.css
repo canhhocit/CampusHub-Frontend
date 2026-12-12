@@ -1,14 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #111111;
-  --color-primary-hover: #2A2A2A;
-  --color-primary-foreground: #FFFFFF;
-  --color-background: #FAFAF8;
-  --color-surface: #FFFFFF;
-  --color-surface-muted: #F2F1EC;
-  --color-border: #D8D6D0;
-  --color-border-strong: #111111;
+  --color-primary: #2C241B;
+  --color-primary-hover: #423629;
+  --color-primary-foreground: #FAF5EB;
+  --color-background: #F5EFE2;
+  --color-surface: #FAF5EB;
+  --color-surface-muted: #ECE3D0;
+  --color-paper: #EFE2C8;
+  --color-sheet: #F9EED7;
+  --color-border: #D5C7AE;
+  --color-border-strong: #2C241B;
+  --color-ink-muted: #5C4F3E;
 
   --color-accent-50: #ECF6F2;
   --color-accent-100: #D2EBE2;
@@ -41,14 +44,15 @@
 
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-serif: 'Newsreader', Georgia, Cambria, 'Times New Roman', serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
   --radius-control: 0px;
   --radius-surface: 0px;
 
   --shadow-card: none;
-  --shadow-card-hover: 2px 2px 0px #111111;
-  --shadow-dialog: 4px 4px 0px #111111;
+  --shadow-card-hover: 2px 2px 0px #2C241B;
+  --shadow-dialog: 4px 4px 0px #2C241B;
 }
 
 :root {
@@ -64,6 +68,33 @@
 
 .font-display {
   font-family: var(--font-display);
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+}
+
+/* Neoclassical Ledger surfaces & rules (restrained for marketplace readability) */
+.ledger-sheet {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.ledger-paper-surface {
+  background-color: var(--color-paper);
+  background-image: radial-gradient(rgba(44, 36, 27, 0.04) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+.ledger-glass-panel {
+  background-color: rgba(34, 28, 22, 0.94);
+  color: #FAF5EB;
+  border: 1px solid rgba(250, 245, 235, 0.16);
+  backdrop-filter: blur(10px);
+}
+
+.ledger-rule-dashed {
+  border-top: 1px dashed var(--color-border);
 }
 
 .no-scrollbar::-webkit-scrollbar,
@@ -144,16 +175,16 @@
 }
 
 .market-card {
-  background-color: #FFFFFF;
-  border: 1px solid #D8D6D0;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 0px;
   box-shadow: none;
   transition: border-color 140ms ease-out, box-shadow 140ms ease-out, transform 140ms ease-out;
 }
 
 .market-card:hover {
-  border-color: #111111;
-  box-shadow: 2px 2px 0px #111111;
+  border-color: var(--color-primary);
+  box-shadow: 2px 2px 0px var(--color-primary);
 }
 
 .swiss-label {
@@ -161,14 +192,14 @@
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #5C5B57;
+  color: var(--color-ink-muted);
 }
 
 .auth-mesh {
-  background-color: #111111;
+  background-color: #221C16;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(250, 245, 235, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(250, 245, 235, 0.05) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 
@@ -215,8 +246,8 @@ button:disabled {
 }
 
 ::selection {
-  color: #FFFFFF;
-  background: #111111;
+  color: #FAF5EB;
+  background: #2C241B;
 }
 
 :focus-visible {

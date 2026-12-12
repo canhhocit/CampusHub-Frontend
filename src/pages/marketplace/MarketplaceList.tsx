@@ -216,8 +216,8 @@ export const MarketplaceList = () => {
 
   return (
     <div className="min-h-screen bg-background font-sans text-primary">
-      {/* Swiss Architectural Catalog Masthead */}
-      <section className="border-b border-[#111111] bg-white">
+      {/* Neoclassical Ledger Catalog Masthead */}
+      <section className="border-b border-[#2C241B] bg-[#FAF5EB]">
         <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-0 space-y-5">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
             <div className="lg:col-span-7 space-y-2">
@@ -225,25 +225,25 @@ export const MarketplaceList = () => {
                 <span className="inline-flex items-center gap-1.5 text-[#0F6B52] font-semibold">
                   <ShieldCheck size={13} /> Ký quỹ PayOS 0đ
                 </span>
-                <span className="text-[#D8D6D0]" aria-hidden="true">/</span>
+                <span className="text-[#D5C7AE]" aria-hidden="true">/</span>
                 <Link
                   to="/smart-locker"
-                  className="inline-flex items-center gap-1.5 text-[#5C5B57] hover:text-[#111111] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-[#5C4F3E] hover:text-[#2C241B] transition-colors"
                 >
                   <Lock size={12} /> {lockers.length > 0 ? `${lockers.length} điểm Smart Locker` : 'Smart Locker 24/7'}
                 </Link>
               </div>
-              <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#111111] uppercase">
+              <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#2C241B] uppercase">
                 Chợ sinh viên CampusHub
               </h1>
-              <p className="text-xs sm:text-sm text-[#5C5B57] max-w-2xl">
+              <p className="font-serif-editorial italic text-sm sm:text-[15px] text-[#514537] max-w-2xl">
                 Mua bán &amp; cho thuê đồ dùng học tập trong khuôn viên trường — kiểm tra hàng tại tủ trước khi giải ngân.
               </p>
             </div>
 
             {/* Listing Type Segmented Control */}
             <div className="lg:col-span-5 flex lg:justify-end">
-              <div className="inline-flex max-w-full flex-wrap items-center rounded-none border border-[#111111] bg-[#FAFAF8]">
+              <div className="inline-flex max-w-full flex-wrap items-center rounded-none border border-[#2C241B] bg-[#F5EFE2]">
                 {[
                   { value: '', label: 'Tất cả' },
                   { value: 'SALE', label: 'Mua đứt' },
@@ -255,11 +255,11 @@ export const MarketplaceList = () => {
                     type="button"
                     onClick={() => handleListingTypeSelect(opt.value)}
                     className={`rounded-none px-3.5 py-2 font-mono text-[11px] uppercase tracking-wider font-semibold transition-colors ${
-                      idx > 0 ? 'border-l border-[#D8D6D0]' : ''
+                      idx > 0 ? 'border-l border-[#D5C7AE]' : ''
                     } ${
                       listingType === opt.value
-                        ? 'bg-[#111111] text-white'
-                        : 'text-[#5C5B57] hover:text-[#111111] hover:bg-white'
+                        ? 'bg-[#2C241B] text-[#FAF5EB]'
+                        : 'text-[#5C4F3E] hover:text-[#2C241B] hover:bg-[#FAF5EB]'
                     }`}
                   >
                     {opt.label}
@@ -271,21 +271,21 @@ export const MarketplaceList = () => {
 
           {/* Mobile Search Bar */}
           <form onSubmit={handleSearchSubmit} className="md:hidden">
-            <div className="relative flex items-center overflow-hidden rounded-none border border-[#111111] bg-[#FAFAF8] focus-within:bg-white">
-              <Search size={15} className="ml-3 text-[#8E8C86] shrink-0" aria-hidden="true" />
+            <div className="relative flex items-center overflow-hidden rounded-none border border-[#2C241B] bg-[#F5EFE2] focus-within:bg-[#FAF5EB]">
+              <Search size={15} className="ml-3 text-[#7A6A55] shrink-0" aria-hidden="true" />
               <input
                 type="search"
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder="Tìm giáo trình, máy tính Casio, đồ KTX..."
                 aria-label="Tìm kiếm sản phẩm"
-                className="w-full min-w-0 bg-transparent px-2.5 py-2 text-sm text-[#111111] placeholder:text-[#8E8C86] focus:outline-none"
+                className="w-full min-w-0 bg-transparent px-2.5 py-2 text-sm text-[#2C241B] placeholder:text-[#7A6A55] focus:outline-none"
               />
               {searchInput && (
                 <button
                   type="button"
                   onClick={handleClearSearch}
-                  className="p-2 text-[#8E8C86] hover:text-[#111111]"
+                  className="p-2 text-[#7A6A55] hover:text-[#2C241B]"
                   aria-label="Xóa từ khóa"
                 >
                   <X size={15} />
@@ -293,7 +293,7 @@ export const MarketplaceList = () => {
               )}
               <button
                 type="submit"
-                className="min-h-11 shrink-0 bg-[#111111] px-4 font-mono text-xs uppercase tracking-wider font-semibold text-white transition-colors hover:bg-[#2A2A2A]"
+                className="min-h-11 shrink-0 bg-[#2C241B] px-4 font-mono text-xs uppercase tracking-wider font-semibold text-[#FAF5EB] transition-colors hover:bg-[#423629]"
               >
                 Tìm
               </button>
@@ -302,17 +302,17 @@ export const MarketplaceList = () => {
 
           {/* Horizontal Category Index Tabs */}
           {categories && categories.length > 0 && (
-            <div className="h-scroller items-center gap-0 border-t border-[#D8D6D0] no-scrollbar -mb-px">
+            <div className="h-scroller items-center gap-0 border-t border-[#D5C7AE] no-scrollbar -mb-px">
               <button
                 type="button"
                 onClick={() => handleCategorySelect('')}
                 className={`px-3.5 py-3 text-[13px] border-b-2 shrink-0 transition-colors ${
                   !categoryId
-                    ? 'border-[#111111] text-[#111111] font-semibold bg-[#FAFAF8]'
-                    : 'border-transparent text-[#5C5B57] hover:text-[#111111] hover:border-[#D8D6D0] font-medium'
+                    ? 'border-[#2C241B] text-[#2C241B] font-semibold bg-[#F5EFE2]'
+                    : 'border-transparent text-[#5C4F3E] hover:text-[#2C241B] hover:border-[#D5C7AE] font-medium'
                 }`}
               >
-                <span className="font-mono text-[10px] text-[#8E8C86] mr-1.5">00</span>
+                <span className="font-mono text-[10px] text-[#7A6A55] mr-1.5">00</span>
                 Tất cả danh mục
               </button>
               {categories.map((cat, idx) => {
@@ -325,8 +325,8 @@ export const MarketplaceList = () => {
                     onClick={() => handleCategorySelect(cat.id.toString())}
                     className={`px-3.5 py-3 text-[13px] border-b-2 shrink-0 transition-colors ${
                       isSelected
-                        ? 'border-[#111111] text-[#111111] font-semibold bg-[#FAFAF8]'
-                        : 'border-transparent text-[#5C5B57] hover:text-[#111111] hover:border-[#D8D6D0] font-medium'
+                        ? 'border-[#2C241B] text-[#2C241B] font-semibold bg-[#F5EFE2]'
+                        : 'border-transparent text-[#5C4F3E] hover:text-[#2C241B] hover:border-[#D5C7AE] font-medium'
                     }`}
                   >
                     <span className="font-mono text-[10px] text-[#8E8C86] mr-1.5">{num}</span>

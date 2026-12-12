@@ -33,7 +33,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
     >
       <article className="market-card flex h-full flex-col overflow-hidden">
         {/* Media Region */}
-        <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-[#F2F1EC] border-b border-[#D8D6D0]">
+        <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-[#ECE3D0] border-b border-[#D5C7AE]">
           {product.imageUrl ? (
             <img
               src={product.imageUrl}
@@ -42,7 +42,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
               loading="lazy"
             />
           ) : (
-            <div className="flex flex-col items-center justify-center gap-1 p-4 text-center text-[#8E8C86]">
+            <div className="flex flex-col items-center justify-center gap-1 p-4 text-center text-[#7A6A55]">
               <ImageOff size={20} aria-hidden="true" />
               <span className="font-mono text-[10px] uppercase tracking-wider">Chưa có ảnh</span>
             </div>
@@ -50,22 +50,22 @@ export const ProductCard = ({ product }: ProductCardProps) => {
 
           {(product.listingType === 'BOTH' || product.listingType === 'RENT') && (
             <div className="absolute top-0 left-0 pointer-events-none">
-              <span className="inline-block rounded-none bg-[#111111] px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-white">
+              <span className="inline-block rounded-none bg-[#2C241B] px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#FAF5EB]">
                 {product.listingType === 'RENT' ? 'Cho thuê' : 'Bán & Thuê'}
               </span>
             </div>
           )}
 
           {product.status === 'SOLD' && (
-            <div className="absolute inset-0 flex items-center justify-center bg-[#111111]/65">
-              <span className="rounded-none border border-white bg-[#111111] px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-white">
+            <div className="absolute inset-0 flex items-center justify-center bg-[#2C241B]/65">
+              <span className="rounded-none border border-[#FAF5EB] bg-[#2C241B] px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-[#FAF5EB]">
                 Đã bán
               </span>
             </div>
           )}
           {product.status === 'HIDDEN' && (
-            <div className="absolute inset-0 flex items-center justify-center bg-[#111111]/55">
-              <span className="rounded-none border border-white bg-[#111111] px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-white">
+            <div className="absolute inset-0 flex items-center justify-center bg-[#2C241B]/55">
+              <span className="rounded-none border border-[#FAF5EB] bg-[#2C241B] px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-[#FAF5EB]">
                 Tạm ẩn
               </span>
             </div>
@@ -76,11 +76,11 @@ export const ProductCard = ({ product }: ProductCardProps) => {
         <div className="flex flex-1 flex-col justify-between gap-2.5 p-3">
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
-              <span className="font-mono text-[15px] font-bold tabular-nums tracking-tight text-[#111111]">
+              <span className="font-mono text-[15px] font-bold tabular-nums tracking-tight text-[#2C241B]">
                 {primaryPrice == null ? 'Chưa cập nhật giá thuê' : formatPrice(primaryPrice)}
               </span>
               {isRentOnly && product.rentPricePerDay != null && (
-                <span className="font-mono text-[11px] text-[#5C5B57]">/ngày</span>
+                <span className="font-mono text-[11px] text-[#5C4F3E]">/ngày</span>
               )}
               {product.listingType === 'BOTH' && product.rentPricePerDay != null && (
                 <span className="font-mono text-[11px] font-medium tabular-nums text-[#0F6B52]">
@@ -89,17 +89,17 @@ export const ProductCard = ({ product }: ProductCardProps) => {
               )}
             </div>
 
-            <h3 className="line-clamp-2 text-[13px] font-semibold leading-snug text-[#111111] transition-colors group-hover:text-[#0F6B52] sm:text-sm">
+            <h3 className="line-clamp-2 text-[13px] font-semibold leading-snug text-[#2C241B] transition-colors group-hover:text-[#0F6B52] sm:text-sm">
               {product.title}
             </h3>
 
-            <div className="flex items-center gap-1.5 truncate pt-0.5 text-xs text-[#5C5B57]">
-              <MapPin size={12} className="text-[#8E8C86] shrink-0" aria-hidden="true" />
+            <div className="flex items-center gap-1.5 truncate pt-0.5 text-xs text-[#5C4F3E]">
+              <MapPin size={12} className="text-[#7A6A55] shrink-0" aria-hidden="true" />
               <span className="truncate">{product.locker?.name || 'Smart Locker KTX'}</span>
               {product.category?.name && (
                 <>
-                  <span className="text-[#D8D6D0]" aria-hidden="true">/</span>
-                  <span className="max-w-[120px] truncate text-[#5C5B57]">
+                  <span className="text-[#D5C7AE]" aria-hidden="true">/</span>
+                  <span className="max-w-[120px] truncate text-[#5C4F3E]">
                     {getCategoryLabel(product.category)}
                   </span>
                 </>
@@ -107,12 +107,12 @@ export const ProductCard = ({ product }: ProductCardProps) => {
             </div>
           </div>
 
-          <footer className="flex items-center justify-between gap-2 border-t border-[#E8E6E0] pt-2 text-xs text-[#5C5B57]">
+          <footer className="flex items-center justify-between gap-2 border-t border-dashed border-[#D5C7AE] pt-2 text-xs text-[#5C4F3E]">
             <div className="flex items-center gap-1.5 min-w-0">
-              <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-none bg-[#F2F1EC] border border-[#D8D6D0] font-mono text-[10px] font-bold text-[#111111]">
+              <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-none bg-[#ECE3D0] border border-[#D5C7AE] font-mono text-[10px] font-bold text-[#2C241B]">
                 {product.owner?.fullName?.charAt(0) || product.owner?.username?.charAt(0) || 'U'}
               </div>
-              <span className="truncate text-[12px] font-medium text-[#111111]">
+              <span className="truncate text-[12px] font-medium text-[#2C241B]">
                 {product.owner?.fullName || product.owner?.username || 'Sinh viên'}
               </span>
               {product.owner?.identityVerified && (
