@@ -113,7 +113,7 @@ export const AboutGuide = () => {
               <div className="pt-2 flex flex-wrap items-center gap-3">
                 <Link
                   to="/marketplace"
-                  className="px-6 py-3 bg-[#2C241B] hover:bg-[#423629] text-[#FAF5EB] rounded-full text-sm font-semibold transition-all active:scale-[0.98] inline-flex items-center gap-2 min-h-[44px]"
+                  className="px-6 h-11 bg-[#2C241B] hover:bg-[#423629] text-[#FAF5EB] rounded-full text-sm font-semibold transition-all active:scale-[0.98] inline-flex items-center justify-center gap-2"
                 >
                   <ShoppingBag size={16} />
                   <span>Khám phá Chợ sinh viên</span>
@@ -121,7 +121,7 @@ export const AboutGuide = () => {
                 </Link>
                 <Link
                   to="/marketplace/new"
-                  className="px-6 py-3 bg-[#FAF5EB] hover:bg-[#ECE3D0] border border-[#DFD3BE] text-[#2C241B] rounded-full text-sm font-semibold transition-all active:scale-[0.98] inline-flex items-center gap-2 min-h-[44px]"
+                  className="px-6 h-11 bg-[#FAF5EB] hover:bg-[#ECE3D0] border border-[#DFD3BE] text-[#2C241B] rounded-full text-sm font-semibold transition-all active:scale-[0.98] inline-flex items-center justify-center gap-2"
                 >
                   <Send size={15} />
                   <span>Đăng tin ngay</span>
@@ -248,7 +248,7 @@ export const AboutGuide = () => {
             <button
               type="button"
               onClick={() => setActiveRoleTab('buyer')}
-              className={`px-4 py-2 rounded-full transition min-h-[38px] ${
+              className={`px-4 h-10 rounded-full inline-flex items-center justify-center transition ${
                 activeRoleTab === 'buyer'
                   ? 'bg-[#2C241B] text-[#FAF5EB]'
                   : 'text-[#5C4F3E] hover:text-[#2C241B]'
@@ -259,7 +259,7 @@ export const AboutGuide = () => {
             <button
               type="button"
               onClick={() => setActiveRoleTab('seller')}
-              className={`px-4 py-2 rounded-full transition min-h-[38px] ${
+              className={`px-4 h-10 rounded-full inline-flex items-center justify-center transition ${
                 activeRoleTab === 'seller'
                   ? 'bg-[#2C241B] text-[#FAF5EB]'
                   : 'text-[#5C4F3E] hover:text-[#2C241B]'
@@ -299,7 +299,7 @@ export const AboutGuide = () => {
             </div>
             <Link
               to="/smart-locker"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0F6B52] hover:bg-[#117A5E] text-white text-xs font-semibold transition self-start md:self-auto min-h-[42px]"
+              className="inline-flex items-center justify-center gap-2 px-5 h-10 rounded-full bg-[#0F6B52] hover:bg-[#117A5E] text-white text-xs font-semibold transition self-start md:self-auto"
             >
               <span>Xem mô phỏng tủ 3D</span>
               <ArrowRight size={14} />
@@ -387,13 +387,13 @@ export const AboutGuide = () => {
           <div className="flex flex-wrap gap-3 shrink-0">
             <Link
               to="/marketplace"
-              className="px-6 py-3 bg-[#0F6B52] hover:bg-[#0A5440] text-white rounded-full text-sm font-semibold transition min-h-[44px] inline-flex items-center"
+              className="px-6 h-11 bg-[#0F6B52] hover:bg-[#0A5440] text-white rounded-full text-sm font-semibold transition inline-flex items-center justify-center"
             >
               Xem Chợ sinh viên
             </Link>
             <Link
               to="/marketplace/new"
-              className="px-6 py-3 bg-[#FAF5EB] hover:bg-[#ECE3D0] text-[#2C241B] border border-[#DFD3BE] rounded-full text-sm font-semibold transition min-h-[44px] inline-flex items-center"
+              className="px-6 h-11 bg-[#FAF5EB] hover:bg-[#ECE3D0] text-[#2C241B] border border-[#DFD3BE] rounded-full text-sm font-semibold transition inline-flex items-center justify-center"
             >
               Đăng tin đầu tiên
             </Link>

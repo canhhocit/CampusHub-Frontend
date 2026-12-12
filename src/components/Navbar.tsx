@@ -201,7 +201,7 @@ export const Navbar = () => {
             {isAdmin && (
               <Link
                 to="/admin/dashboard"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium text-[#2C241B] bg-[#ECE3D0] hover:bg-[#E2D6BE] border border-[#DFD3BE] transition shrink-0 min-h-[36px]"
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 h-10 rounded-full text-xs font-medium text-[#2C241B] bg-[#ECE3D0] hover:bg-[#E2D6BE] border border-[#DFD3BE] transition shrink-0"
               >
                 <LayoutDashboard size={14} />
                 <span>Quản trị</span>
@@ -210,7 +210,7 @@ export const Navbar = () => {
 
             <Link
               to={isAuthenticated ? '/marketplace/new' : '/login'}
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-[13px] font-semibold bg-[#0F6B52] hover:bg-[#0A5440] text-white shrink-0 transition-all active:scale-[0.98] min-h-[36px]"
+              className="inline-flex items-center justify-center gap-1.5 px-4 h-10 rounded-full text-[13px] font-semibold bg-[#0F6B52] hover:bg-[#0A5440] text-white shrink-0 transition-all active:scale-[0.98]"
             >
               <Plus size={14} strokeWidth={2.5} />
               <span>Đăng bán</span>
@@ -226,7 +226,7 @@ export const Navbar = () => {
                   aria-expanded={userMenuOpen}
                   aria-haspopup="true"
                   aria-label="Menu tài khoản cá nhân"
-                  className="flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-full hover:bg-[#ECE3D0]/70 transition min-h-[44px]"
+                  className="inline-flex items-center gap-2 pl-1.5 pr-3 h-10 rounded-full hover:bg-[#ECE3D0]/70 transition"
                 >
                   <div className="w-7 h-7 rounded-full bg-[#2C241B] text-[#FAF5EB] font-mono font-semibold flex items-center justify-center text-xs shrink-0">
                     {user?.fullName?.charAt(0) || user?.username?.charAt(0).toUpperCase() || 'U'}
@@ -356,13 +356,13 @@ export const Navbar = () => {
               <div className="flex items-center gap-2 pl-2 border-l border-[#DFD3BE]">
                 <Link
                   to="/login"
-                  className="px-3 py-1.5 text-[13px] font-medium text-[#5C4F3E] hover:text-[#2C241B] min-h-[36px] flex items-center transition"
+                  className="px-3.5 h-10 text-[13px] font-medium text-[#5C4F3E] hover:text-[#2C241B] rounded-full inline-flex items-center justify-center transition"
                 >
                   Đăng nhập
                 </Link>
                 <Link
                   to="/register"
-                  className="px-4 py-1.5 text-[13px] font-semibold text-[#FAF5EB] bg-[#2C241B] hover:bg-[#423629] rounded-full min-h-[36px] flex items-center transition"
+                  className="px-4 h-10 text-[13px] font-semibold text-[#FAF5EB] bg-[#2C241B] hover:bg-[#423629] rounded-full inline-flex items-center justify-center transition"
                 >
                   Đăng ký
                 </Link>
@@ -371,11 +371,11 @@ export const Navbar = () => {
           </div>
 
           {/* Mobile & Tablet Hamburger Cluster */}
-          <div className="lg:hidden flex items-center gap-1.5 sm:gap-2">
+          <div className="lg:hidden flex items-center gap-2">
             {isAuthenticated && <NotificationBell />}
             <Link
               to={isAuthenticated ? '/marketplace/new' : '/login'}
-              className="px-3 py-2 bg-[#0F6B52] hover:bg-[#0A5440] text-white rounded-none text-xs font-semibold flex items-center gap-1 shrink-0 min-h-[40px] transition"
+              className="px-3.5 h-11 bg-[#0F6B52] hover:bg-[#0A5440] text-white rounded-full text-xs font-semibold inline-flex items-center justify-center gap-1.5 shrink-0 transition"
             >
               <Plus size={14} />
               <span className="hidden sm:inline">Đăng bán</span>
@@ -383,7 +383,7 @@ export const Navbar = () => {
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="p-2 text-[#2C241B] hover:bg-[#ECE3D0] rounded-none shrink-0 min-h-[44px] min-w-[44px] flex items-center justify-center transition"
+              className="text-[#2C241B] hover:bg-[#ECE3D0] rounded-full shrink-0 h-11 w-11 inline-flex items-center justify-center transition"
               aria-label={mobileMenuOpen ? 'Đóng menu điều hướng' : 'Mở menu điều hướng'}
               aria-expanded={mobileMenuOpen}
             >
@@ -432,8 +432,8 @@ export const Navbar = () => {
 
             <div className="p-4 space-y-4 flex-1 overflow-y-auto scrollable-region">
               <form onSubmit={handleGlobalSearch} className="flex items-center">
-                <div className="flex w-full items-center bg-[#F5EFE2] border border-[#D5C7AE] focus-within:bg-[#FAF5EB] focus-within:border-[#2C241B] rounded-none overflow-hidden transition">
-                  <div className="pl-3 text-[#7A6A55] shrink-0" aria-hidden="true">
+                <div className="flex w-full items-center bg-[#F5EFE2] border border-[#DFD3BE] focus-within:bg-[#FAF5EB] focus-within:border-[#2C241B] rounded-full overflow-hidden transition">
+                  <div className="pl-3.5 text-[#7A6A55] shrink-0" aria-hidden="true">
                     <Search size={15} />
                   </div>
                   <input
@@ -445,7 +445,7 @@ export const Navbar = () => {
                   />
                   <button
                     type="submit"
-                    className="px-3.5 py-2 bg-[#2C241B] hover:bg-[#423629] text-[#FAF5EB] text-xs font-semibold shrink-0 transition min-h-[44px]"
+                    className="px-4 h-11 bg-[#2C241B] hover:bg-[#423629] text-[#FAF5EB] text-xs font-semibold shrink-0 transition inline-flex items-center justify-center"
                   >
                     Tìm
                   </button>
@@ -469,10 +469,10 @@ export const Navbar = () => {
                       to={link.to}
                       aria-current={isActive ? 'page' : undefined}
                       onClick={() => setMobileMenuOpen(false)}
-                      className={`flex items-center justify-between px-3 py-2.5 rounded-none text-sm font-medium transition min-h-[44px] ${
+                      className={`flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium transition min-h-[44px] ${
                         isActive
-                          ? 'bg-[#F2F1EC] text-[#111111] font-semibold border-l-2 border-[#0F6B52]'
-                          : 'text-[#111111] hover:bg-[#FAFAF8]'
+                          ? 'bg-[#ECE3D0] text-[#2C241B] font-semibold'
+                          : 'text-[#2C241B] hover:bg-[#F5EFE2]'
                       }`}
                     >
                       <div className="flex items-center gap-3">
@@ -505,7 +505,7 @@ export const Navbar = () => {
                 <Link
                   to={isAuthenticated ? '/marketplace/new' : '/login'}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center gap-3 px-3 py-2.5 rounded-none text-sm font-semibold text-white bg-[#0F6B52] hover:bg-[#0A5440] transition min-h-[44px] mt-2"
+                  className="flex items-center justify-center gap-2 px-4 h-11 rounded-full text-sm font-semibold text-white bg-[#0F6B52] hover:bg-[#0A5440] transition mt-2"
                 >
                   <Plus size={17} />
                   <span>Đăng tin bán sản phẩm</span>
@@ -515,7 +515,7 @@ export const Navbar = () => {
                   <Link
                     to="/admin/dashboard"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center gap-3 px-3 py-2.5 rounded-none text-sm font-semibold text-white bg-[#111111] hover:bg-[#2A2A2A] transition min-h-[44px] mt-2"
+                    className="flex items-center justify-center gap-2 px-4 h-11 rounded-full text-sm font-semibold text-[#FAF5EB] bg-[#2C241B] hover:bg-[#423629] transition mt-2"
                   >
                     <LayoutDashboard size={17} />
                     <span>Cổng Quản trị Admin</span>
@@ -577,14 +577,14 @@ export const Navbar = () => {
                   <Link
                     to="/login"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="py-2.5 text-center text-xs font-semibold text-[#111111] border border-[#D8D6D0] rounded-none hover:bg-[#F2F1EC] min-h-[44px] flex items-center justify-center transition"
+                    className="h-11 text-center text-xs font-semibold text-[#2C241B] border border-[#DFD3BE] rounded-full hover:bg-[#ECE3D0] inline-flex items-center justify-center transition"
                   >
                     Đăng nhập
                   </Link>
                   <Link
                     to="/register"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="py-2.5 text-center text-xs font-semibold text-white bg-[#111111] hover:bg-[#2A2A2A] rounded-none min-h-[44px] flex items-center justify-center transition"
+                    className="h-11 text-center text-xs font-semibold text-[#FAF5EB] bg-[#2C241B] hover:bg-[#423629] rounded-full inline-flex items-center justify-center transition"
                   >
                     Đăng ký
                   </Link>
