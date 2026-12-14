@@ -1,10 +1,10 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { axiosInstance } from '../../api/axios';
 import { getMediaUrl } from '../../api/cloudinary';
 import { useAuth } from '../../contexts/AuthContext';
-import type { OrderDetail as OrderDetailType, OrderStatus, PaymentResponse } from '../../types/order';
+import type { OrderDetail as OrderDetailType, OrderStatus, PaymentResponse, OfflineOtpResponse } from '../../types/order';
 import {
   Lock,
   KeyRound,
@@ -67,6 +67,10 @@ export const OrderDetail = () => {
   const [pickupCodeInput, setPickupCodeInput] = useState('');
   const [pickupErrorMessage, setPickupErrorMessage] = useState('');
   const [isCopied, setIsCopied] = useState(false);
+  const [offlineOtp, setOfflineOtp] = useState<OfflineOtpResponse | null>(null);
+  const [offlineOtpError, setOfflineOtpError] = useState<string | null>(null);
+  const [offlineCountdown, setOfflineCountdown] = useState<number>(0);
+  const [offlineOtpCopied, setOfflineOtpCopied] = useState(false);
 
   // Payment states
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<'PAYOS' | 'MOCK'>('PAYOS');
@@ -90,6 +94,27 @@ export const OrderDetail = () => {
 
   const [isCheckingPayment, setIsCheckingPayment] = useState(false);
   const [paymentNotice, setPaymentNotice] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (offlineCountdown <= 0) return;
+    const timer = setInterval(() => {
+      setOfflineCountdown((prev) => (prev > 0 ? prev - 1 : 0));
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [offlineCountdown]);
+
+  const offlineOtpMutation = useMutation({
+    mutationFn: () => axiosInstance.post<OfflineOtpResponse>(`/api/v1/orders/${id}/offline-otp`).then((res) => res.data),
+    onSuccess: (data) => {
+      setOfflineOtp(data);
+      setOfflineCountdown(data.ttlSeconds);
+      setOfflineOtpError(null);
+      setOfflineOtpCopied(false);
+    },
+    onError: (err: any) => {
+      setOfflineOtpError(err.response?.data?.message || 'Không thể tạo mã Offline OTP cho đơn hàng này.');
+    },
+  });
 
   // Accessible Modal & Confirm Dialog states
   const [confirmCancelOpen, setConfirmCancelOpen] = useState(false);
@@ -871,6 +896,83 @@ export const OrderDetail = () => {
                       <Lock size={18} />
                     </div>
                   </div>
+
+                  {(order.depositWeightKg != null || order.pickupWeightKg != null || order.returnWeightKg != null) && (
+                    <div className="p-3.5 bg-[#FAFAF8] border border-[#D8D6D0] text-xs space-y-1">
+                      <span className="text-[11px] font-semibold text-[#5C5B57] uppercase tracking-wider block">
+                        Trọng lượng cảm biến HX711
+                      </span>
+                      <div className="flex flex-wrap gap-3 font-mono text-[#111111]">
+                        {order.depositWeightKg != null && <span>Gửi: {order.depositWeightKg.toFixed(2)} kg</span>}
+                        {order.pickupWeightKg != null && <span>Nhận: {order.pickupWeightKg.toFixed(2)} kg</span>}
+                        {order.returnWeightKg != null && <span>Trả: {order.returnWeightKg.toFixed(2)} kg</span>}
+                      </div>
+                    </div>
+                  )}
+
+                  {order.weightAnomalyFlagged && (
+                    <div className="p-3.5 bg-red-50 border border-red-300 text-red-800 text-xs flex items-start gap-2">
+                      <AlertTriangle size={16} className="shrink-0 mt-0.5 text-red-600" />
+                      <div>
+                        <div className="font-bold">Cảnh báo bất thường trọng lượng</div>
+                        <div>{order.weightAnomalyReason || 'Trọng lượng đo được lệch so với lúc gửi đồ.'}</div>
+                      </div>
+                    </div>
+                  )}
+
+                  {['AWAITING_DEPOSIT', 'READY_FOR_PICKUP', 'AWAITING_RETURN_DEPOSIT', 'READY_FOR_RETURN_PICKUP'].includes(order.status) && (
+                    <div className="p-4 bg-slate-900 text-white border border-slate-700 space-y-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <div>
+                          <div className="text-xs font-bold uppercase tracking-wider text-amber-300">
+                            Mã mở tủ Offline (khi tủ mất mạng)
+                          </div>
+                          <div className="text-[11px] text-slate-300">
+                            Dùng trên bàn phím trạm tủ (phím [#]) nếu tủ không có Wi-Fi.
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => offlineOtpMutation.mutate()}
+                          disabled={offlineOtpMutation.isPending}
+                          className="px-3 py-1.5 bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold shrink-0 disabled:opacity-50"
+                        >
+                          {offlineOtpMutation.isPending ? 'Đang tạo...' : 'Lấy mã Offline OTP'}
+                        </button>
+                      </div>
+
+                      {offlineOtpError && (
+                        <div className="text-xs text-red-300 bg-red-950/60 border border-red-500/40 p-2">
+                          {offlineOtpError}
+                        </div>
+                      )}
+
+                      {offlineOtp && (
+                        <div className="bg-slate-950 border border-amber-400/50 p-3 text-center space-y-2">
+                          <div className="flex items-center justify-center gap-3">
+                            <span className="text-2xl font-mono font-extrabold tracking-widest text-amber-300 select-all">
+                              {offlineOtp.code}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                navigator.clipboard.writeText(offlineOtp.code);
+                                setOfflineOtpCopied(true);
+                              }}
+                              className="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs inline-flex items-center gap-1"
+                            >
+                              {offlineOtpCopied ? <Check size={12} /> : <Copy size={12} />}
+                              {offlineOtpCopied ? 'Đã chép' : 'Chép'}
+                            </button>
+                          </div>
+                          <div className="text-[11px] text-slate-300">
+                            Ngăn <strong>{offlineOtp.compartmentCode}</strong> • Còn hiệu lực:{' '}
+                            <strong className="text-amber-300">{offlineCountdown}s</strong>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
               ) : (
                 <div className="p-8 text-center bg-[#FAFAF8] rounded-none text-slate-400 text-xs">

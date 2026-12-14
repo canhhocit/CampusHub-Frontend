@@ -76,6 +76,19 @@ export interface OrderDetail extends Order {
   rentalStartDate?: string | null;
   rentalEndDate?: string | null;
   returnLockerLocation?: string | null;
+  depositWeightKg?: number | null;
+  pickupWeightKg?: number | null;
+  returnWeightKg?: number | null;
+  weightAnomalyFlagged?: boolean;
+  weightAnomalyReason?: string | null;
+}
+
+export interface OfflineOtpResponse {
+  code: string;
+  compartmentCode: string;
+  actionType: string;
+  expiresAt: string;
+  ttlSeconds: number;
 }
 
 export interface OrderCreatePayload {

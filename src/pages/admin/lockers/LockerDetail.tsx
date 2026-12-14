@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { axiosInstance } from '../../../api/axios';
-import type { LockerDetail as LockerDetailType, CompartmentStatus } from '../../../types/locker';
-import { ArrowLeft, Plus, ShieldCheck, Box, MapPin, Edit3 } from 'lucide-react';
+import type { LockerDetail as LockerDetailType, CompartmentStatus, DeviceSecretRotateResponse } from '../../../types/locker';
+import { ArrowLeft, Plus, ShieldCheck, Box, MapPin, Edit3, Wifi, WifiOff, KeyRound, Copy, Check } from 'lucide-react';
 import { ConfirmDialog } from '../../../components/common/ConfirmDialog';
 import { LockerIncidentSection } from '../../../components/admin/lockers/LockerIncidentSection';
 
@@ -12,6 +12,8 @@ export const LockerDetail = () => {
     const queryClient = useQueryClient();
     const [newCompartmentCode, setNewCompartmentCode] = useState('');
     const [addError, setAddError] = useState<string | null>(null);
+    const [rotatedSecret, setRotatedSecret] = useState<DeviceSecretRotateResponse | null>(null);
+    const [secretCopied, setSecretCopied] = useState(false);
 
     // Accessible Notice Dialog state
     const [actionNotice, setActionNotice] = useState<{
@@ -56,6 +58,23 @@ export const LockerDetail = () => {
                 isOpen: true,
                 title: 'Thao tác bị từ chối',
                 message: err.response?.data?.message || 'Thao tác bị từ chối do quy tắc an toàn hệ thống.',
+                variant: 'danger',
+            });
+        }
+    });
+
+    const rotateSecretMutation = useMutation({
+        mutationFn: () => axiosInstance.post<DeviceSecretRotateResponse>(`/api/v1/lockers/${id}/device-secret/rotate`).then(res => res.data),
+        onSuccess: (data) => {
+            setRotatedSecret(data);
+            setSecretCopied(false);
+            queryClient.invalidateQueries({ queryKey: ['locker', id] });
+        },
+        onError: (err: any) => {
+            setActionNotice({
+                isOpen: true,
+                title: 'Không thể xoay khóa thiết bị',
+                message: err.response?.data?.message || 'Đã xảy ra lỗi khi tạo device secret.',
                 variant: 'danger',
             });
         }
@@ -121,11 +140,26 @@ export const LockerDetail = () => {
                             <div className="flex items-center gap-3">
                                 <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">{locker.code}</h1>
                                 {renderLockerStatusBadge(locker.status)}
+                                {locker.mqttOnline ? (
+                                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-full">
+                                        <Wifi size={12} /> MQTT Online
+                                    </span>
+                                ) : (
+                                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 text-xs font-medium bg-slate-100 text-slate-500 border border-slate-200 rounded-full">
+                                        <WifiOff size={12} /> MQTT Offline
+                                    </span>
+                                )}
                                 <span className="px-2 py-0.5 text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200/80 rounded-md">
                                     MÔ PHỎNG IoT
                                 </span>
                             </div>
                             <h2 className="text-lg text-slate-600 mt-1">{locker.name}</h2>
+                            {(locker.lastSeenAt || locker.firmwareVersion) && (
+                                <p className="text-xs text-slate-400 mt-0.5">
+                                    {locker.firmwareVersion && <span className="mr-3">FW: v{locker.firmwareVersion}</span>}
+                                    {locker.lastSeenAt && <span>Lần cuối online: {new Date(locker.lastSeenAt).toLocaleString('vi-VN')}</span>}
+                                </p>
+                            )}
                             <p className="text-xs sm:text-sm text-slate-500 mt-1 flex flex-wrap items-center gap-1.5">
                                 <MapPin size={15} className="text-emerald-600 flex-shrink-0" />
                                 <span>{locker.location}</span>
@@ -137,13 +171,48 @@ export const LockerDetail = () => {
                             </p>
                         </div>
 
-                        <Link
-                            to={`/admin/lockers/edit/${locker.id}`}
-                            className="inline-flex items-center gap-1.5 px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 transition"
-                        >
-                            <Edit3 size={15} /> Chỉnh sửa thông tin
-                        </Link>
+                        <div className="flex flex-wrap items-center gap-2">
+                            <button
+                                type="button"
+                                onClick={() => rotateSecretMutation.mutate()}
+                                disabled={rotateSecretMutation.isPending}
+                                className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-amber-300 bg-amber-50 text-amber-800 rounded-lg text-sm font-semibold hover:bg-amber-100 transition disabled:opacity-50"
+                            >
+                                <KeyRound size={15} />
+                                {locker.hasDeviceSecret ? 'Xoay Device Secret' : 'Tạo Device Secret'}
+                            </button>
+                            <Link
+                                to={`/admin/lockers/edit/${locker.id}`}
+                                className="inline-flex items-center gap-1.5 px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 transition"
+                            >
+                                <Edit3 size={15} /> Chỉnh sửa thông tin
+                            </Link>
+                        </div>
                     </div>
+
+                    {rotatedSecret && (
+                        <div className="mt-4 p-4 bg-amber-50 border border-amber-300 rounded-lg space-y-2">
+                            <div className="flex items-center justify-between gap-2">
+                                <span className="text-xs font-bold uppercase tracking-wider text-amber-900">
+                                    Device Secret mới (chỉ hiển thị 1 lần — nạp vào ESP32)
+                                </span>
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        navigator.clipboard.writeText(rotatedSecret.deviceSecretHex);
+                                        setSecretCopied(true);
+                                    }}
+                                    className="inline-flex items-center gap-1 px-2.5 py-1 bg-amber-200/70 hover:bg-amber-200 text-amber-950 rounded text-xs font-semibold"
+                                >
+                                    {secretCopied ? <Check size={13} /> : <Copy size={13} />}
+                                    {secretCopied ? 'Đã sao chép' : 'Sao chép'}
+                                </button>
+                            </div>
+                            <div className="font-mono text-xs break-all bg-white p-2.5 rounded border border-amber-200 text-slate-800 select-all">
+                                {rotatedSecret.deviceSecretHex}
+                            </div>
+                        </div>
+                    )}
 
                     {/* Summary Stat Cards */}
                     <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mt-6 pt-6 border-t border-gray-200">

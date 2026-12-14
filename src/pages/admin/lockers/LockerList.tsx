@@ -4,7 +4,7 @@ import { axiosInstance } from '../../../api/axios';
 import type { Locker, LockerStatus } from '../../../types/locker';
 import type { PageResponse } from '../../../types/marketplace';
 import { Link } from 'react-router-dom';
-import { Search, RefreshCw, Plus, ShieldAlert, List, Map as MapIcon, Columns, MapPin } from 'lucide-react';
+import { Search, RefreshCw, Plus, ShieldAlert, List, Map as MapIcon, Columns, MapPin, Wifi, WifiOff } from 'lucide-react';
 import { LockerMap } from '../../../components/admin/lockers/LockerMap';
 
 export const LockerList = () => {
@@ -251,6 +251,17 @@ export const LockerList = () => {
                                                      locker.status === 'MAINTENANCE' ? 'Bảo trì' :
                                                      locker.status === 'OFFLINE' ? 'Mất kết nối' : 'Ngừng hoạt động'}
                                                 </span>
+                                                <div className="mt-1">
+                                                    {locker.mqttOnline ? (
+                                                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700">
+                                                            <Wifi size={11} /> MQTT Online
+                                                        </span>
+                                                    ) : (
+                                                        <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-400">
+                                                            <WifiOff size={11} /> MQTT Offline
+                                                        </span>
+                                                    )}
+                                                </div>
                                             </td>
                                             <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                                                 <div className="flex items-center gap-2">

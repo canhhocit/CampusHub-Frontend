@@ -15,6 +15,10 @@ export interface Locker {
     totalCompartments: number;
     availableCompartments: number;
     occupiedCompartments: number;
+    mqttOnline?: boolean;
+    lastSeenAt?: string | null;
+    firmwareVersion?: string | null;
+    hasDeviceSecret?: boolean;
 }
 
 export interface Compartment {
@@ -47,4 +51,15 @@ export interface LockerDetail {
     updatedAt: string;
     compartmentSummary: CompartmentSummary;
     compartments: Compartment[];
+    mqttOnline?: boolean;
+    lastSeenAt?: string | null;
+    firmwareVersion?: string | null;
+    hasDeviceSecret?: boolean;
+}
+
+export interface DeviceSecretRotateResponse {
+    lockerId: number;
+    lockerCode: string;
+    deviceSecretHex: string;
+    rotatedAt: string;
 }
