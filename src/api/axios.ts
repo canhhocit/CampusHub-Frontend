@@ -1,7 +1,12 @@
 import axios, { AxiosError, type InternalAxiosRequestConfig } from 'axios';
 
 const RAW_BASE_URL = import.meta.env?.VITE_API_BASE_URL;
-export const BASE_URL = RAW_BASE_URL ? RAW_BASE_URL.trim().replace(/\/+$/, '') : 'http://localhost:8080';
+export const BASE_URL =
+  typeof RAW_BASE_URL === 'string' && RAW_BASE_URL.trim().length > 0
+    ? RAW_BASE_URL.trim().replace(/\/+$/, '')
+    : typeof window !== 'undefined' && window.location?.port !== '5173'
+      ? ''
+      : 'http://localhost:8080';
 
 export const axiosInstance = axios.create({
   baseURL: BASE_URL,
