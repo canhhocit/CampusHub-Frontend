@@ -72,7 +72,7 @@ sequenceDiagram
 ```
 
 ### 3.2 Route-Based Code Splitting & PWA Caching
-- **Lazy Route Chunks:** Public shell (`MarketplaceList`, `Login`, `UserLayout`) loads eagerly; heavy domains (`ProductDetail`, `OrderDetail`, `Admin*`, `SmartLockerSimulator`, `Leaflet` maps) load on demand via `React.lazy` + `Suspense`.
+- **Lazy Route Chunks:** Public shell (`MarketplaceList`, `Login`, `UserLayout`) loads eagerly; heavy domains (`ProductDetail`, `OrderDetail`, `Admin*`, `SmartLockerSimulator`, MapLibre maps) load on demand via `React.lazy` + `Suspense`.
 - **Workbox Service Worker (`vite-plugin-pwa`):** Precaches versioned static bundles (`assets/*` with `Cache-Control: public, immutable` in Nginx) while keeping API traffic network-driven.
 
 ### 3.3 State Architecture

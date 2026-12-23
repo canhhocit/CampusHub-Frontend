@@ -5,7 +5,9 @@ import { KioskTerminal } from '../../components/kiosk/light/KioskTerminal';
 import { SmartLockerHeader } from '../../components/kiosk/light/SmartLockerHeader';
 import { LockerInspector } from '../../components/kiosk/light/LockerInspector';
 import { CompartmentGrid } from '../../components/kiosk/light/CompartmentGrid';
+import { SmartLocker3D } from '../../components/kiosk/SmartLocker3D';
 import { SmartLockerOverview } from '../../components/kiosk/light/SmartLockerOverview';
+import { Box, Grid2x2 } from 'lucide-react';
 import { DEMO_STATION_LOCATION, DEMO_STATION_NAME } from '../../features/locker-simulation/demoState';
 import { useGuidedDemo } from '../../features/locker-simulation/guidedDemo/useGuidedDemo';
 import { useLockerSimulation } from '../../features/locker-simulation/hooks/useLockerSimulation';
@@ -15,6 +17,7 @@ import type { ScenarioId } from '../../types/locker/simulation';
 export const SmartLockerSimulator = () => {
   const sim = useLockerSimulation();
   const [selectedCode, setSelectedCode] = useState<string | null>('A02');
+  const [viewMode, setViewMode] = useState<'3D' | '2D'>('3D');
   const guide = useGuidedDemo(sim.scenario, {
     screen: sim.screen,
     order: sim.demoOrder,
@@ -79,20 +82,72 @@ export const SmartLockerSimulator = () => {
               { label: 'Bảo trì hoặc lỗi', value: counts.problem },
             ]}
           />
-          <CompartmentGrid
-            compartments={sim.displayedCompartments}
-            openCompartmentCode={sim.openCompCode}
-            activeActionType={sim.activeActionType}
-            sensorHasItem={sim.sensorHasItem}
-            sensorWarning={sim.sensorWarning}
-            highlightedCode={sim.highlightedDemoCode}
-            selectedCode={selectedCode}
-            onSelectCompartment={(compartment) => {
-              setSelectedCode(compartment.code);
-              sim.pushLog('SENSOR', `Xem ngăn ${compartment.code}, cỡ ${compartment.size}, trạng thái ${compartment.status}.`);
-            }}
-            onDoorCloseAttempt={sim.handleDoorCloseAttempt}
-          />
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                Chế độ hiển thị trạm tủ
+              </span>
+              <div className="inline-flex rounded-lg border border-slate-200 bg-white p-1 shadow-2xs">
+                <button
+                  type="button"
+                  onClick={() => setViewMode('3D')}
+                  className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1 text-xs font-bold transition ${
+                    viewMode === '3D'
+                      ? 'bg-slate-900 text-white'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  <Box size={13} />
+                  Tủ 3D
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode('2D')}
+                  className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1 text-xs font-bold transition ${
+                    viewMode === '2D'
+                      ? 'bg-slate-900 text-white'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  <Grid2x2 size={13} />
+                  Lưới 2D
+                </button>
+              </div>
+            </div>
+
+            {viewMode === '3D' ? (
+              <SmartLocker3D
+                stationName={stationName}
+                compartments={sim.displayedCompartments}
+                openCompartmentCode={sim.openCompCode}
+                selectedCode={selectedCode}
+                highlightedCode={sim.highlightedDemoCode}
+                sensorHasItem={sim.sensorHasItem}
+                sensorWarning={sim.sensorWarning}
+                mqttOnline={sim.simMode === 'LIVE' ? sim.currentLiveLocker?.mqttOnline : true}
+                onSelectCompartment={(compartment) => {
+                  setSelectedCode(compartment.code);
+                  sim.pushLog('SENSOR', `Xem ngăn ${compartment.code}, cỡ ${compartment.size}, trạng thái ${compartment.status}.`);
+                }}
+                onDoorCloseAttempt={sim.handleDoorCloseAttempt}
+              />
+            ) : (
+              <CompartmentGrid
+                compartments={sim.displayedCompartments}
+                openCompartmentCode={sim.openCompCode}
+                activeActionType={sim.activeActionType}
+                sensorHasItem={sim.sensorHasItem}
+                sensorWarning={sim.sensorWarning}
+                highlightedCode={sim.highlightedDemoCode}
+                selectedCode={selectedCode}
+                onSelectCompartment={(compartment) => {
+                  setSelectedCode(compartment.code);
+                  sim.pushLog('SENSOR', `Xem ngăn ${compartment.code}, cỡ ${compartment.size}, trạng thái ${compartment.status}.`);
+                }}
+                onDoorCloseAttempt={sim.handleDoorCloseAttempt}
+              />
+            )}
+          </div>
           <ActivityTimeline events={sim.telemetry} liveMode={sim.simMode === 'LIVE'} />
         </div>
         <div className="space-y-6">

@@ -6,6 +6,8 @@ import type { LockerDetail as LockerDetailType, CompartmentStatus, DeviceSecretR
 import { ArrowLeft, Plus, ShieldCheck, Box, MapPin, Edit3, Wifi, WifiOff, KeyRound, Copy, Check } from 'lucide-react';
 import { ConfirmDialog } from '../../../components/common/ConfirmDialog';
 import { LockerIncidentSection } from '../../../components/admin/lockers/LockerIncidentSection';
+import { SmartLocker3D } from '../../../components/kiosk/SmartLocker3D';
+import type { SimCompartment } from '../../../types/locker/simulation';
 
 export const LockerDetail = () => {
     const { id } = useParams<{ id: string }>();
@@ -242,6 +244,23 @@ export const LockerDetail = () => {
                         </div>
                     </div>
                 </div>
+
+                {/* 3D Digital Twin Section */}
+                {locker.compartments.length > 0 && (
+                    <div className="mb-8">
+                        <SmartLocker3D
+                            stationName={`${locker.code} • ${locker.name}`}
+                            compartments={locker.compartments.map((c): SimCompartment => ({
+                                id: c.id,
+                                code: c.code,
+                                size: 'M',
+                                status: c.status,
+                            }))}
+                            mqttOnline={locker.mqttOnline}
+                            heightClassName="h-[340px] sm:h-[380px]"
+                        />
+                    </div>
+                )}
 
                 {/* Compartments Section */}
                 <div className="bg-white rounded-lg shadow-2xs border border-slate-200 p-6">

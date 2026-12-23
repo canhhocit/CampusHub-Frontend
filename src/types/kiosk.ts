@@ -4,6 +4,7 @@ export interface KioskLockerInfo {
   code: string;
   location: string;
   status: string;
+  mqttOnline?: boolean;
 }
 
 export interface KioskCompartmentInfo {
