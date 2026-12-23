@@ -65,6 +65,7 @@ export interface PayoutRequestResponse {
 
 export interface WithdrawalRequestDto {
   amount: number;
+  refundTransactionId?: number;
   bankAccountId?: number | null;
 }
 

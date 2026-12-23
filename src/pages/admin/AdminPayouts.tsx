@@ -54,6 +54,7 @@ export const AdminPayouts = () => {
   // Fetch payouts list
   const { data: pageData, isLoading, refetch, isFetching } = useQuery<PageResponse<PayoutRequestResponse>>({
     queryKey: ['admin-payouts', page, statusFilter],
+    refetchInterval: statusFilter === 'PROCESSING' ? 15000 : false,
     queryFn: () =>
       axiosInstance
         .get('/api/v1/admin/payouts', {
@@ -66,10 +67,21 @@ export const AdminPayouts = () => {
         .then((res) => res.data),
   });
 
+  const mode = useQuery<boolean>({
+    queryKey: ['admin-payout-mode'],
+    queryFn: async () => {
+      const { data } = await axiosInstance.get('/api/v1/admin/payouts/mode');
+      if (typeof data !== 'boolean') throw new Error('Invalid payout mode');
+      return data;
+    },
+    refetchOnWindowFocus: false,
+  });
+
   // Approve mutation
   const approveMutation = useMutation({
     mutationFn: ({ id, referenceCode, note }: { id: number; referenceCode: string; note: string }) =>
-      axiosInstance.post(`/api/v1/admin/payouts/${id}/approve`, { referenceCode, note }),
+      axiosInstance.post(`/api/v1/admin/payouts/${id}/${mode.data ? 'payos' : 'approve'}`, { referenceCode, note }),
+    onError: () => queryClient.invalidateQueries({ queryKey: ['admin-payouts'] }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['admin-payouts'] });
       setApproveModalOpen(false);
@@ -82,7 +94,7 @@ export const AdminPayouts = () => {
   // Reject mutation
   const rejectMutation = useMutation({
     mutationFn: ({ id, reason }: { id: number; reason: string }) =>
-      axiosInstance.post(`/api/v1/admin/payouts/${id}/reject`, { reason }),
+      axiosInstance.post(`/api/v1/admin/payouts/${id}/reject`, { note: reason }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['admin-payouts'] });
       setRejectModalOpen(false);
@@ -93,7 +105,7 @@ export const AdminPayouts = () => {
 
   const handleOpenApprove = (payout: PayoutRequestResponse) => {
     setSelectedPayout(payout);
-    setReferenceCode(`TRANS-${Date.now().toString().slice(-6)}`);
+    setReferenceCode('');
     setApproveNote('');
     setApproveModalOpen(true);
   };
@@ -126,6 +138,8 @@ export const AdminPayouts = () => {
             <Clock size={12} /> Chờ duyệt
           </span>
         );
+      case 'PROCESSING':
+        return <span className="text-xs font-semibold text-blue-700">Đang xử lý</span>;
       case 'COMPLETED':
         return (
           <span className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -157,7 +171,10 @@ export const AdminPayouts = () => {
             Quản trị Yêu cầu Rút tiền
           </h1>
           <p className="text-sm text-slate-500 mt-1">
-            Kiểm tra thông tin tài khoản ngân hàng và phê duyệt giải ngân cho sinh viên.
+            {mode.isError ? 'Không tải được phương thức chuyển tiền. Hãy tải lại trang.' :
+              mode.isLoading ? 'Đang tải phương thức chuyển tiền…' :
+              mode.data ? 'PayOS sẽ chuyển tiền sau khi duyệt. Không chuyển khoản thủ công.' :
+              'Chỉ duyệt sau khi đã chuyển khoản thủ công.'}
           </p>
         </div>
 
@@ -193,6 +210,7 @@ export const AdminPayouts = () => {
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
           {[
             { id: 'PENDING', label: 'Chờ duyệt' },
+            { id: 'PROCESSING', label: 'Đang xử lý' },
             { id: 'COMPLETED', label: 'Đã hoàn tất' },
             { id: 'REJECTED', label: 'Đã từ chối' },
             { id: 'ALL', label: 'Tất cả' },
@@ -284,7 +302,8 @@ export const AdminPayouts = () => {
                       {payout.status === 'PENDING' ? (
                         <>
                           <button
-                            onClick={() => handleOpenApprove(payout)}
+                            disabled={!mode.isSuccess || approveMutation.isPending}
+                            onClick={() => { approveMutation.reset(); handleOpenApprove(payout); }}
                             className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold bg-emerald-600 text-white rounded-md hover:bg-emerald-700 transition shadow-2xs"
                           >
                             <CheckCircle2 size={13} />
@@ -385,27 +404,36 @@ export const AdminPayouts = () => {
             </div>
 
             <div className="space-y-3 text-sm">
+              {approveMutation.isError && (
+                <p role="alert" className="text-rose-700">Chưa xác nhận được kết quả. Kiểm tra lại trạng thái yêu cầu trước khi tiếp tục.</p>
+              )}
+              {mode.data ? (
+                <p className="text-amber-800">Kiểm tra người nhận. Xác nhận sẽ gửi lệnh chuyển tiền thật qua PayOS.</p>
+              ) : (
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1">
                   Mã giao dịch ngân hàng / Ủy nhiệm chi <span className="text-rose-500">*</span>
                 </label>
                 <input
                   type="text"
+                  maxLength={64}
                   value={referenceCode}
                   onChange={(e) => setReferenceCode(e.target.value)}
                   placeholder="Ví dụ: FT2630048123 hoặc Mã UNC..."
                   className="w-full px-3 py-2 border border-slate-200 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm"
                 />
               </div>
+              )}
 
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1">
                   Ghi chú cho sinh viên (tùy chọn)
                 </label>
                 <textarea
+                  maxLength={255}
                   value={approveNote}
                   onChange={(e) => setApproveNote(e.target.value)}
-                  placeholder="Ví dụ: Đã chuyển khoản qua Napas 24/7..."
+                  placeholder="Nhập ghi chú nếu cần"
                   rows={2}
                   className="w-full px-3 py-2 border border-slate-200 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm"
                 />
@@ -422,7 +450,7 @@ export const AdminPayouts = () => {
               </button>
               <button
                 type="button"
-                disabled={!referenceCode.trim() || approveMutation.isPending}
+                disabled={!mode.isSuccess || (!mode.data && !referenceCode.trim()) || approveMutation.isPending}
                 onClick={() =>
                   approveMutation.mutate({
                     id: selectedPayout.id,
@@ -432,7 +460,7 @@ export const AdminPayouts = () => {
                 }
                 className="px-4 py-1.5 text-xs font-bold text-white bg-emerald-600 rounded-md hover:bg-emerald-700 disabled:opacity-50 transition shadow-2xs"
               >
-                {approveMutation.isPending ? 'Đang duyệt...' : 'Xác nhận Đã Chuyển Tiền'}
+                {approveMutation.isPending ? 'Đang duyệt...' : mode.data ? 'Gửi lệnh qua PayOS' : 'Xác nhận đã chuyển tiền'}
               </button>
             </div>
           </div>

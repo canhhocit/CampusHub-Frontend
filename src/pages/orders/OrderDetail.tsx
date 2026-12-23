@@ -1,3 +1,4 @@
+import { QRCodeSVG } from 'qrcode.react';
 import { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -138,7 +139,7 @@ export const OrderDetail = () => {
     refetchInterval: (query) => {
       const currentOrder = query.state.data as OrderDetailType | undefined;
       // Tự động polling mỗi 3 giây nếu đơn chưa thanh toán và đã tạo mã PayOS để webhook cập nhật ngay lập tức
-      if (currentOrder && currentOrder.paymentStatus !== 'PAID' && currentOrder.paymentMethod === 'PAYOS') {
+      if (currentOrder && currentOrder.paymentStatus === 'UNPAID' && !['CANCELLED', 'REJECTED', 'EXPIRED'].includes(currentOrder.status) && currentOrder.paymentMethod === 'PAYOS') {
         return 3000;
       }
       return false;
@@ -148,9 +149,13 @@ export const OrderDetail = () => {
   const { data: paymentStatusInfo } = useQuery<PaymentResponse>({
     queryKey: ['order-payment-status', id],
     queryFn: () => axiosInstance.get(`/api/v1/orders/${id}/payment-status`).then((res) => res.data),
-    enabled: Boolean(id && order && order.paymentStatus !== 'PAID'),
+    enabled: Boolean(id && order && order.paymentStatus === 'UNPAID'),
   });
   const isSimulationAllowed = paymentStatusInfo?.simulationAllowed ?? Boolean(import.meta.env.DEV);
+
+  const demoPayment = paymentStatusInfo?.checkoutUrl?.includes('simulated_payos=true');
+  const qrPayload = demoPayment ? null : paymentStatusInfo?.qrCode;
+  const checkoutUrl = demoPayment ? null : paymentStatusInfo?.checkoutUrl;
 
   // Pickup Mutation
   const pickupMutation = useMutation({
@@ -292,6 +297,7 @@ export const OrderDetail = () => {
     mutationFn: (paymentMethod: 'MOCK' | 'PAYOS') =>
       axiosInstance.post(`/api/v1/orders/${id}/pay`, { paymentMethod }).then((res) => res.data),
     onSuccess: (data) => {
+      queryClient.setQueryData(['order-payment-status', String(data.orderId)], data);
       queryClient.invalidateQueries({ queryKey: ['order-detail', id] });
       queryClient.invalidateQueries({ queryKey: ['buying-orders'] });
       if (data.message) {
@@ -499,12 +505,12 @@ export const OrderDetail = () => {
               {order.paymentStatus === 'PAID' ? (
                 <span className="px-2.5 py-1 rounded-none text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200 flex items-center gap-1.5">
                   <ShieldCheck size={14} className="text-[#0F6B52]" />
-                  Đã ký quỹ ({order.paymentMethod === 'PAYOS' ? 'VietQR PayOS' : 'Giả lập'})
+                  Đã thanh toán ({order.paymentMethod === 'PAYOS' ? 'VietQR PayOS' : 'Giả lập'})
                 </span>
               ) : (
                 <span className="px-2.5 py-1 rounded-none text-xs font-medium bg-[#F2F1EC] text-slate-700 border border-[#D8D6D0] flex items-center gap-1.5">
                   <Clock size={13} className="text-[#5C5B57]" />
-                  Chờ ký quỹ cọc/tiền hàng
+                  {order.paymentStatus === 'REFUNDED' ? 'Đã hoàn tiền' : 'Chờ thanh toán'}
                 </span>
               )}
 
@@ -1035,6 +1041,10 @@ export const OrderDetail = () => {
                   </span>
                 </div>
               </div>
+            ) : order.paymentStatus === 'REFUNDED' ? (
+              <p className="text-sm">Đã hoàn tiền vào ví người mua.</p>
+            ) : ['CANCELLED', 'REJECTED', 'EXPIRED'].includes(order.status) ? (
+              <p className="text-sm">Đơn đã đóng. Không chuyển tiền cho đơn này.</p>
             ) : isBuyer ? (
               <div className="bg-white rounded-none border border-[#D8D6D0] p-6 space-y-5">
                 <div className="flex flex-wrap items-start justify-between gap-3">
@@ -1103,15 +1113,12 @@ export const OrderDetail = () => {
                 {/* Stream 1: VietQR PayOS */}
                 {selectedPaymentMethod === 'PAYOS' && (
                   <div className="space-y-4 pt-1">
-                    {order.qrCode || order.checkoutUrl ? (
+                    {qrPayload || checkoutUrl || demoPayment ? (
                       <div className="text-center space-y-3 bg-[#FAFAF8] p-4 rounded-none border border-[#D8D6D0]">
-                        {order.qrCode && (
+                        {qrPayload && (
                           <div className="relative inline-block">
-                            <img
-                              src={order.qrCode}
-                              alt="VietQR PayOS"
-                              className="w-44 h-44 mx-auto rounded-none border border-[#D8D6D0] bg-white p-2.5"
-                            />
+                            <QRCodeSVG value={qrPayload} size={208} marginSize={4}
+                              title="VietQR PayOS" className="mx-auto max-w-full h-auto" />
                             <div className="text-[11px] font-medium text-[#5C5B57] mt-2 flex items-center justify-center gap-1.5">
                               <span className="w-1.5 h-1.5 rounded-full bg-slate-400 inline-block" />
                               Quét bằng ứng dụng ngân hàng bất kỳ
@@ -1128,17 +1135,17 @@ export const OrderDetail = () => {
                           </div>
                           <div className="flex justify-between">
                             <span className="text-[#5C5B57]">Mã đơn PayOS:</span>
-                            <span className="font-mono text-[#111111] font-medium">{order.payosOrderCode}</span>
+                            <span className="font-mono text-[#111111] font-medium">{paymentStatusInfo?.payosOrderCode}</span>
                           </div>
                           <div className="text-[11px] text-slate-400 pt-1 border-t border-slate-100">
-                            Trạng thái sẽ tự động cập nhật khi tiền được chuyển vào tài khoản bảo chứng.
+                            {demoPayment ? 'Đang mô phỏng. Không chuyển tiền thật.' : 'Trạng thái sẽ cập nhật khi PayOS xác nhận thanh toán.'}
                           </div>
                         </div>
 
                         <div className="flex flex-col sm:flex-row gap-2 pt-1">
-                          {order.checkoutUrl && (
+                          {checkoutUrl && (
                             <a
-                              href={order.checkoutUrl}
+                              href={checkoutUrl}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="flex-1 py-2.5 px-3 bg-[#111111] hover:bg-[#2A2A2A] text-white font-medium rounded-none text-xs transition flex items-center justify-center gap-1.5"
@@ -1178,7 +1185,7 @@ export const OrderDetail = () => {
                     ) : (
                       <div className="space-y-3">
                         <p className="text-xs text-[#5C5B57] leading-relaxed">
-                          Tạo mã VietQR động được bảo chứng bởi cổng thanh toán PayOS. Bạn có thể mở ứng dụng ngân hàng quét mã để ký quỹ ngay tức thì.
+                          Tạo mã VietQR và quét bằng ứng dụng ngân hàng để thanh toán đơn hàng.
                         </p>
                         <button
                           type="button"

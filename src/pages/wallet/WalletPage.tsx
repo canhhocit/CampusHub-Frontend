@@ -53,6 +53,7 @@ export const WalletPage = () => {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   // Form states
+  const [refundId, setRefundId] = useState<number>();
   const [withdrawAmount, setWithdrawAmount] = useState<string>('');
   const [selectedBankId, setSelectedBankId] = useState<number | null>(null);
 
@@ -63,6 +64,7 @@ export const WalletPage = () => {
   // 1. Fetch Wallet Balance
   const { data: wallet, isLoading: isWalletLoading } = useQuery<WalletResponse>({
     queryKey: ['wallet-me'],
+    refetchInterval: activeTab === 'payouts' ? 15000 : false,
     queryFn: () => axiosInstance.get('/api/v1/wallet/me').then((res) => res.data),
   });
 
@@ -90,6 +92,8 @@ export const WalletPage = () => {
   // 4. Fetch Payout Requests
   const { data: payoutData, isLoading: isPayoutLoading } = useQuery<PageResponse<PayoutRequestResponse>>({
     queryKey: ['wallet-payout-requests', payoutPage],
+    refetchInterval: (query) => activeTab === 'payouts' &&
+      query.state.data?.content.some((p) => p.status === 'PROCESSING' || p.status === 'PENDING') ? 15000 : false,
     queryFn: () =>
       axiosInstance
         .get(`/api/v1/wallet/withdrawals?page=${payoutPage}&size=10`)
@@ -163,6 +167,7 @@ export const WalletPage = () => {
     }
     withdrawMutation.mutate({
       amount: val,
+      refundTransactionId: refundId,
       bankAccountId: selectedBankId,
     });
   };
@@ -211,9 +216,12 @@ export const WalletPage = () => {
             <button
               onClick={() => {
                 setErrorMessage(null);
+                setRefundId(undefined);
+                setWithdrawAmount('');
+                setSelectedBankId(bankAccounts.find((a) => a.isDefault)?.id ?? bankAccounts[0]?.id);
                 setWithdrawModalOpen(true);
               }}
-              disabled={!wallet || wallet.balance < 50000 || bankAccounts.length === 0}
+              disabled={!wallet || wallet.balance < minWithdrawal || bankAccounts.length === 0}
               className="w-full py-2.5 bg-[#0F6B52] hover:bg-[#117A5E] disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-semibold rounded-full transition flex items-center justify-center gap-1.5 min-h-[40px]"
             >
               <ArrowDownLeft size={14} />
@@ -389,6 +397,19 @@ export const WalletPage = () => {
                                   <ArrowDownLeft size={12} className="text-indigo-600" /> Hoàn đơn hủy
                                 </span>
                               )}
+                              {(tx.type === 'ORDER_REFUND' || tx.type === 'DEPOSIT_REFUND') &&
+                                !tx.payoutRequestId && tx.amount >= minWithdrawal &&
+                                tx.amount <= (wallet?.balance ?? 0) && bankAccounts.length > 0 && (
+                                <button className="block py-2 text-xs text-[#0F6B52] underline" onClick={() => {
+                                  setErrorMessage(null);
+                                  setRefundId(tx.id);
+                                  setWithdrawAmount(String(tx.amount));
+                                  setSelectedBankId(bankAccounts.find((a) => a.isDefault)?.id ?? bankAccounts[0].id);
+                                  setWithdrawModalOpen(true);
+                                }}>
+                                  Chuyển khoản hoàn về ngân hàng
+                                </button>
+                              )}
                               {tx.type === 'WITHDRAWAL' && (
                                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[11px] font-medium bg-[#F2F1EC] text-slate-700">
                                   <ArrowUpRight size={12} className="text-[#5C5B57]" /> Rút tiền
@@ -476,6 +497,9 @@ export const WalletPage = () => {
                               <Clock size={11} /> Chờ duyệt
                             </span>
                           )}
+                          {payout.status === 'PROCESSING' && (
+                            <span className="text-xs font-semibold text-blue-700">Đang chuyển tiền</span>
+                          )}
                           {payout.status === 'COMPLETED' && (
                             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[11px] font-semibold bg-emerald-50 text-[#0F6B52] border border-emerald-200/80">
                               <CheckCircle2 size={11} /> Đã chuyển khoản
@@ -492,8 +516,8 @@ export const WalletPage = () => {
                           <span className="font-mono">{payout.accountNumber}</span> ({payout.accountName})
                         </div>
                         {payout.referenceCode && (
-                          <div className="text-[11px] text-[#0F6B52] font-mono">
-                            Mã đối soát ngân hàng: {payout.referenceCode}
+                          <div className="text-[11px] text-[#0F6B52] font-mono break-all">
+                            Mã đối soát: {payout.referenceCode}
                           </div>
                         )}
                         {payout.adminNote && (
@@ -595,14 +619,17 @@ export const WalletPage = () => {
                 <input
                   type="number"
                   min={minWithdrawal}
-                  step="10000"
+                  step="1"
+                  readOnly={!!refundId}
                   placeholder={`Tối thiểu ${minWithdrawal.toLocaleString('vi-VN')} VNĐ`}
                   value={withdrawAmount}
                   onChange={(e) => setWithdrawAmount(e.target.value)}
                   className="w-full px-3 py-2 border border-[#D8D6D0] rounded-none text-sm font-semibold focus:border-emerald-500 focus:outline-hidden"
                 />
 
-                {/* Quick Preset Buttons */}
+                {refundId ? (
+                  <p className="mt-2 text-xs">Khoản hoàn sẽ được giữ trong ví đến khi yêu cầu chuyển khoản được xử lý.</p>
+                ) : (
                 <div className="grid grid-cols-4 gap-1.5 mt-2">
                   {[minWithdrawal, minWithdrawal * 2, minWithdrawal * 4].map((amt) => (
                     <button
@@ -622,6 +649,7 @@ export const WalletPage = () => {
                     Tất cả
                   </button>
                 </div>
+                )}
               </div>
 
               <div className="pt-2 flex items-center justify-end gap-2">

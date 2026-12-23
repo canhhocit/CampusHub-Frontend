@@ -1,6 +1,6 @@
 # CampusHub Frontend — System Architecture
 
-> **React 19 + TypeScript + Vite PWA** client providing the student P2P marketplace, escrow order tracking, eKYC capture flow, admin governance console, and Smart Locker Digital Twin / Kiosk interfaces.
+> **React 19 + TypeScript + Vite PWA** client providing the student P2P marketplace, payment and settlement tracking, eKYC capture flow, admin governance console, and Smart Locker Digital Twin / Kiosk interfaces.
 
 [![CampusHub Frontend CI](https://github.com/canhhocit/CampusHub-Frontend/actions/workflows/ci.yml/badge.svg)](https://github.com/canhhocit/CampusHub-Frontend/actions/workflows/ci.yml)
 [![React](https://img.shields.io/badge/React-19-61dafb.svg)](https://react.dev/)
@@ -12,9 +12,22 @@
 
 ---
 
+## Local development
+
+Use Node.js 22.23 or a compatible release with TypeScript stripping enabled. Start the [backend](https://github.com/canhhocit/CampusHub-Backend) on port 8080, then run the following commands from the frontend root.
+
+```sh
+npm ci
+npm run dev
+```
+
+On port 5173 the default API origin is `http://localhost:8080`. Other ports use the page origin. Set `VITE_API_BASE_URL` at build time to override this behavior. Only use public configuration in `VITE_*` variables.
+
+Run `npm run lint`, `npm test` and `npm run build` before release. The [Compose guide](https://github.com/canhhocit/CampusHub-Deployment) describes the static volume, API proxy and deployment settings.
+
 ## 1. System Context & Runtime Delivery
 
-`CampusHub-Frontend` is compiled into static SPA/PWA assets and served directly by **Nginx** from a shared Docker volume (`campushub_frontend_dist`). It holds **no server secrets** (Cloudinary, PayOS, and OCR credentials stay exclusively on `CampusHub-Backend`).
+`CampusHub-Frontend` is compiled into static SPA/PWA assets and served directly by **Nginx** from a shared Docker volume (`frontend_dist`). It holds **no server secrets** (Cloudinary, PayOS, and OCR credentials stay exclusively on `CampusHub-Backend`).
 
 ```mermaid
 flowchart LR
@@ -86,15 +99,25 @@ sequenceDiagram
 
 ---
 
+### 3.5 Payment and wallet screens
+
+| Route | User action | Expected behavior |
+| --- | --- | --- |
+| `/orders/:id` | Create a payment | Render the PayOS payload locally with `qrcode.react`. Refresh the order while payment is pending. |
+| `/wallet` | Withdraw funds or select an eligible refund | Choose a saved account. A linked refund uses its original amount and follows the withdrawal approval process. |
+| `/admin/payouts` | Review a pending withdrawal | Check the transfer mode. Enter a bank reference after a manual transfer, or authorize PayOS to send the funds. |
+
+A processing payout remains frozen until reconciliation. If the result is unclear, verify the reference before taking any further action. The API owns both the active transfer mode and the final payment status.
+
 ## 4. CI/CD & Static Delivery Pipeline
 
-Production builds run inside an ephemeral `node:22-alpine` container on the self-hosted runner only after GitHub CI passes (`oxlint`, 65 automated/empirical tests, and `tsc -b && vite build`).
+Production builds run inside an ephemeral `node:22-alpine` container on the self-hosted runner only after GitHub CI passes (`oxlint`, the Node test suite, and `tsc -b && vite build`).
 
 ```mermaid
 flowchart LR
-    PUSH["git push → main"] --> CI["GitHub Actions (ubuntu-latest)<br/>oxlint → npm test (65 tests) → vite build"]
+    PUSH["git push → main"] --> CI["GitHub Actions (ubuntu-latest)<br/>oxlint → npm test → vite build"]
     CI -->|workflow_run: success| CD["Self-Hosted Runner (Ubuntu VM)<br/>git fetch & reset --hard origin/main"]
     CD --> BUILD["Docker node:22-alpine<br/>npm ci && npm run build<br/>(inject VITE_* env vars)"]
-    BUILD --> SYNC["Atomic copy dist/ → volume frontend_dist<br/>nginx -s reload"]
+    BUILD --> SYNC["Copy dist/ → volume frontend_dist<br/>nginx -s reload"]
     SYNC --> HC["Health Check<br/>GET /nginx-health & GET /"]
 ```
