@@ -1,9 +1,9 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense, useCallback } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { axiosInstance } from '../../api/axios';
 import type { PageResponse, Product, Category } from '../../types/marketplace';
 import type { Locker } from '../../types/locker';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams, useNavigate } from 'react-router-dom';
 import {
   Search,
   SlidersHorizontal,
@@ -13,6 +13,8 @@ import {
   ArrowUpDown,
   ShieldCheck,
   Lock,
+  Box,
+  LayoutGrid,
 } from 'lucide-react';
 import { ProductCard } from '../../components/ProductCard';
 import { ProductCardSkeleton } from '../../components/common/Skeleton';
@@ -20,8 +22,33 @@ import { EmptyState } from '../../components/common/EmptyState';
 import { SavedSearchPanel } from '../../components/SavedSearchPanel';
 import { getCategoryLabel } from '../../utils/categoryLabel';
 
+const CurvedGallery3D = lazy(() =>
+  import('../../components/marketplace/CurvedGallery3D').then((m) => ({
+    default: m.CurvedGallery3D,
+  }))
+);
+
 export const MarketplaceList = () => {
   const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const viewMode = searchParams.get('view') === 'gallery' ? 'gallery' : 'list';
+
+  const handleViewChange = useCallback(
+    (mode: 'list' | 'gallery') => {
+      setSearchParams((prev) => {
+        if (mode === 'gallery') prev.set('view', 'gallery');
+        else prev.delete('view');
+        return prev;
+      });
+    },
+    [setSearchParams]
+  );
+
+  const handleCloseGallery = useCallback(() => handleViewChange('list'), [handleViewChange]);
+  const handleOpenGalleryProduct = useCallback(
+    (product: Product) => navigate(`/marketplace/${product.id}`),
+    [navigate]
+  );
 
   const rawPage = Number(searchParams.get('page') || 0);
   const page = Number.isSafeInteger(rawPage) && rawPage >= 0 ? rawPage : 0;
@@ -566,6 +593,38 @@ export const MarketplaceList = () => {
                 </div>
 
                 <div className="flex items-center gap-2">
+                  {/* GALLERY | LIST Toggle */}
+                  <div
+                    className="inline-flex items-center p-0.5 rounded-full border border-[#D8D6D0] bg-[#FAFAF8]"
+                    role="group"
+                    aria-label="Chế độ hiển thị"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => handleViewChange('list')}
+                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-mono text-[10px] uppercase tracking-wider font-semibold transition cursor-pointer ${
+                        viewMode === 'list'
+                          ? 'bg-[#111111] text-white'
+                          : 'text-[#5C5B57] hover:text-[#111111]'
+                      }`}
+                    >
+                      <LayoutGrid size={11} />
+                      <span>List</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleViewChange('gallery')}
+                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-mono text-[10px] uppercase tracking-wider font-semibold transition cursor-pointer ${
+                        viewMode === 'gallery'
+                          ? 'bg-[#2C2933] text-[#F2ECE2]'
+                          : 'text-[#5C5B57] hover:text-[#111111]'
+                      }`}
+                    >
+                      <Box size={11} />
+                      <span>Gallery 3D</span>
+                    </button>
+                  </div>
+
                   <ArrowUpDown size={13} className="text-[#8E8C86] hidden sm:block" />
                   <select
                     aria-label="Sắp xếp sản phẩm"
@@ -752,6 +811,22 @@ export const MarketplaceList = () => {
           </div>
         </div>
       </div>
+
+      {viewMode === 'gallery' && (
+        <Suspense
+          fallback={
+            <div className="fixed inset-0 z-50 bg-[#2C2933] text-[#F2ECE2] flex items-center justify-center font-mono text-xs uppercase tracking-widest">
+              Đang mở không gian 3D…
+            </div>
+          }
+        >
+          <CurvedGallery3D
+            products={productsPage?.content || []}
+            onClose={handleCloseGallery}
+            onOpenProduct={handleOpenGalleryProduct}
+          />
+        </Suspense>
+      )}
     </div>
   );
 };
