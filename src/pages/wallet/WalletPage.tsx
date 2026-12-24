@@ -172,9 +172,19 @@ export const WalletPage = () => {
     });
   };
 
+  const normalizeAccountName = (value: string) =>
+    value
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[đĐ]/g, 'D')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .toUpperCase();
+
   const handleAddBankSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!accountNumber.trim() || !accountName.trim()) {
+    const cleanedName = normalizeAccountName(accountName);
+    if (!accountNumber.trim() || !cleanedName) {
       setErrorMessage('Vui lòng điền đầy đủ số tài khoản và tên chủ tài khoản');
       return;
     }
@@ -183,7 +193,7 @@ export const WalletPage = () => {
       bankCode,
       bankName: found ? found.name : bankCode,
       accountNumber: accountNumber.trim(),
-      accountName: accountName.trim().toUpperCase(),
+      accountName: cleanedName,
       isDefault: bankAccounts.length === 0,
     });
   };
@@ -737,6 +747,7 @@ export const WalletPage = () => {
                   placeholder="Ví dụ: NGUYEN VAN A"
                   value={accountName}
                   onChange={(e) => setAccountName(e.target.value.toUpperCase())}
+                  onBlur={() => setAccountName((prev) => normalizeAccountName(prev))}
                   className="w-full px-3 py-2 border border-[#D8D6D0] rounded-none text-xs uppercase font-medium focus:border-emerald-500 focus:outline-hidden"
                 />
               </div>

@@ -105,8 +105,6 @@ export const Navbar = () => {
       badge: pendingSellingCount,
     },
     { to: '/wallet', label: 'Ví tiền', icon: Wallet, authOnly: true },
-    { to: '/marketplace/my-listings', label: 'Tin đăng', icon: Package, authOnly: true },
-    { to: '/about-guide', label: 'Hướng dẫn', icon: BookOpen },
   ];
 
   return (
@@ -128,7 +126,7 @@ export const Navbar = () => {
             <nav className="hidden lg:flex items-center gap-1" aria-label="Điều hướng chính">
               {navLinks.map((link) => {
                 if (link.authOnly && !isAuthenticated) return null;
-                const secondary = link.to === '/wallet' || link.to === '/marketplace/my-listings';
+                const secondary = link.to === '/wallet';
                 if (isAdmin && secondary) return null;
                 const isActive =
                   link.to === '/marketplace'
@@ -142,7 +140,7 @@ export const Navbar = () => {
                     key={link.to}
                     to={link.to}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`relative inline-flex items-center gap-1.5 px-2 py-2 text-[13px] ${secondary ? 'max-xl:hidden' : ''} transition-colors border-b-2 ${
+                    className={`relative inline-flex items-center gap-1.5 px-2.5 py-2 text-[13px] whitespace-nowrap ${secondary ? 'max-xl:hidden' : ''} transition-colors border-b-2 ${
                       isActive
                         ? 'border-[#2C241B] text-[#2C241B] font-semibold'
                         : 'border-transparent text-[#5C4F3E] hover:text-[#2C241B] font-medium'
@@ -166,19 +164,16 @@ export const Navbar = () => {
           {/* Center Global Search */}
           <form
             onSubmit={handleGlobalSearch}
-            className="hidden md:flex flex-1 min-w-40 max-w-md items-center"
+            className="hidden md:flex flex-1 min-w-0 max-w-xs lg:max-w-sm items-center"
           >
             <div className="flex w-full items-center bg-[#F5EFE2] hover:border-[#B8A58B] focus-within:bg-[#FAF5EB] focus-within:border-[#2C241B] border border-[#DFD3BE] rounded-full overflow-hidden transition-colors">
-              <div className="hidden xl:block pl-3.5 text-[#7A6A55] shrink-0" aria-hidden="true">
-                <Search size={15} />
-              </div>
               <input
                 type="search"
                 value={navSearch}
                 onChange={(e) => setNavSearch(e.target.value)}
-                placeholder="Tìm đồ..."
+                placeholder="Tìm sản phẩm..."
                 aria-label="Tìm kiếm sản phẩm"
-                className="w-full px-2.5 py-1.5 text-[13px] bg-transparent border-none text-[#2C241B] focus:outline-none placeholder:text-[#7A6A55] min-w-0"
+                className="w-full pl-4 pr-2 py-1.5 text-[13px] bg-transparent border-none text-[#2C241B] focus:outline-none placeholder:text-[#7A6A55] min-w-0"
               />
               {navSearch && (
                 <button
@@ -193,10 +188,9 @@ export const Navbar = () => {
               <button
                 type="submit"
                 aria-label="Tìm"
-                className="px-3 xl:px-4 py-1.5 text-xs font-medium text-[#2C241B] hover:text-[#FAF5EB] hover:bg-[#2C241B] border-l border-[#DFD3BE] shrink-0 transition-colors"
+                className="px-3 py-1.5 text-[#5C4F3E] hover:text-[#FAF5EB] hover:bg-[#2C241B] shrink-0 transition-colors"
               >
-                <span className="hidden xl:inline">Tìm</span>
-                <Search size={16} className="xl:hidden" />
+                <Search size={15} />
               </button>
             </div>
           </form>
@@ -337,6 +331,24 @@ export const Navbar = () => {
                             {pendingSellingCount > 99 ? '99+' : pendingSellingCount}
                           </span>
                         )}
+                      </Link>
+                      <Link
+                        to="/marketplace/my-listings"
+                        onClick={() => setUserMenuOpen(false)}
+                        className="flex items-center gap-2.5 px-3.5 py-2 text-[13px] font-medium text-[#111111] hover:bg-[#FAFAF8] transition"
+                        role="menuitem"
+                      >
+                        <Package size={15} className="text-[#5C5B57]" />
+                        <span>Tin đăng của tôi</span>
+                      </Link>
+                      <Link
+                        to="/about-guide"
+                        onClick={() => setUserMenuOpen(false)}
+                        className="flex items-center gap-2.5 px-3.5 py-2 text-[13px] font-medium text-[#111111] hover:bg-[#FAFAF8] transition"
+                        role="menuitem"
+                      >
+                        <BookOpen size={15} className="text-[#5C5B57]" />
+                        <span>Hướng dẫn sử dụng</span>
                       </Link>
                     </div>
 
