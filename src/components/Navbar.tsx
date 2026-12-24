@@ -96,6 +96,7 @@ export const Navbar = () => {
 
   const navLinks = [
     { to: '/marketplace', label: 'Khám phá', icon: ShoppingBag },
+    { to: '/about-guide', label: 'Hướng dẫn', icon: BookOpen },
     { to: '/orders/buying', label: 'Đơn mua', icon: Inbox, authOnly: true },
     {
       to: '/orders/selling',
