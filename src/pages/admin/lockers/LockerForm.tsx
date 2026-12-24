@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -31,7 +31,7 @@ export const LockerForm = () => {
         enabled: isEditing
     });
 
-    const { register, handleSubmit, formState: { errors }, reset, setValue, watch } = useForm<LockerFormData>({
+    const { register, handleSubmit, formState: { errors }, reset, setValue, control } = useForm<LockerFormData>({
         resolver: zodResolver(lockerSchema),
         defaultValues: {
             code: '',
@@ -42,8 +42,8 @@ export const LockerForm = () => {
         }
     });
 
-    const currentLat = watch('latitude');
-    const currentLng = watch('longitude');
+    const currentLat = useWatch({ control, name: 'latitude' });
+    const currentLng = useWatch({ control, name: 'longitude' });
 
     useEffect(() => {
         if (isEditing && existingLocker) {

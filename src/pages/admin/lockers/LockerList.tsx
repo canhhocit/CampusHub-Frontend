@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { axiosInstance } from '../../../api/axios';
 import type { Locker, LockerStatus } from '../../../types/locker';
@@ -14,10 +14,12 @@ export const LockerList = () => {
     const [viewMode, setViewMode] = useState<'table' | 'map' | 'split'>('split');
     const [selectedLockerId, setSelectedLockerId] = useState<number | null>(null);
     const queryClient = useQueryClient();
+    const selectLocker = useCallback((locker: Locker) => setSelectedLockerId(locker.id), []);
 
     const { data: pageData, isLoading, isError, error, refetch, isFetching } = useQuery<PageResponse<Locker>>({
         queryKey: ['lockers', page, statusFilter, searchTerm],
-        queryFn: () => axiosInstance.get('/api/v1/lockers', {
+        queryFn: ({ signal }) => axiosInstance.get('/api/v1/lockers', {
+            signal,
             params: {
                 page,
                 status: statusFilter || undefined,
@@ -198,7 +200,7 @@ export const LockerList = () => {
                             <LockerMap
                                 lockers={pageData?.content || []}
                                 selectedLockerId={selectedLockerId}
-                                onSelectLocker={(l) => setSelectedLockerId(l.id)}
+                                onSelectLocker={selectLocker}
                             />
                         </div>
                     )}

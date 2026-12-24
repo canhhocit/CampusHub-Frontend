@@ -1,32 +1,15 @@
-﻿import { useState } from 'react';
+﻿import { useReducer } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, LockKeyhole, LockKeyholeOpen, Package } from 'lucide-react';
 import { BrandMark } from '../../components/common/BrandMark';
-import { createInitialDemoCompartments } from '../../features/locker-simulation/demoState';
+import { compartments, demoPin, initialLocker, lockerReducer } from './demoCompartments';
 import './locker-demo.css';
 
-const compartments = createInitialDemoCompartments('SALE_ESCROW');
-const demoPin = '123456';
-
 export const SmartLockerSimulator = () => {
-  const [selected, setSelected] = useState('A02');
-  const [occupied, setOccupied] = useState(() =>
-    new Set(compartments.filter(cell => cell.status === 'OCCUPIED').map(cell => cell.code))
-  );
-  const [open, setOpen] = useState(false);
-  const [pin, setPin] = useState('');
-  const [error, setError] = useState(false);
+  const [{ selected, occupied, open, pin, error }, dispatch] = useReducer(lockerReducer, undefined, initialLocker);
   const hasItem = occupied.has(selected);
   const moveLabel = hasItem ? 'Lấy đồ ra' : 'Đặt đồ vào';
-
-  const toggleItem = () => {
-    setOccupied(previous => {
-      const next = new Set(previous);
-      if (next.has(selected)) next.delete(selected);
-      else next.add(selected);
-      return next;
-    });
-  };
+  const toggleItem = () => dispatch({ type: 'toggleItem' });
 
   return (
     <div className="locker-demo min-h-dvh bg-background text-primary">
@@ -47,9 +30,8 @@ export const SmartLockerSimulator = () => {
                 <span>Tủ mô phỏng</span>
               </div>
               <div className="demo-doors">
-                {compartments.map(({ code, status }) => {
+                {compartments.map(({ code, unavailable }) => {
                   const active = selected === code;
-                  const unavailable = status === 'MAINTENANCE';
                   const state = unavailable ? 'Bảo trì' : occupied.has(code) ? 'Có đồ' : 'Trống';
                   return (
                     <button
@@ -61,9 +43,7 @@ export const SmartLockerSimulator = () => {
                       aria-pressed={active}
                       onClick={() => {
                         if (open) return toggleItem();
-                        setSelected(code);
-                        setPin('');
-                        setError(false);
+                        dispatch({ type: 'select', code });
                       }}
                     >
                       {active && open && hasItem && <span className="demo-box" />}
@@ -89,29 +69,26 @@ export const SmartLockerSimulator = () => {
                 <button className="demo-primary" onClick={toggleItem}>
                   <Package size={18} /> {moveLabel}
                 </button>
-                <button className="demo-close" onClick={() => setOpen(false)}>
+                <button className="demo-close" onClick={() => dispatch({ type: 'close' })}>
                   <LockKeyhole size={18} /> Đóng cửa
                 </button>
               </div>
             ) : (
               <form onSubmit={event => {
                 event.preventDefault();
-                setError(pin !== demoPin);
-                setOpen(pin === demoPin);
-                setPin('');
+                dispatch({ type: 'open' });
               }}>
                 <div className="flex items-center justify-between text-sm">
                   <label htmlFor="demo-pin">Mã PIN</label>
                   <button type="button" className="text-[#0F6B52] underline min-h-11"
-                    onClick={() => { setPin(demoPin); setError(false); }}>
+                    onClick={() => { dispatch({ type: 'pin', value: demoPin }); }}>
                     Điền PIN mẫu {demoPin}
                   </button>
                 </div>
                 <input id="demo-pin" className="w-full text-center tracking-[.5em] min-h-12 mb-3 rounded-xl bg-white border border-border"
                   autoComplete="off" inputMode="numeric" maxLength={6} pattern="[0-9]{6}" required placeholder="••••••"
                   aria-invalid={error} value={pin} onChange={event => {
-                    setPin(event.target.value.replace(/\D/g, ''));
-                    setError(false);
+                    dispatch({ type: 'pin', value: event.target.value });
                   }} />
                 {error && <p role="alert" className="mb-3 text-red-800 text-sm">PIN chưa đúng. Hãy thử lại với mã mẫu.</p>}
                 <button className="demo-primary" disabled={pin.length !== 6}>

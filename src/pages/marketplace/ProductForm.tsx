@@ -1,8 +1,9 @@
+import { useMarketplaceOptions } from '../../hooks/useMarketplaceOptions';
 import { useState, useRef, useEffect } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { axiosInstance } from '../../api/axios';
-import type { Category, Product, ProductMediaSettings } from '../../types/marketplace';
-import { useForm } from 'react-hook-form';
+import type { Product, ProductMediaSettings } from '../../types/marketplace';
+import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { useNavigate, useParams, Link } from 'react-router-dom';
@@ -59,20 +60,15 @@ type ProductFormData = z.infer<typeof productSchema>;
 
 export const ProductForm = () => {
   const { id } = useParams<{ id: string }>();
+  return <ProductEditor key={id ?? 'new'} id={id} />;
+};
+
+const ProductEditor = ({ id }: { id?: string }) => {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const isEditing = Boolean(id);
 
-  const { data: categories } = useQuery<Category[]>({
-    queryKey: ['categories'],
-    queryFn: () => axiosInstance.get('/api/v1/categories').then((res) => res.data),
-  });
-
-  const { data: lockersPage } = useQuery<{ content: Array<{ id: number; name: string; location: string }> }>({
-    queryKey: ['lockers-form'],
-    queryFn: () => axiosInstance.get('/api/v1/lockers?size=50').then((res) => res.data),
-  });
-  const lockers = lockersPage?.content || [];
+  const { categories, lockers } = useMarketplaceOptions();
 
   const {
     data: existingProduct,
@@ -91,7 +87,7 @@ export const ProductForm = () => {
     formState: { errors, isSubmitting },
     reset,
     setValue,
-    watch,
+    control,
   } = useForm<ProductFormData>({
     resolver: zodResolver(productSchema),
     defaultValues: {
@@ -107,13 +103,15 @@ export const ProductForm = () => {
     },
   });
 
-  const titleValue = watch('title') || '';
-  const descValue = watch('description') || '';
-  const currentImageUrl = watch('imageUrl');
-  const currentPrice = watch('price') || 0;
-  const currentListingType = watch('listingType') || 'SALE';
-  const [detailImages, setDetailImages] = useState<string[]>([]);
-  const [videoUrl, setVideoUrl] = useState<string>('');
+  const titleValue = useWatch({ control, name: 'title' }) || '';
+  const descValue = useWatch({ control, name: 'description' }) || '';
+  const currentImageUrl = useWatch({ control, name: 'imageUrl' });
+  const currentPrice = useWatch({ control, name: 'price' }) || 0;
+  const currentListingType = useWatch({ control, name: 'listingType' }) || 'SALE';
+  const [imageDraft, setDetailImages] = useState<string[]>();
+  const [videoDraft, setVideoUrl] = useState<string>();
+  const detailImages = imageDraft ?? existingProduct?.detailImageUrls ?? [];
+  const videoUrl = videoDraft ?? existingProduct?.videoUrl ?? '';
   const [isUploadingDetailImage, setIsUploadingDetailImage] = useState(false);
   const [isUploadingVideo, setIsUploadingVideo] = useState(false);
   const [mediaError, setMediaError] = useState<string | null>(null);
@@ -131,8 +129,8 @@ export const ProductForm = () => {
   const maxVideos = mediaSettings?.maxProductVideos ?? 1;
   const maxVideoSizeMb = mediaSettings?.maxVideoSizeMb ?? 50;
 
-  const currentRentPrice = watch('rentPricePerDay') || 0;
-  const currentDeposit = watch('depositAmount') || 0;
+  const currentRentPrice = useWatch({ control, name: 'rentPricePerDay' }) || 0;
+  const currentDeposit = useWatch({ control, name: 'depositAmount' }) || 0;
 
   useEffect(() => {
     if (isEditing && existingProduct) {
@@ -147,8 +145,6 @@ export const ProductForm = () => {
         lockerId: existingProduct.locker?.id || 0,
         imageUrl: existingProduct.imageUrl || '',
       });
-      setDetailImages(existingProduct.detailImageUrls || []);
-      setVideoUrl(existingProduct.videoUrl || '');
     }
   }, [isEditing, existingProduct, reset]);
 
@@ -172,7 +168,7 @@ export const ProductForm = () => {
         const url = await uploadImageToCloudinary(file);
         uploadedUrls.push(url);
       }
-      setDetailImages((prev) => [...prev, ...uploadedUrls]);
+      setDetailImages((prev) => [...(prev ?? detailImages), ...uploadedUrls]);
     } catch (err: any) {
       setMediaError(err.message || 'Lỗi khi tải ảnh mô tả lên.');
     } finally {
@@ -184,7 +180,7 @@ export const ProductForm = () => {
   };
 
   const handleRemoveDetailImage = (indexToRemove: number) => {
-    setDetailImages((prev) => prev.filter((_, idx) => idx !== indexToRemove));
+    setDetailImages((prev) => (prev ?? detailImages).filter((_, idx) => idx !== indexToRemove));
   };
 
   const handleVideoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {

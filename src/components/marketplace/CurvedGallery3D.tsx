@@ -229,7 +229,9 @@ const createProductTexture = (
   product: Product,
   index: number,
   maxAniso: number,
-  disposables: THREE.Texture[]
+  disposables: THREE.Texture[],
+  requestRender: () => void,
+  signal: AbortSignal
 ): THREE.Texture => {
   const fallback = createFallbackArtworkTexture(product, index);
   fallback.anisotropy = maxAniso;
@@ -242,6 +244,7 @@ const createProductTexture = (
   const targetRatio = PW / PH;
 
   img.onload = () => {
+    if (signal.aborted) return;
     const c = document.createElement('canvas');
     c.width = 567;
     c.height = 763;
@@ -270,6 +273,7 @@ const createProductTexture = (
 
     fallback.image = c;
     fallback.needsUpdate = true;
+    requestRender();
   };
   img.src = product.imageUrl;
   return fallback;
@@ -297,7 +301,6 @@ export const CurvedGallery3D = ({
   const pillRef = useRef<HTMLDivElement | null>(null);
   const [focusedProduct, setFocusedProduct] = useState<Product | null>(null);
   const [veilVisible, setVeilVisible] = useState(true);
-  const [unavailable, setUnavailable] = useState(false);
   const [entered, setEntered] = useState(false);
 
   const actionsRef = useRef<{
@@ -309,6 +312,11 @@ export const CurvedGallery3D = ({
     const container = mountRef.current;
     if (!container) return;
 
+    const lifecycle = new AbortController();
+    let rafId: number | undefined;
+    function requestRender() {
+      if (!lifecycle.signal.aborted && rafId === undefined) rafId = requestAnimationFrame(animate);
+    }
     const displayProducts = products;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const smallMql = window.matchMedia(SMALL_QUERY);
@@ -329,13 +337,7 @@ export const CurvedGallery3D = ({
       return { th: item.angle, r: RIN + dist, yaw: -Math.PI / 2, y: PY - yOff, pitch: 0 };
     };
 
-    let renderer: THREE.WebGLRenderer;
-    try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-    } catch {
-      setUnavailable(true);
-      return;
-    }
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.setSize(window.innerWidth, window.innerHeight);
@@ -433,7 +435,7 @@ export const CurvedGallery3D = ({
     // Build product textures & labels once per unique product
     const maxAniso = renderer.capabilities.getMaxAnisotropy();
     const productMats = displayProducts.map((p, idx) => {
-      const tex = createProductTexture(p, idx, maxAniso, texturesToDispose);
+      const tex = createProductTexture(p, idx, maxAniso, texturesToDispose, requestRender, lifecycle.signal);
       const mat = new THREE.MeshBasicMaterial({ map: tex });
       materialsToDispose.push(mat);
       return mat;
@@ -541,6 +543,7 @@ export const CurvedGallery3D = ({
     const startGlideTo = (item: GalleryItem) => {
       const rawTarget = getFocusPose(item);
       const shortTh = currentPose.th + shortAngleDelta(currentPose.th, rawTarget.th);
+      requestRender();
       glide = {
         from: { ...currentPose },
         to: { ...rawTarget, th: shortTh },
@@ -558,6 +561,7 @@ export const CurvedGallery3D = ({
       const wp = getWalkPose();
       const walkTh = currentPose.th + getWalkOffset();
       targetTh = walkTh;
+      requestRender();
       glide = {
         from: { ...currentPose },
         to: { ...wp, th: walkTh },
@@ -576,6 +580,7 @@ export const CurvedGallery3D = ({
         return;
       }
       const dOff = getWalkOffset();
+      requestRender();
       targetTh = (Math.round((targetTh - dOff) / STEP) - dir) * STEP + dOff;
       if (reducedMotion) {
         currentPose.th = targetTh;
@@ -599,6 +604,7 @@ export const CurvedGallery3D = ({
         return;
       }
       const mult = e.deltaMode === 1 ? 33 : 1;
+      requestRender();
       targetTh -= e.deltaY * mult * 0.0016;
       introActive = false;
       if (reducedMotion) currentPose.th = targetTh;
@@ -626,6 +632,7 @@ export const CurvedGallery3D = ({
           }
           introActive = false;
           const speed = smallMql.matches ? 0.0042 : 0.0022;
+          requestRender();
           targetTh = downTh + (Math.abs(dx) > Math.abs(dy) ? dx : dy) * speed;
           if (reducedMotion) currentPose.th = targetTh;
         }
@@ -681,6 +688,7 @@ export const CurvedGallery3D = ({
     };
 
     const onResize = () => {
+      requestRender();
       const w = window.innerWidth;
       const h = Math.max(window.innerHeight, 1);
       camera.fov = w >= h ? 56 : 70;
@@ -701,23 +709,22 @@ export const CurvedGallery3D = ({
 
     // Start entrance
     let revealTimer: number | null = null;
+    let revealed = false;
     const startEntrance = () => {
+      if (revealed || lifecycle.signal.aborted) return;
+      revealed = true;
+      requestRender();
       setVeilVisible(false);
       setEntered(true);
       introStart = performance.now();
     };
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(startEntrance);
-      revealTimer = window.setTimeout(startEntrance, 900);
-    } else {
-      startEntrance();
-    }
+    document.fonts?.ready.then(startEntrance);
+    revealTimer = window.setTimeout(startEntrance, document.fonts ? 900 : 0);
 
     // Animation loop
-    let rafId = 0;
     let lastTime = performance.now();
-    const animate = (now: number) => {
-      rafId = requestAnimationFrame(animate);
+    function animate(now: number) {
+      rafId = undefined;
       const dt = Math.min((now - lastTime) / 1000, 0.1);
       lastTime = now;
 
@@ -758,15 +765,23 @@ export const CurvedGallery3D = ({
         currentPose.yaw += (wp.yaw - currentPose.yaw) * Math.min(1, dt * 6);
         currentPose.y += (wp.y - currentPose.y) * Math.min(1, dt * 6);
         currentPose.pitch += (wp.pitch - currentPose.pitch) * Math.min(1, dt * 6);
+        const delta = Math.max(
+          Math.abs(targetTh - currentPose.th), Math.abs(wp.r - currentPose.r),
+          Math.abs(wp.yaw - currentPose.yaw), Math.abs(wp.y - currentPose.y),
+          Math.abs(wp.pitch - currentPose.pitch)
+        );
+        if (delta > 0.00001) requestRender();
       }
 
       applyPose(currentPose);
       renderer.render(scene, camera);
-    };
-    rafId = requestAnimationFrame(animate);
+      if (introActive || glide) requestRender();
+    }
+    requestRender();
 
     return () => {
-      cancelAnimationFrame(rafId);
+      lifecycle.abort();
+      if (rafId !== undefined) cancelAnimationFrame(rafId);
       if (revealTimer) window.clearTimeout(revealTimer);
       canvas.removeEventListener('wheel', onWheel);
       canvas.removeEventListener('pointerdown', onPointerDown);
@@ -784,15 +799,6 @@ export const CurvedGallery3D = ({
       }
     };
   }, [products, onClose, onOpenProduct]);
-
-  if (unavailable) {
-    return (
-      <div role="dialog" aria-label="Xem 3D" className="fixed inset-0 z-50 grid place-content-center gap-4 bg-surface p-6 text-center">
-        <p>Trình duyệt này không mở được chế độ 3D.</p>
-        <button className="min-h-11 underline" onClick={onClose}>Quay lại danh sách</button>
-      </div>
-    );
-  }
 
   return (
     <div

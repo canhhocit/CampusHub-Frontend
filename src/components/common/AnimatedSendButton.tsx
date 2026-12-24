@@ -30,25 +30,17 @@ export const AnimatedSendButton: React.FC<AnimatedSendButtonProps> = ({
   variant = 'emerald',
   ariaLabel,
 }) => {
-  const [internalFlying, setInternalFlying] = useState(false);
-  const [showSuccessState, setShowSuccessState] = useState(false);
+  const [previousSuccess, setPreviousSuccess] = useState(isSuccess);
+  const [showSuccessState, setShowSuccessState] = useState(isSuccess);
+  if (previousSuccess !== isSuccess) {
+    setPreviousSuccess(isSuccess);
+    setShowSuccessState(isSuccess);
+  }
 
   useEffect(() => {
-    if (isPending) {
-      setInternalFlying(true);
-    } else {
-      setInternalFlying(false);
-    }
-  }, [isPending]);
-
-  useEffect(() => {
-    if (isSuccess) {
-      setShowSuccessState(true);
-      const timer = setTimeout(() => {
-        setShowSuccessState(false);
-      }, 2500);
-      return () => clearTimeout(timer);
-    }
+    if (!isSuccess) return;
+    const timer = setTimeout(() => setShowSuccessState(false), 2500);
+    return () => clearTimeout(timer);
   }, [isSuccess]);
 
   const variantStyles = {
@@ -78,7 +70,7 @@ export const AnimatedSendButton: React.FC<AnimatedSendButtonProps> = ({
         </span>
       ) : isPending ? (
         <span className="inline-flex items-center gap-2">
-          {internalFlying ? (
+          {isPending ? (
             <span className="relative inline-flex items-center justify-center w-4 h-4">
               <IconComponent size={15} className="animate-plane-takeoff text-white" />
               <Loader2 size={14} className="animate-spin text-white/80 absolute inset-0 m-auto" />

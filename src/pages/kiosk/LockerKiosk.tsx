@@ -67,12 +67,8 @@ export const LockerKiosk = () => {
       }),
   });
 
-  // Set default locker
-  useEffect(() => {
-    if (lockers.length > 0 && selectedLockerId === null) {
-      setSelectedLockerId(lockers[0].id);
-    }
-  }, [lockers, selectedLockerId]);
+  // Pin the initial station so a refetch cannot redirect an open session.
+  if (selectedLockerId === null && lockers.length) setSelectedLockerId(lockers[0].id);
 
   // Fetch compartments for selected locker (auto-refresh every 5s to reflect hardware actions)
   const { data: compartments = [], refetch: refetchCompartments } = useQuery<KioskCompartmentInfo[]>({
@@ -100,12 +96,11 @@ export const LockerKiosk = () => {
 
   // Auto return to IDLE countdown on SUCCESS
   useEffect(() => {
-    let timer: ReturnType<typeof setTimeout>;
-    if (activeMode === 'SUCCESS' && countdown > 0) {
-      timer = setTimeout(() => setCountdown((c) => c - 1), 1000);
-    } else if (activeMode === 'SUCCESS' && countdown === 0) {
-      handleReset();
-    }
+    if (activeMode !== 'SUCCESS') return;
+    const timer = setTimeout(() => {
+      if (countdown <= 1) handleReset();
+      else setCountdown(c => c - 1);
+    }, 1000);
     return () => clearTimeout(timer);
   }, [activeMode, countdown]);
 

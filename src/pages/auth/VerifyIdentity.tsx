@@ -1,11 +1,11 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import {
   identityApi,
   type StartVerificationResponseDto,
   type ChallengeInfo,
-  type IdentityAttemptResponseDto,
 } from '../../api/identityApi';
 import { parseCccdQr, scanQrFromImageSource, type CccdQrData } from '../../utils/cccdQrParser';
 import {
@@ -68,31 +68,20 @@ export const VerifyIdentity = () => {
   const [selfiePreviewUrl, setSelfiePreviewUrl] = useState<string | null>(null);
 
   // Latest attempt record from backend
-  const [latestAttempt, setLatestAttempt] = useState<IdentityAttemptResponseDto | null>(null);
-  const [isLoadingAttempt, setIsLoadingAttempt] = useState(false);
+  const { data: latestAttempt, isFetching: isLoadingAttempt, refetch: loadLatestAttempt } = useQuery({
+    queryKey: ['identity-latest-attempt', user?.username],
+    queryFn: identityApi.getMyLatestAttempt,
+    gcTime: 0,
+    retry: false,
+    refetchOnWindowFocus: false,
+    refetchOnReconnect: false,
+  });
 
   // UI state
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [successNotice, setSuccessNotice] = useState<string | null>(null);
   const [confirmedCommitment, setConfirmedCommitment] = useState(true);
-
-  // Fetch latest attempt on mount to check in-progress / review status
-  const loadLatestAttempt = useCallback(async () => {
-    try {
-      setIsLoadingAttempt(true);
-      const attempt = await identityApi.getMyLatestAttempt();
-      setLatestAttempt(attempt);
-    } catch {
-      // Ignore background fetch error
-    } finally {
-      setIsLoadingAttempt(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    loadLatestAttempt();
-  }, [loadLatestAttempt]);
 
   // Clean up object URLs on change
   useEffect(() => {
@@ -163,14 +152,12 @@ export const VerifyIdentity = () => {
     }
   }, [stopCamera]);
 
-  // Switch camera automatically when entering step 2 or 3, and ensure full teardown
+  // Start only after the video step mounts. A cancelled mount must not request camera access.
   useEffect(() => {
-    if ((currentStep === 2 || currentStep === 3) && !selfieBlob) {
-      startCamera();
-    } else {
-      stopCamera();
-    }
+    if ((currentStep !== 2 && currentStep !== 3) || selfieBlob) return;
+    const frame = requestAnimationFrame(() => void startCamera());
     return () => {
+      cancelAnimationFrame(frame);
       stopCamera();
     };
   }, [currentStep, selfieBlob, startCamera, stopCamera]);

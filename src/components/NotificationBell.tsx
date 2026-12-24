@@ -1,3 +1,4 @@
+import { useCurrentMinute } from '../hooks/useCurrentMinute';
 import { useState, useRef, useEffect } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
@@ -101,11 +102,11 @@ export const NotificationBell = () => {
     }
   };
 
+  const now = useCurrentMinute();
   const formatRelativeTime = (dateStr: string) => {
     try {
-      const now = new Date();
       const past = new Date(dateStr);
-      const diffMs = now.getTime() - past.getTime();
+      const diffMs = now - past.getTime();
       const diffMins = Math.floor(diffMs / 60000);
       if (diffMins < 1) return 'Vừa xong';
       if (diffMins < 60) return `${diffMins} phút trước`;

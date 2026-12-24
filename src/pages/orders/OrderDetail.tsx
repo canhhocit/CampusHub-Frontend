@@ -1731,6 +1731,7 @@ export const OrderDetail = () => {
 
             {(isBuyer || isSeller) && (
               <OrderMessagePanel
+                key={order.id}
                 orderId={order.id}
                 isActive={!['COMPLETED', 'CANCELLED', 'REJECTED', 'EXPIRED'].includes(order.status)}
               />

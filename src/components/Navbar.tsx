@@ -68,10 +68,12 @@ export const Navbar = () => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  useEffect(() => {
+  const [lastPath, setLastPath] = useState(location.pathname);
+  if (lastPath !== location.pathname) {
+    setLastPath(location.pathname);
     setMobileMenuOpen(false);
     setUserMenuOpen(false);
-  }, [location.pathname]);
+  }
 
   const { data: pendingData } = usePendingSellingOrdersCount();
   const pendingSellingCount = pendingData?.pendingCount || 0;

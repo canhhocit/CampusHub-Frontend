@@ -1,8 +1,8 @@
-import { useState, useEffect, lazy, Suspense, useCallback } from 'react';
+import { useMarketplaceOptions } from '../../hooks/useMarketplaceOptions';
+import { useState, lazy, Suspense, useCallback } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { axiosInstance } from '../../api/axios';
-import type { PageResponse, Product, Category } from '../../types/marketplace';
-import type { Locker } from '../../types/locker';
+import type { PageResponse, Product } from '../../types/marketplace';
 import { Link, useSearchParams, useNavigate } from 'react-router-dom';
 import {
   Search,
@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { ProductCard } from '../../components/ProductCard';
 import { ProductCardSkeleton } from '../../components/common/Skeleton';
+import { ErrorBoundary } from '../../components/common/ErrorBoundary';
 import { EmptyState } from '../../components/common/EmptyState';
 import { SavedSearchPanel } from '../../components/SavedSearchPanel';
 import { getCategoryLabel } from '../../utils/categoryLabel';
@@ -65,26 +66,18 @@ export const MarketplaceList = () => {
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
   const [lockerSearchTerm, setLockerSearchTerm] = useState('');
 
-  useEffect(() => {
-    setSearchInput(search);
-  }, [search]);
+  // Keep unfinished input when unrelated URL parameters (sort, view) change.
+  const [previous, setPrevious] = useState({ search, minPrice, maxPrice });
+  if (previous.search !== search || previous.minPrice !== minPrice || previous.maxPrice !== maxPrice) {
+    setPrevious({ search, minPrice, maxPrice });
+    if (previous.search !== search) setSearchInput(search);
+    if (previous.minPrice !== minPrice || previous.maxPrice !== maxPrice) {
+      setPriceMinInput(minPrice);
+      setPriceMaxInput(maxPrice);
+    }
+  }
 
-  useEffect(() => {
-    setPriceMinInput(minPrice);
-    setPriceMaxInput(maxPrice);
-  }, [minPrice, maxPrice]);
-
-  const { data: categories } = useQuery<Category[]>({
-    queryKey: ['categories'],
-    queryFn: () => axiosInstance.get('/api/v1/categories').then((res) => res.data),
-  });
-
-  const { data: lockersPage } = useQuery<PageResponse<Locker>>({
-    queryKey: ['lockers-filter'],
-    queryFn: () => axiosInstance.get('/api/v1/lockers?size=50').then((res) => res.data),
-  });
-
-  const lockers = lockersPage?.content || [];
+  const { categories, lockers } = useMarketplaceOptions();
 
   const filteredLockers = lockers.filter((lk) => {
     if (!lockerSearchTerm.trim()) return true;
@@ -97,9 +90,10 @@ export const MarketplaceList = () => {
 
   const { data: productsPage, isLoading, isError, refetch } = useQuery<PageResponse<Product>>({
     queryKey: ['products', page, categoryId, search, minPrice, maxPrice, listingType, lockerId, sort, direction],
-    queryFn: () =>
+    queryFn: ({ signal }) =>
       axiosInstance
         .get('/api/v1/products', {
+          signal,
           params: {
             page,
             size: 16,
@@ -783,19 +777,26 @@ export const MarketplaceList = () => {
       </div>
 
       {viewMode === 'gallery' && !!productsPage?.content.length && (
-        <Suspense
-          fallback={
-            <div className="fixed inset-0 z-50 bg-[#2C2933] text-[#F2ECE2] flex items-center justify-center font-mono text-xs uppercase tracking-widest">
-              Đang mở không gian 3D…
-            </div>
-          }
-        >
-          <CurvedGallery3D
-            products={productsPage.content}
-            onClose={handleCloseGallery}
-            onOpenProduct={handleOpenGalleryProduct}
-          />
-        </Suspense>
+        <ErrorBoundary fallback={
+          <div role="dialog" aria-label="Xem 3D" className="fixed inset-0 z-50 grid place-content-center gap-4 bg-surface p-6 text-center">
+            <p>Không mở được chế độ 3D.</p>
+            <button className="min-h-11 underline" onClick={handleCloseGallery}>Quay lại danh sách</button>
+          </div>
+        }>
+          <Suspense
+            fallback={
+              <div className="fixed inset-0 z-50 bg-[#2C2933] text-[#F2ECE2] flex items-center justify-center font-mono text-xs uppercase tracking-widest">
+                Đang mở không gian 3D…
+              </div>
+            }
+          >
+            <CurvedGallery3D
+              products={productsPage.content}
+              onClose={handleCloseGallery}
+              onOpenProduct={handleOpenGalleryProduct}
+            />
+          </Suspense>
+        </ErrorBoundary>
       )}
     </div>
   );

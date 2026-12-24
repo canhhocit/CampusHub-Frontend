@@ -102,6 +102,7 @@ export const SmartLocker3D = ({
   const sensorWarnRef = useRef<boolean>(sensorWarning);
   const alertCodesRef = useRef<string[]>(alertCodes);
   const onSelectRef = useRef(onSelectCompartment);
+  const invalidateRef = useRef<(() => void) | null>(null);
 
   const [hoveredCode, setHoveredCode] = useState<string | null>(null);
 
@@ -114,6 +115,7 @@ export const SmartLocker3D = ({
     sensorWarnRef.current = sensorWarning;
     alertCodesRef.current = alertCodes;
     onSelectRef.current = onSelectCompartment;
+    invalidateRef.current?.();
   }, [
     alertCodes,
     compartments,
@@ -436,13 +438,28 @@ export const SmartLocker3D = ({
           renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
           camera.aspect = w / h;
           camera.updateProjectionMatrix();
+          requestRender();
         }
       }
     });
     resizeObserver.observe(container);
 
-    let rafId = 0;
-    const animate = (timeMs: number) => {
+    let rafId: number | undefined;
+    let visible = false;
+    function requestRender() {
+      if (visible && rafId === undefined) rafId = requestAnimationFrame(animate);
+    }
+    const visibility = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) requestRender();
+    });
+    visibility.observe(container);
+    invalidateRef.current = requestRender;
+    controls.addEventListener('change', requestRender);
+
+    function animate(timeMs: number) {
+      rafId = undefined;
+      if (!visible) return;
       const blink = Math.sin(timeMs * 0.008) > 0;
 
       for (const comp of compsRef.current) {
@@ -459,6 +476,8 @@ export const SmartLocker3D = ({
         } else {
           node.currentAngle += (node.targetAngle - node.currentAngle) * 0.14;
         }
+        if (isOpen || hasAlert || Math.abs(node.currentAngle - node.targetAngle) > 0.0001) requestRender();
+        else node.currentAngle = node.targetAngle;
         node.pivot.rotation.y = node.currentAngle;
 
         // Parcel visibility
@@ -484,13 +503,13 @@ export const SmartLocker3D = ({
 
       controls.update();
       renderer.render(scene, camera);
-      rafId = requestAnimationFrame(animate);
-    };
-
-    rafId = requestAnimationFrame(animate);
+    }
 
     return () => {
-      cancelAnimationFrame(rafId);
+      invalidateRef.current = null;
+      visibility.disconnect();
+      controls.removeEventListener('change', requestRender);
+      if (rafId !== undefined) cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
       renderer.domElement.removeEventListener('pointermove', onPointerMove);
       renderer.domElement.removeEventListener('pointerdown', onPointerDown);

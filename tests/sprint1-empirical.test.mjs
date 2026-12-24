@@ -84,7 +84,7 @@ test('UP-01: Navbar mobile drawer modal, scroll-locking and ESC trap', () => {
   // Route change cleanup
   assert.match(
     code,
-    /useEffect\(\(\) => \{[\s\S]*?setMobileMenuOpen\(false\);[\s\S]*?setUserMenuOpen\(false\);[\s\S]*?\}, \[location\.pathname\]\);/,
+    /if \(lastPath !== location\.pathname\) \{\s*setLastPath\(location\.pathname\);\s*setMobileMenuOpen\(false\);\s*setUserMenuOpen\(false\);/,
     'Navigation must automatically dismiss mobile menu'
   );
 });
@@ -166,7 +166,7 @@ test('UP-07: SellingOrders slot availability and disabled state', () => {
 });
 
 test('UP-12: Zero emoji in all sprint 1 components', () => {
-  const emojiRegex = /[\uD83C-\uDBFF\uDC00-\uDFFF\u2600-\u27BF\u2794-\u27BF]/;
+  const emojiRegex = /[\u{1F000}-\u{10FFFF}\u2600-\u27BF]/u;
   const files = [
     'src/components/Navbar.tsx',
     'src/components/UserLayout.tsx',

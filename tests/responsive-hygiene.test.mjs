@@ -44,7 +44,7 @@ test('RESP-05: MyListings status tabs scroll cleanly and AdminPayouts quick pres
   assert.match(adminPayouts, /flex flex-wrap items-center gap-2[\s\S]*?Gợi ý nhanh:/);
 });
 
-test('RESP-06: SmartLockerSimulator stacks with vertical gap on < lg and LockerList/AdminDashboard/CompartmentGrid adapt on 375px', () => {
+test('RESP-06: SmartLockerSimulator stacks with vertical gap on < lg and LockerList/AdminDashboard/demo doors adapt on 375px', () => {
   const sim = read('src/pages/kiosk/SmartLockerSimulator.tsx');
   assert.match(sim, /flex flex-col gap-6[\s\S]*?lg:grid/);
 
@@ -54,8 +54,9 @@ test('RESP-06: SmartLockerSimulator stacks with vertical gap on < lg and LockerL
   const adminDash = read('src/pages/admin/AdminDashboard.tsx');
   assert.match(adminDash, /grid grid-cols-1 sm:grid-cols-3 gap-3 text-center/);
 
-  const compGrid = read('src/components/kiosk/light/CompartmentGrid.tsx');
-  assert.match(compGrid, /mb-3 flex flex-wrap items-center justify-between gap-2/);
+  const cabinet = read('src/pages/kiosk/locker-demo.css');
+  assert.match(cabinet, /\.demo-doors\s*\{[^}]*grid-template-columns:\s*repeat\(4,\s*1fr\)/);
+  assert.match(cabinet, /@media \(max-width:1023px\)[\s\S]*?\.demo-cabinet/);
 });
 
 test('RESP-07: MarketplaceList uses quickKeywords, >=44px mobile controls, and scrollbar-thin is defined in CSS', () => {

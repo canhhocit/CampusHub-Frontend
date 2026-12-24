@@ -41,11 +41,11 @@ export const Register = () => {
   }, [user, navigate]);
 
   // Max birthdate for 13 years old (memoized for render purity)
-  const maxBirthDate = useMemo(() => {
+  const [maxBirthDate] = useState(() => {
     return new Date(Date.now() - 13 * 365.25 * 24 * 60 * 60 * 1000)
       .toISOString()
       .split('T')[0];
-  }, []);
+  });
 
   // UP-02: Password strength meter matching WCAG
   const passwordStrength = useMemo(() => {

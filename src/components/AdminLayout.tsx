@@ -38,7 +38,9 @@ export const AdminLayout = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const { user, logout } = useAuth();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [menuPath, setMenuPath] = useState<string | null>(null);
+  const mobileMenuOpen = menuPath === location.pathname;
+  if (menuPath && !mobileMenuOpen) setMenuPath(null);
   const [currentTime, setCurrentTime] = useState<string>('');
 
   useEffect(() => {
@@ -61,10 +63,6 @@ export const AdminLayout = () => {
     const interval = setInterval(updateTime, 15000);
     return () => clearInterval(interval);
   }, []);
-
-  useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [location.pathname]);
 
   const navSections: NavSection[] = [
     {
@@ -151,7 +149,7 @@ export const AdminLayout = () => {
       {mobileMenuOpen && (
         <div
           className="fixed inset-0 bg-slate-950/50 backdrop-blur-xs z-40 md:hidden transition-opacity"
-          onClick={() => setMobileMenuOpen(false)}
+          onClick={() => setMenuPath(null)}
         />
       )}
 
@@ -177,7 +175,7 @@ export const AdminLayout = () => {
             </Link>
 
             <button
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={() => setMenuPath(null)}
               className="md:hidden text-slate-400 hover:text-white p-1.5 rounded-lg"
               aria-label="Đóng thanh điều hướng"
             >
@@ -252,7 +250,7 @@ export const AdminLayout = () => {
         <header className="h-16 bg-white/95 backdrop-blur-md border-b border-slate-200/90 sticky top-0 z-30 px-4 sm:px-6 lg:px-8 flex items-center justify-between print:hidden">
           <div className="flex items-center gap-3 min-w-0">
             <button
-              onClick={() => setMobileMenuOpen(true)}
+              onClick={() => setMenuPath(location.pathname)}
               className="md:hidden p-2 text-slate-600 hover:text-slate-950 hover:bg-slate-100 rounded-lg"
               aria-label="Mở thanh điều hướng"
             >

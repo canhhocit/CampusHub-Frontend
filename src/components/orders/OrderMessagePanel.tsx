@@ -5,6 +5,7 @@ import { LoaderCircle, MessageSquare, Send } from 'lucide-react';
 import { createOrderMessage, getOrderMessages, markOrderMessagesRead } from '../../api/orderMessages';
 import type { OrderMessageResponse } from '../../types/orderMessage';
 
+const EMPTY_MESSAGES: OrderMessageResponse[] = [];
 const MESSAGE_PAGE_SIZE = 30;
 
 function createClientMessageId(): string {
@@ -18,7 +19,7 @@ function createClientMessageId(): string {
   });
 }
 
-export function getOrderMessageValidationError(body: string): string | null {
+function getOrderMessageValidationError(body: string): string | null {
   const trimmed = body.trim();
   if (!trimmed) return 'Nhập nội dung tin nhắn trước khi gửi.';
   if (trimmed.length > 1000) return 'Tin nhắn không được dài quá 1000 ký tự.';
@@ -59,24 +60,17 @@ export function OrderMessagePanel({ orderId, isActive }: { orderId: number; isAc
     return () => document.removeEventListener('visibilitychange', updateVisibility);
   }, []);
 
-  useEffect(() => {
-    setOlderMessages([]);
-    setOlderPageLoaded(false);
-    setHasMoreOlder(false);
-    readThroughIds.current.clear();
-  }, [orderId]);
-
   const messagesQuery = useQuery<OrderMessageResponse[]>({
     queryKey: ['order-messages', orderId],
     queryFn: () => getOrderMessages(orderId),
     refetchInterval: () => (isActive && isDocumentVisible ? 20000 : false),
   });
-  const newestMessages = messagesQuery.data ?? [];
+  const newestMessages = messagesQuery.data ?? EMPTY_MESSAGES;
   const messages = mergeMessages(olderMessages, newestMessages);
   const earliestMessageId = messages[0]?.id;
   const canLoadOlder = olderPageLoaded ? hasMoreOlder : newestMessages.length === MESSAGE_PAGE_SIZE;
 
-  const markReadMutation = useMutation({
+  const { mutate: markRead } = useMutation({
     mutationFn: (throughMessageId: number) => markOrderMessagesRead(orderId, throughMessageId),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['notifications-unread-count'] }),
   });
@@ -86,9 +80,9 @@ export function OrderMessagePanel({ orderId, isActive }: { orderId: number; isAc
     const latestIncoming = newestMessages.filter((message) => !message.sentByMe).at(-1);
     if (latestIncoming && !readThroughIds.current.has(latestIncoming.id)) {
       readThroughIds.current.add(latestIncoming.id);
-      markReadMutation.mutate(latestIncoming.id);
+      markRead(latestIncoming.id);
     }
-  }, [messagesQuery.isSuccess, newestMessages, markReadMutation]);
+  }, [messagesQuery.isSuccess, newestMessages, markRead]);
 
   const olderMessagesMutation = useMutation({
     mutationFn: () => getOrderMessages(orderId, earliestMessageId),

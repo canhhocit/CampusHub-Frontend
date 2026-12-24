@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { userApi, type UserProfile } from '../../api/userApi';
@@ -36,15 +36,10 @@ export const ProfilePage: React.FC = () => {
   });
 
   // Edit Full Name Form State
-  const [fullName, setFullName] = useState('');
+  const [draftName, setFullName] = useState<string>();
+  const fullName = draftName ?? profile?.fullName ?? '';
   const [nameSuccessMsg, setNameSuccessMsg] = useState('');
   const [nameErrorMsg, setNameErrorMsg] = useState('');
-
-  useEffect(() => {
-    if (profile?.fullName) {
-      setFullName(profile.fullName);
-    }
-  }, [profile?.fullName]);
 
   // Update Profile Mutation
   const updateProfileMutation = useMutation({
@@ -52,6 +47,7 @@ export const ProfilePage: React.FC = () => {
     onSuccess: (updated) => {
       setNameSuccessMsg('Cập nhật họ và tên thành công!');
       setNameErrorMsg('');
+      setFullName(undefined);
       queryClient.setQueryData(['user-profile'], updated);
       queryClient.invalidateQueries({ queryKey: ['auth-me'] });
       setTimeout(() => setNameSuccessMsg(''), 4000);

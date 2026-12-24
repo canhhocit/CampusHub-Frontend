@@ -1,8 +1,11 @@
+import { useCurrentMinute } from '../hooks/useCurrentMinute';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { Product } from '../types/marketplace';
 import { ImageOff, ShieldCheck, MapPin } from 'lucide-react';
 import { getCategoryLabel } from '../utils/categoryLabel';
+
+const formatPrice = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format;
 
 interface ProductCardProps {
   product: Product;
@@ -13,14 +16,10 @@ export const ProductCard = ({ product }: ProductCardProps) => {
   const isRentOnly = product.listingType === 'RENT';
   const primaryPrice = isRentOnly ? product.rentPricePerDay : product.price;
 
-  const formatPrice = (price: number) => {
-    return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(price);
-  };
-
+  const now = useCurrentMinute();
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
-    const now = new Date();
-    const diffInHours = Math.floor((now.getTime() - date.getTime()) / (1000 * 60 * 60));
+    const diffInHours = Math.floor((now - date.getTime()) / (1000 * 60 * 60));
 
     if (diffInHours < 1) return 'Vừa xong';
     if (diffInHours < 24) return `${diffInHours} giờ trước`;
@@ -43,6 +42,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
               alt={product.title}
               className="block h-full w-full object-cover transition-transform duration-200 ease-out group-hover:scale-[1.02]"
               loading="lazy"
+              decoding="async"
             />
           ) : (
             <div className="flex flex-col items-center justify-center gap-1 p-4 text-center text-[#7A6A55]">
