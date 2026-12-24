@@ -130,7 +130,7 @@ test('order detail renders all history and gates creation on a successful disput
   assert.match(source, /queryFn: \(\) => getOrderDisputes\(id!\)/);
   assert.match(source, /orderDisputes\?\.map\(/);
   assert.match(source, /orderDispute\.statusDescription/);
-  assert.match(source, /canCreateOrderDispute\(isBuyer, order\.status, disputesLoaded \? orderDisputes : undefined\)/);
+  assert.match(source, /canCreateOrderDispute\(isBuyer \|\| isSeller, order\.status, disputesLoaded \? orderDisputes : undefined\)/);
   const modal = readFileSync(new URL('../src/components/dispute/DisputeModal.tsx', import.meta.url), 'utf8');
   assert.match(modal, /queryKey: \['order-dispute', String\(orderId\)\]/);
 });

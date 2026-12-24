@@ -119,33 +119,83 @@ export const MyListings = () => {
     setSearchParams({ page: '0' });
   };
 
-  const renderStatusBadge = (status: ProductStatus) => {
-    switch (status) {
+  const renderStatusBadge = (p: Product) => {
+    switch (p.status) {
       case 'ACTIVE':
+        if (p.listingType === 'RENT') {
+          return (
+            <span className="px-2.5 py-1 inline-flex items-center gap-1 text-[11px] font-semibold rounded-full bg-[#EBF5FB] text-[#097CBC]">
+              <CheckCircle2 size={12} /> Đang cho thuê
+            </span>
+          );
+        }
+        if (p.listingType === 'BOTH') {
+          return (
+            <span className="px-2.5 py-1 inline-flex items-center gap-1 text-[11px] font-semibold rounded-full bg-[#F3EDFB] text-[#7B3FC7]">
+              <CheckCircle2 size={12} /> Bán &amp; thuê
+            </span>
+          );
+        }
         return (
-          <span className="px-2.5 py-1 inline-flex items-center gap-1 text-xs font-bold rounded-none bg-emerald-50 text-[#0F6B52] border border-emerald-200">
+          <span className="px-2.5 py-1 inline-flex items-center gap-1 text-[11px] font-semibold rounded-full bg-[#EDF7ED] text-[#0F8309]">
             <CheckCircle2 size={12} /> Đang bán
+          </span>
+        );
+      case 'RENTED':
+        return (
+          <span className="px-2.5 py-1 inline-flex items-center gap-1 text-[11px] font-semibold rounded-full bg-[#EBF5FB] text-[#097CBC]">
+            <Tag size={12} /> Đang được thuê
           </span>
         );
       case 'SOLD':
         return (
-          <span className="px-2.5 py-1 inline-flex items-center gap-1 text-xs font-bold rounded-none bg-[#F2F1EC] text-slate-700 border border-[#D8D6D0]">
+          <span className="px-2.5 py-1 inline-flex items-center gap-1 text-[11px] font-semibold rounded-full bg-[#F7F7F7] text-[#6A6A6A]">
             <Tag size={12} /> Đã bán
           </span>
         );
       case 'HIDDEN':
         return (
-          <span className="px-2.5 py-1 inline-flex items-center gap-1 text-xs font-bold rounded-none bg-amber-50 text-amber-700 border border-amber-200">
+          <span className="px-2.5 py-1 inline-flex items-center gap-1 text-[11px] font-semibold rounded-full bg-[#FDF6E7] text-[#946200]">
             <EyeOff size={12} /> Đang ẩn
           </span>
         );
       default:
         return (
           <span className="px-2.5 py-1 inline-flex text-xs font-semibold rounded-none bg-[#F2F1EC] text-[#111111]">
-            {status}
+            {p.status}
           </span>
         );
     }
+  };
+
+  const renderListingPrice = (p: Product) => {
+    if (p.listingType === 'RENT') {
+      return (
+        <div>
+          <span className="font-bold text-sky-700 text-sm">
+            {formatPrice(Number(p.rentPricePerDay || 0))}/ngày
+          </span>
+          {Boolean(p.depositAmount && p.depositAmount > 0) && (
+            <span className="block text-[11px] font-normal text-[#5C5B57]">
+              Cọc: {formatPrice(Number(p.depositAmount))}
+            </span>
+          )}
+        </div>
+      );
+    }
+    if (p.listingType === 'BOTH') {
+      return (
+        <div>
+          <span className="font-bold text-[#0F6B52] text-sm">{formatPrice(p.price)}</span>
+          {Boolean(p.rentPricePerDay && p.rentPricePerDay > 0) && (
+            <span className="block text-[11px] font-normal text-sky-700">
+              Thuê: {formatPrice(Number(p.rentPricePerDay))}/ngày
+            </span>
+          )}
+        </div>
+      );
+    }
+    return <span className="font-bold text-[#0F6B52] text-sm">{formatPrice(p.price)}</span>;
   };
 
   const formatPrice = (price: number) => {
@@ -153,60 +203,60 @@ export const MyListings = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAFAF8] py-6 sm:py-8 font-sans">
-      <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+    <div className="min-h-screen bg-white py-6 sm:py-8 font-sans">
+      <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         {/* Unified Hub Navigation Tabs */}
         <UserNavTabs />
 
         {/* Page Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
-            <h1 className="text-xl sm:text-2xl font-extrabold text-[#111111] tracking-tight">
-              Quản lý tin đăng bán
+            <h1 className="text-[22px] sm:text-[26px] font-bold text-[#222222] tracking-tight">
+              Quản lý tin đăng
             </h1>
-            <p className="text-xs sm:text-sm text-[#5C5B57] mt-0.5">
-              Theo dõi tình trạng hiển thị, cập nhật giá bán và điều chỉnh thông tin món đồ của bạn
+            <p className="text-sm text-[#6A6A6A] mt-0.5">
+              Theo dõi tình trạng hiển thị, giá bán/cho thuê và điều chỉnh thông tin món đồ của bạn
             </p>
           </div>
 
           {/* Status Filter Tabs */}
-          <div className="flex items-center gap-1 bg-white p-1 rounded-none border border-[#D8D6D0] text-xs font-bold overflow-x-auto no-scrollbar max-w-full">
+          <div className="flex items-center gap-1 bg-[#F7F7F7] p-1 rounded-full border border-[#DDDDDD] text-xs font-semibold overflow-x-auto no-scrollbar max-w-full">
             <button
               onClick={() => changeStatusTab('ALL')}
-              className={`px-3 py-1.5 min-h-[40px] rounded-none whitespace-nowrap shrink-0 transition ${
+              className={`px-3.5 py-1.5 min-h-[36px] rounded-full whitespace-nowrap shrink-0 transition ${
  statusTab === 'ALL'
- ? 'bg-[#0F6B52] text-white '
- : 'text-[#5C5B57] hover:text-[#111111]'
+ ? 'bg-[#222222] text-white'
+ : 'text-[#6A6A6A] hover:text-[#222222]'
  }`}
             >
               Tất cả ({pageData?.totalElements || 0})
             </button>
             <button
               onClick={() => changeStatusTab('ACTIVE')}
-              className={`px-3 py-1.5 min-h-[40px] rounded-none whitespace-nowrap shrink-0 transition ${
+              className={`px-3.5 py-1.5 min-h-[36px] rounded-full whitespace-nowrap shrink-0 transition ${
  statusTab === 'ACTIVE'
- ? 'bg-[#0F6B52] text-white '
- : 'text-[#5C5B57] hover:text-[#111111]'
+ ? 'bg-[#222222] text-white'
+ : 'text-[#6A6A6A] hover:text-[#222222]'
  }`}
             >
-              Đang bán
+              Đang hiển thị
             </button>
             <button
               onClick={() => changeStatusTab('HIDDEN')}
-              className={`px-3 py-1.5 min-h-[40px] rounded-none whitespace-nowrap shrink-0 transition ${
+              className={`px-3.5 py-1.5 min-h-[36px] rounded-full whitespace-nowrap shrink-0 transition ${
  statusTab === 'HIDDEN'
- ? 'bg-[#0F6B52] text-white '
- : 'text-[#5C5B57] hover:text-[#111111]'
+ ? 'bg-[#222222] text-white'
+ : 'text-[#6A6A6A] hover:text-[#222222]'
  }`}
             >
               Đang ẩn
             </button>
             <button
               onClick={() => changeStatusTab('SOLD')}
-              className={`px-3 py-1.5 min-h-[40px] rounded-none whitespace-nowrap shrink-0 transition ${
+              className={`px-3.5 py-1.5 min-h-[36px] rounded-full whitespace-nowrap shrink-0 transition ${
  statusTab === 'SOLD'
- ? 'bg-[#0F6B52] text-white '
- : 'text-[#5C5B57] hover:text-[#111111]'
+ ? 'bg-[#222222] text-white'
+ : 'text-[#6A6A6A] hover:text-[#222222]'
  }`}
             >
               Đã bán
@@ -263,10 +313,10 @@ export const MyListings = () => {
             }}
           />
         ) : (
-          <div className="bg-white border border-[#D8D6D0] rounded-none overflow-hidden">
+          <div className="bg-white border border-[#DDDDDD] rounded-[14px] overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-[#D8D6D0]">
-                <thead className="bg-[#FAFAF8] text-[11px] font-bold text-[#5C5B57] uppercase tracking-wider">
+              <table className="min-w-full divide-y divide-[#DDDDDD]">
+                <thead className="bg-[#F7F7F7] text-[12px] font-semibold text-[#6A6A6A]">
                   <tr>
                     <th className="px-5 py-3.5 text-left">Sản phẩm</th>
                     <th className="px-5 py-3.5 text-left">Giá niêm yết</th>
@@ -304,11 +354,11 @@ export const MyListings = () => {
                           </div>
                         </div>
                       </td>
-                      <td className="px-5 py-3.5 whitespace-nowrap font-bold text-[#0F6B52] text-sm">
-                        {formatPrice(p.price)}
+                      <td className="px-5 py-3.5 whitespace-nowrap">
+                        {renderListingPrice(p)}
                       </td>
                       <td className="px-5 py-3.5 whitespace-nowrap">
-                        {renderStatusBadge(p.status)}
+                        {renderStatusBadge(p)}
                       </td>
                       <td className="px-5 py-3.5 whitespace-nowrap text-[#5C5B57]">
                         {new Date(p.updatedAt).toLocaleDateString('vi-VN')}
@@ -354,7 +404,7 @@ export const MyListings = () => {
                           </button>
                         )}
 
-                        {(p.status === 'ACTIVE' || p.status === 'HIDDEN') && (
+                        {(p.status === 'ACTIVE' || p.status === 'HIDDEN') && p.listingType !== 'RENT' && (
                           <button
                             onClick={() => handleOpenStatusConfirm(p, 'SOLD')}
                             disabled={statusMutation.isPending}

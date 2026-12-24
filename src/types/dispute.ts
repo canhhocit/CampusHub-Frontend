@@ -4,17 +4,40 @@ export type DisputeReason =
   | 'WRONG_ITEM'
   | 'COUNTERFEIT'
   | 'NOT_AS_DESCRIBED'
+  | 'NOT_RETURNED'
+  | 'MISSING_PARTS'
+  | 'LOCKER_FAILURE'
   | 'OTHER';
 
 export type DisputeStatus =
   | 'OPEN'
   | 'RESOLVED_REFUND_BUYER'
   | 'RESOLVED_PAYOUT_SELLER'
+  | 'RECONCILIATION_REQUIRED'
+  | 'RECONCILED'
   | 'CANCELLED';
 
 export interface DisputeResponse {
   id: number;
   orderId: number;
+  creatorUsername: string;
+  responseUntil?: string;
+  proposalVersion: number;
+  proposalBy?: string;
+  proposalNote?: string;
+  proposalResolution?: DisputeStatus;
+  verifiedDamage: number;
+  proposedCompensation: number;
+  lost: boolean;
+  releaseRequested: boolean;
+  orderStatus: string;
+  orderType: string;
+  sellerPayout: number;
+  depositAmount: number;
+  platformFee: number;
+  dueReturnAt?: string;
+  returnDepositAt?: string;
+  returnPickedUpAt?: string;
   orderNumber: string;
   productId: number | null;
   productTitle: string | null;

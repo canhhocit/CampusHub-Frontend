@@ -256,17 +256,17 @@ export const MarketplaceList = () => {
                   <Lock size={12} /> Thử dùng tủ
                 </Link>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#2C241B]">
+              <h1 className="text-[24px] sm:text-[28px] font-bold tracking-tight leading-[1.3] text-[#222222]">
                 Chợ sinh viên CampusHub
               </h1>
-              <p className="font-serif-editorial italic text-sm sm:text-[15px] text-[#514537] max-w-2xl">
+              <p className="text-sm sm:text-[15px] text-[#6A6A6A] max-w-2xl">
                 Mua bán &amp; cho thuê đồ dùng học tập trong khuôn viên trường — kiểm tra hàng tại tủ trước khi giải ngân.
               </p>
             </div>
 
             {/* Listing Type Segmented Control */}
             <div className="lg:col-span-5 flex lg:justify-end">
-              <div className="grid grid-cols-2 w-full sm:w-auto sm:flex items-center rounded-3xl border border-[#DFD3BE] bg-[#F5EFE2] p-1">
+              <div className="grid grid-cols-2 w-full sm:w-auto sm:flex items-center rounded-full border border-[#DDDDDD] bg-[#F7F7F7] p-1">
                 {[
                   { value: '', label: 'Tất cả' },
                   { value: 'SALE', label: 'Mua đứt' },
@@ -278,10 +278,10 @@ export const MarketplaceList = () => {
                     type="button"
                     aria-pressed={listingType === opt.value}
                     onClick={() => handleListingTypeSelect(opt.value)}
-                    className={`rounded-full px-2.5 min-h-10 text-xs font-medium transition-colors ${
+                    className={`rounded-full px-3 min-h-9 text-[13px] font-medium transition-colors ${
                       listingType === opt.value
-                        ? 'bg-[#2C241B] text-[#FAF5EB] font-semibold'
-                        : 'text-[#5C4F3E] hover:text-[#2C241B]'
+                        ? 'bg-[#222222] text-white font-semibold'
+                        : 'text-[#6A6A6A] hover:text-[#222222]'
                     }`}
                   >
                     {opt.label}
@@ -322,36 +322,33 @@ export const MarketplaceList = () => {
             </div>
           </form>
 
-          {/* Horizontal Category Index Tabs */}
+          {/* Horizontal Category Index Tabs — Odyssey clean hairline strip */}
           {categories && categories.length > 0 && (
-            <div className="h-scroller items-center gap-0 border-t border-[#DFD3BE] no-scrollbar -mb-px">
+            <div className="h-scroller items-center gap-1 border-t border-[#DDDDDD] no-scrollbar -mb-px">
               <button
                 type="button"
                 onClick={() => handleCategorySelect('')}
-                className={`px-3.5 py-3 text-[13px] border-b-2 shrink-0 transition-colors ${
+                className={`px-3.5 py-3 text-[14px] border-b-2 shrink-0 transition-colors ${
                   !categoryId
-                    ? 'border-[#2C241B] text-[#2C241B] font-semibold bg-[#F5EFE2]'
-                    : 'border-transparent text-[#5C4F3E] hover:text-[#2C241B] hover:border-[#D5C7AE] font-medium'
+                    ? 'border-[#222222] text-[#222222] font-semibold'
+                    : 'border-transparent text-[#6A6A6A] hover:text-[#222222] hover:border-[#DDDDDD] font-medium'
                 }`}
               >
-                <span className="font-mono text-[10px] text-[#7A6A55] mr-1.5">00</span>
                 Tất cả danh mục
               </button>
-              {categories.map((cat, idx) => {
+              {categories.map((cat) => {
                 const isSelected = categoryId === cat.id.toString();
-                const num = String(idx + 1).padStart(2, '0');
                 return (
                   <button
                     key={cat.id}
                     type="button"
                     onClick={() => handleCategorySelect(cat.id.toString())}
-                    className={`px-3.5 py-3 text-[13px] border-b-2 shrink-0 transition-colors ${
+                    className={`px-3.5 py-3 text-[14px] border-b-2 shrink-0 transition-colors ${
                       isSelected
-                        ? 'border-[#2C241B] text-[#2C241B] font-semibold bg-[#F5EFE2]'
-                        : 'border-transparent text-[#5C4F3E] hover:text-[#2C241B] hover:border-[#D5C7AE] font-medium'
+                        ? 'border-[#222222] text-[#222222] font-semibold'
+                        : 'border-transparent text-[#6A6A6A] hover:text-[#222222] hover:border-[#DDDDDD] font-medium'
                     }`}
                   >
-                    <span className="font-mono text-[10px] text-[#8E8C86] mr-1.5">{num}</span>
                     {getCategoryLabel(cat)}
                   </button>
                 );

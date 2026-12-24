@@ -1,4 +1,5 @@
 import { useMarketplaceOptions } from '../../hooks/useMarketplaceOptions';
+import { CurrencyInput } from '../../components/common/CurrencyInput';
 import { useState, useRef, useEffect } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { axiosInstance } from '../../api/axios';
@@ -459,23 +460,13 @@ const ProductEditor = ({ id }: { id?: string }) => {
                 <label className="text-xs font-bold text-slate-700 block mb-1">
                   Giá bán (VNĐ) <span className="text-rose-500">*</span>
                 </label>
-                <div className="relative">
-                  <input
-                    type="number"
-                    {...register('price', { valueAsNumber: true })}
-                    placeholder="0"
-                    step="1000"
-                    min="0"
-                    className="w-full pl-9 pr-16 py-2.5 border border-[#D8D6D0] rounded-none text-sm font-bold text-[#111111] focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 focus:outline-hidden"
-                  />
-                  <span className="absolute left-3 top-2.5 text-slate-400 font-bold text-sm">₫</span>
-                  <span className="absolute right-3.5 top-2.5 text-xs text-slate-400 font-medium">
-                    VNĐ
-                  </span>
-                </div>
-                <p className="text-[11px] text-[#5C5B57] mt-1">
-                  Định dạng: <strong>{new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(currentPrice)}</strong>
-                </p>
+                <CurrencyInput
+                  ariaLabel="Giá bán (VNĐ)"
+                  value={currentPrice}
+                  onChange={(val) => setValue('price', val, { shouldValidate: true, shouldDirty: true })}
+                  placeholder="Ví dụ: 50.000"
+                  suffix="VNĐ"
+                />
                 {errors.price && (
                   <p className="text-rose-600 text-[11px] mt-1 font-medium">{errors.price.message}</p>
                 )}
@@ -489,41 +480,28 @@ const ProductEditor = ({ id }: { id?: string }) => {
                   <label className="text-xs font-bold text-slate-700 block mb-1">
                     Giá thuê / ngày (VNĐ) <span className="text-rose-500">*</span>
                   </label>
-                  <div className="relative">
-                    <input
-                      type="number"
-                      {...register('rentPricePerDay', { valueAsNumber: true })}
-                      placeholder="0"
-                      step="1000"
-                      min="0"
-                      className="w-full pl-9 pr-16 py-2.5 border border-[#D8D6D0] rounded-none text-sm font-bold text-[#111111] focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 focus:outline-hidden bg-white"
-                    />
-                    <span className="absolute left-3 top-2.5 text-slate-400 font-bold text-sm">₫</span>
-                    <span className="absolute right-3.5 top-2.5 text-xs text-slate-400 font-medium">/ngày</span>
-                  </div>
-                  <p className="text-[10px] text-[#5C5B57] mt-1">
-                    {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(currentRentPrice)} / ngày
-                  </p>
+                  <CurrencyInput
+                    ariaLabel="Giá thuê mỗi ngày (VNĐ)"
+                    value={currentRentPrice}
+                    onChange={(val) => setValue('rentPricePerDay', val, { shouldValidate: true, shouldDirty: true })}
+                    placeholder="Ví dụ: 15.000"
+                    suffix="/ngày"
+                  />
                 </div>
 
                 <div>
                   <label className="text-xs font-bold text-slate-700 block mb-1">
                     Tiền đặt cọc bảo đảm (VNĐ) <span className="text-rose-500">*</span>
                   </label>
-                  <div className="relative">
-                    <input
-                      type="number"
-                      {...register('depositAmount', { valueAsNumber: true })}
-                      placeholder="0"
-                      step="1000"
-                      min="0"
-                      className="w-full pl-9 pr-16 py-2.5 border border-[#D8D6D0] rounded-none text-sm font-bold text-[#111111] focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 focus:outline-hidden bg-white"
-                    />
-                    <span className="absolute left-3 top-2.5 text-slate-400 font-bold text-sm">₫</span>
-                    <span className="absolute right-3.5 top-2.5 text-xs text-slate-400 font-medium">VNĐ</span>
-                  </div>
-                  <p className="text-[10px] text-[#5C5B57] mt-1">
-                    Hoàn trả: {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(currentDeposit)} khi trả đồ
+                  <CurrencyInput
+                    ariaLabel="Tiền đặt cọc bảo đảm (VNĐ)"
+                    value={currentDeposit}
+                    onChange={(val) => setValue('depositAmount', val, { shouldValidate: true, shouldDirty: true })}
+                    placeholder="Ví dụ: 50.000"
+                    suffix="VNĐ"
+                  />
+                  <p className="text-[11px] text-[#5C5B57] mt-1">
+                    Hoàn trả tự động vào ví người thuê khi trả đồ.
                   </p>
                 </div>
               </div>

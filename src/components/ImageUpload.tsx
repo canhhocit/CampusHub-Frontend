@@ -23,6 +23,8 @@ export const ImageUpload = ({
 }: ImageUploadProps) => {
   const [isDragging, setIsDragging] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [showUrlInput, setShowUrlInput] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -36,15 +38,24 @@ export const ImageUpload = ({
         console.error('Error in onFileSelected callback:', e);
       }
     }
+    const localPreview = URL.createObjectURL(file);
+    setPreviewUrl(localPreview);
+    setUploadProgress(5);
     setIsUploading(true);
 
     try {
-      const url = await uploadImageToCloudinary(file);
+      const url = await uploadImageToCloudinary(file, (percent) => {
+        setUploadProgress(percent);
+      });
+      setUploadProgress(100);
       onChange(url);
     } catch (err: any) {
       setUploadError(err.message || 'Không thể tải ảnh lên.');
     } finally {
       setIsUploading(false);
+      setUploadProgress(0);
+      setPreviewUrl(null);
+      URL.revokeObjectURL(localPreview);
       if (fileInputRef.current) {
         fileInputRef.current.value = '';
       }
@@ -121,37 +132,64 @@ export const ImageUpload = ({
 
       {/* Image Preview if available */}
       {value ? (
-        <div className="relative rounded-none border border-[#D8D6D0] bg-[#FAFAF8] overflow-hidden group">
-          <div className="relative h-56 sm:h-64 w-full flex items-center justify-center bg-[#F2F1EC]">
+        <div className="relative rounded-[14px] border border-[#DDDDDD] bg-white overflow-hidden group">
+          <div className="relative h-56 sm:h-64 w-full flex items-center justify-center bg-[#F7F7F7]">
             <img
-              src={value}
+              src={isUploading && previewUrl ? previewUrl : value}
               alt="Ảnh đính kèm"
-              className="w-full h-full object-contain"
+              className={`w-full h-full object-contain transition-all duration-300 ${
+                isUploading ? 'blur-[2px] scale-[1.01] opacity-60' : 'opacity-100'
+              }`}
             />
-            <div className="absolute top-2.5 left-2.5 bg-[#111111] text-white font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-none font-medium flex items-center gap-1">
-              <CheckCircle2 size={12} className="text-[#4ADE80]" />
-              Đã tải ảnh
-            </div>
-            <button
-              type="button"
-              onClick={handleRemove}
-              className="absolute top-2.5 right-2.5 p-1.5 bg-[#111111]/85 hover:bg-error-600 text-white rounded-none transition"
-              title="Xóa ảnh này"
-            >
-              <X size={14} />
-            </button>
+            {isUploading ? (
+              <div className="absolute inset-0 bg-[#111111]/45 flex flex-col items-center justify-center gap-2.5 px-6">
+                <Loader2 className="animate-spin text-white" size={26} />
+                <p className="text-xs font-semibold text-white">
+                  {uploadProgress >= 100
+                    ? 'Đang xử lý ảnh trên Cloudinary…'
+                    : `Đang tải ảnh lên… ${uploadProgress}%`}
+                </p>
+                <div className="w-full max-w-[220px] h-1.5 bg-white/30 overflow-hidden">
+                  <div
+                    className="h-full bg-[#4ADE80] transition-all duration-200 ease-out"
+                    style={{ width: `${Math.max(uploadProgress, 8)}%` }}
+                  />
+                </div>
+              </div>
+            ) : (
+              <>
+                <div className="absolute top-2.5 left-2.5 bg-[#111111] text-white font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-none font-medium flex items-center gap-1">
+                  <CheckCircle2 size={12} className="text-[#4ADE80]" />
+                  Đã tải ảnh
+                </div>
+                <button
+                  type="button"
+                  onClick={handleRemove}
+                  className="absolute top-2.5 right-2.5 p-1.5 bg-[#111111]/85 hover:bg-error-600 text-white rounded-none transition"
+                  title="Xóa ảnh này"
+                >
+                  <X size={14} />
+                </button>
+              </>
+            )}
           </div>
 
           <div className="p-2.5 bg-white border-t border-[#D8D6D0] flex items-center justify-between text-xs">
             <div className="flex items-center gap-1.5 text-[#5C5B57]">
-              <CheckCircle2 size={13} className="text-[#0F6B52]" />
-              <span className="font-medium text-[11px]">Tệp hình ảnh đã nạp thành công</span>
+              {isUploading ? (
+                <Loader2 size={13} className="animate-spin text-[#0F6B52]" />
+              ) : (
+                <CheckCircle2 size={13} className="text-[#0F6B52]" />
+              )}
+              <span className="font-medium text-[11px]">
+                {isUploading ? 'Đang thay ảnh mới...' : 'Tệp hình ảnh đã nạp thành công'}
+              </span>
             </div>
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
               disabled={isUploading}
-              className="text-[#111111] hover:text-[#0F6B52] font-semibold text-xs transition"
+              className="text-[#111111] hover:text-[#0F6B52] disabled:opacity-50 font-semibold text-xs transition"
             >
               Thay ảnh khác
             </button>
@@ -164,19 +202,36 @@ export const ImageUpload = ({
           onDragLeave={handleDragLeave}
           onDrop={handleDrop}
           onClick={() => !isUploading && fileInputRef.current?.click()}
-          className={`border border-dashed rounded-none p-5 text-center cursor-pointer transition flex flex-col items-center justify-center ${
+          className={`relative overflow-hidden border border-dashed rounded-[14px] p-6 text-center cursor-pointer transition flex flex-col items-center justify-center ${
             isDragging
-              ? 'border-[#0F6B52] bg-[#ECF6F2]'
-              : 'border-[#D8D6D0] hover:border-[#111111] bg-[#FAFAF8] hover:bg-[#F2F1EC]'
-          } ${isUploading ? 'opacity-70 pointer-events-none' : ''}`}
+              ? 'border-[#0F6B52] bg-[#ECF6F2] scale-[1.005]'
+              : 'border-[#C1C1C1] hover:border-[#222222] bg-[#F7F7F7] hover:bg-[#F0F0F0]'
+          } ${isUploading ? 'pointer-events-none min-h-[168px]' : ''}`}
         >
           {isUploading ? (
-            <div className="py-4 flex flex-col items-center">
-              <Loader2 className="animate-spin text-[#0F6B52] mb-2" size={28} />
-              <p className="text-xs font-semibold text-[#111111]">
-                Đang tải ảnh lên...
-              </p>
-            </div>
+            <>
+              {previewUrl && (
+                <img
+                  src={previewUrl}
+                  alt="Xem trước ảnh đang tải"
+                  className="absolute inset-0 w-full h-full object-cover blur-[3px] opacity-35"
+                />
+              )}
+              <div className="relative z-10 py-4 px-4 w-full flex flex-col items-center gap-2">
+                <Loader2 className="animate-spin text-[#0F6B52]" size={28} />
+                <p className="text-xs font-semibold text-[#111111]">
+                  {uploadProgress >= 100
+                    ? 'Đang xử lý ảnh trên Cloudinary…'
+                    : `Đang tải ảnh lên… ${uploadProgress}%`}
+                </p>
+                <div className="w-full max-w-[240px] h-1.5 bg-[#D8D6D0] overflow-hidden">
+                  <div
+                    className="h-full bg-[#0F6B52] transition-all duration-200 ease-out"
+                    style={{ width: `${Math.max(uploadProgress, 8)}%` }}
+                  />
+                </div>
+              </div>
+            </>
           ) : (
             <div className="py-2 flex flex-col items-center">
               <div className="p-2 bg-white border border-[#D8D6D0] text-[#5C5B57] rounded-none mb-2">

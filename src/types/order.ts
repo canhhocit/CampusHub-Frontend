@@ -16,6 +16,11 @@ export type PaymentStatus = 'UNPAID' | 'PAID' | 'REFUNDED';
 export type PaymentMethod = 'MOCK' | 'PAYOS';
 
 export interface Order {
+  inspectionDeadline?: string;
+  inspectionClosedAt?: string;
+  compensation?: number;
+  overdueAlerted?: boolean;
+  collectionAlerted?: boolean;
   id: number;
   orderNumber: string;
   productId: number;

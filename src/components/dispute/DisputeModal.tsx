@@ -17,13 +17,15 @@ const REASONS: { value: DisputeReason; label: string; desc: string }[] = [
   { value: 'WRONG_ITEM', label: 'Giao nhầm sản phẩm', desc: 'Sản phẩm nhận được không phải món đồ đã đặt mua/thuê' },
   { value: 'NOT_AS_DESCRIBED', label: 'Khác xa mô tả', desc: 'Tình trạng hoặc đặc tính khác biệt lớn so với bài đăng' },
   { value: 'COUNTERFEIT', label: 'Hàng giả / nhái', desc: 'Nghi vấn sản phẩm không chính hãng' },
+  { value: 'NOT_RETURNED', label: 'Chưa trả hoặc mất đồ', desc: 'Quá hạn trả và chưa nhận lại đồ' },
+  { value: 'MISSING_PARTS', label: 'Thiếu phụ kiện', desc: 'Không đủ linh kiện khi nhận lại' },
+  { value: 'LOCKER_FAILURE', label: 'Tủ gặp sự cố', desc: 'Không thể hoàn tất giao nhận' },
   { value: 'OTHER', label: 'Sự cố khác', desc: 'Các vấn đề phát sinh khác cần hỗ trợ' },
 ];
 
 export const DisputeModal = ({ orderId, isOpen, onClose, onSuccess }: DisputeModalProps) => {
   const [reason, setReason] = useState<DisputeReason>('EMPTY_COMPARTMENT');
   const [description, setDescription] = useState<string>('');
-  const [proofImageUrl, setProofImageUrl] = useState<string>('');
   const [errorMessage, setErrorMessage] = useState<string>('');
 
   const queryClient = useQueryClient();
@@ -33,7 +35,6 @@ export const DisputeModal = ({ orderId, isOpen, onClose, onSuccess }: DisputeMod
       axiosInstance.post(`/api/v1/orders/${orderId}/disputes`, {
         reason,
         description: description.trim(),
-        proofImageUrl: proofImageUrl.trim() || undefined,
       }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['order-dispute', String(orderId)] });
@@ -102,23 +103,7 @@ export const DisputeModal = ({ orderId, isOpen, onClose, onSuccess }: DisputeMod
           />
         </div>
 
-        {/* Proof Image URL */}
-        <div className="space-y-1.5">
-          <label className="block text-xs font-semibold text-slate-700 flex items-center justify-between">
-            <span>Link ảnh bằng chứng (tùy chọn)</span>
-            <span className="text-[11px] text-slate-400 font-normal">Ảnh chụp mở tủ hoặc tình trạng hàng</span>
-          </label>
-          <div className="flex gap-2">
-            <input
-              type="text"
-              value={proofImageUrl}
-              onChange={(e) => setProofImageUrl(e.target.value)}
-              placeholder="https://... (URL ảnh bằng chứng)"
-              className="flex-1 px-3 py-2 text-xs border border-[#D8D6D0] rounded-none focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-[#111111]"
-            />
-          </div>
-        </div>
-
+        <p className="text-xs text-slate-600">Sau khi gửi, mở mục bằng chứng trong đơn để đính kèm ảnh riêng tư.</p>
         {/* Error message */}
         {errorMessage && (
           <div className="p-2.5 rounded-none bg-rose-50 border border-rose-200 text-xs text-rose-700 flex items-center gap-1.5">

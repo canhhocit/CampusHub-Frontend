@@ -271,7 +271,7 @@ test('UP-03: ProductCard mobile post date always visible and no dead classes', (
   // Verify post date is flex (always visible)
   assert.match(
     code,
-    /className="shrink-0 font-mono text-\[10px\] text-\[#8E8C86\]"/,
+    /className="shrink-0 [^"]*"[^>]*>\s*\{formatDate\(product\.createdAt\)\}/,
     'Post date must remain visible on all viewports'
   );
   assert.match(code, /const primaryPrice = isRentOnly \? product\.rentPricePerDay : product\.price;/);

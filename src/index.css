@@ -1,17 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #2C241B;
-  --color-primary-hover: #423629;
-  --color-primary-foreground: #FAF5EB;
-  --color-background: #F5EFE2;
-  --color-surface: #FAF5EB;
-  --color-surface-muted: #ECE3D0;
-  --color-paper: #EFE2C8;
-  --color-sheet: #F9EED7;
-  --color-border: #DFD3BE;
-  --color-border-strong: #2C241B;
-  --color-ink-muted: #5C4F3E;
+  /* Odyssey + Emerald (#0F6B52) Design Tokens */
+  --color-primary: #222222;
+  --color-primary-hover: #000000;
+  --color-primary-foreground: #FFFFFF;
+  --color-background: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F7F7F7;
+  --color-paper: #F7F7F7;
+  --color-sheet: #FFFFFF;
+  --color-border: #DDDDDD;
+  --color-border-strong: #C1C1C1;
+  --color-ink-muted: #6A6A6A;
 
   --color-accent-50: #ECF6F2;
   --color-accent-100: #D2EBE2;
@@ -20,20 +21,22 @@
   --color-accent-700: #0A5440;
   --color-accent-900: #06382B;
 
-  --color-success-50: #ECF6F2;
-  --color-success-100: #D2EBE2;
-  --color-success-700: #0A5440;
-  --color-warning-50: #FFF8E6;
-  --color-warning-100: #F2DFB3;
-  --color-warning-700: #855200;
-  --color-warning-800: #663E00;
-  --color-error-50: #FEF0EE;
-  --color-error-100: #F7CECA;
-  --color-error-600: #B42318;
-  --color-error-700: #8F1B13;
-  --color-info-50: #EEF4FA;
-  --color-info-100: #D2E1F0;
-  --color-info-700: #1E4E80;
+  --color-success-50: #EDF7ED;
+  --color-success-100: #CDE9CB;
+  --color-success-700: #0F8309;
+  --color-warning-50: #FDF6E7;
+  --color-warning-100: #F4DFB0;
+  --color-warning-700: #946200;
+  --color-warning-800: #6E4900;
+  --color-error-50: #FCEEEF;
+  --color-error-100: #F5CCD0;
+  --color-error-600: #B72E3C;
+  --color-error-700: #921F2B;
+  --color-info-50: #EBF5FB;
+  --color-info-100: #C6E2F2;
+  --color-info-700: #097CBC;
+  --color-pending-50: #F3EDFB;
+  --color-pending-700: #7B3FC7;
 
   --color-brand-50: #ECF6F2;
   --color-brand-100: #D2EBE2;
@@ -42,17 +45,17 @@
   --color-brand-700: #0A5440;
   --color-brand-900: #06382B;
 
-  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-display: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-serif: 'Newsreader', Georgia, Cambria, 'Times New Roman', serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
   --radius-control: 8px;
-  --radius-surface: 12px;
+  --radius-surface: 14px;
 
-  --shadow-card: 0 1px 2px rgba(44, 36, 27, 0.04);
-  --shadow-card-hover: 0 10px 24px -8px rgba(44, 36, 27, 0.12);
-  --shadow-dialog: 0 20px 40px -12px rgba(44, 36, 27, 0.18);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-card-hover: 0 6px 20px rgba(0, 0, 0, 0.08);
+  --shadow-dialog: 0 16px 40px rgba(0, 0, 0, 0.14);
 }
 
 :root {
@@ -179,15 +182,15 @@
 .market-card {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 10px;
-  box-shadow: var(--shadow-card);
-  transition: border-color 160ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  border-radius: 14px;
+  box-shadow: none;
+  transition: border-color 180ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 200ms cubic-bezier(0.23, 1, 0.32, 1), transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .market-card:hover {
-  border-color: rgba(44, 36, 27, 0.38);
+  border-color: var(--color-border-strong);
   box-shadow: var(--shadow-card-hover);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
 .swiss-label {
@@ -249,8 +252,8 @@ button:disabled {
 }
 
 ::selection {
-  color: #FAF5EB;
-  background: #2C241B;
+  color: #FFFFFF;
+  background: #0F6B52;
 }
 
 :focus-visible {

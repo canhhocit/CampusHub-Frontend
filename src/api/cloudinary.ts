@@ -8,7 +8,10 @@ export interface CloudinaryUploadResult {
  * Tải ảnh lên hệ thống qua máy chủ Backend (Backend sẽ lưu lên Cloudinary an toàn bằng API Key / Secret).
  * Frontend không cần cấu hình Cloudinary credentials hay unsigned upload preset.
  */
-export const uploadImageToCloudinary = async (file: File): Promise<string> => {
+export const uploadImageToCloudinary = async (
+  file: File,
+  onProgress?: (percent: number) => void
+): Promise<string> => {
   // 1. Kiểm tra định dạng ảnh
   const validTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/jpg'];
   if (!validTypes.includes(file.type)) {
@@ -29,6 +32,12 @@ export const uploadImageToCloudinary = async (file: File): Promise<string> => {
     const response = await axiosInstance.post<{ url: string }>('/api/v1/upload/image', formData, {
       headers: {
         'Content-Type': 'multipart/form-data',
+      },
+      onUploadProgress: (progressEvent) => {
+        if (onProgress && progressEvent.total) {
+          const percent = Math.round((progressEvent.loaded * 100) / progressEvent.total);
+          onProgress(Math.min(percent, 100));
+        }
       },
     });
 

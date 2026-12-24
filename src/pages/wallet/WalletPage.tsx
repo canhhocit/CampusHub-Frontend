@@ -770,7 +770,7 @@ export const WalletPage = () => {
                     setBankCode(e.target.value);
                     setAccountName('');
                   }}
-                  className="w-full px-3 py-2 border border-[#D8D6D0] rounded-none text-xs font-medium focus:border-emerald-500 focus:outline-hidden"
+                  className="w-full px-3 h-11 border border-[#DDDDDD] hover:border-[#C1C1C1] rounded-lg text-sm font-medium text-[#222222] bg-white focus:border-[#222222] focus:outline-none"
                 >
                   {COMMON_BANKS.map((b) => (
                     <option key={b.code} value={b.code}>
@@ -795,13 +795,13 @@ export const WalletPage = () => {
                       clearLookup();
                       setAccountName('');
                     }}
-                    className="flex-1 min-w-0 px-3 py-2 border border-[#D8D6D0] rounded-none text-xs font-mono font-medium focus:border-emerald-500 focus:outline-hidden"
+                    className="flex-1 min-w-0 px-3 h-11 border border-[#DDDDDD] hover:border-[#C1C1C1] rounded-lg text-sm font-mono font-medium text-[#222222] bg-white focus:border-[#222222] focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={handleLookupAccount}
                     disabled={addBankMutation.isPending || lookupBankMutation.isPending || !accountNumber.trim()}
-                    className="px-3 py-2 border border-[#0F6B52] text-[#0F6B52] hover:bg-[#ECF6F2] disabled:opacity-50 disabled:cursor-not-allowed rounded-none text-[11px] font-semibold whitespace-nowrap transition cursor-pointer"
+                    className="px-3.5 h-11 border border-[#0F6B52] text-[#0F6B52] hover:bg-[#ECF6F2] disabled:opacity-50 disabled:cursor-not-allowed rounded-lg text-xs font-semibold whitespace-nowrap transition cursor-pointer"
                   >
                     {lookupBankMutation.isPending ? 'Đang tra…' : 'Kiểm tra tên'}
                   </button>
@@ -832,7 +832,7 @@ export const WalletPage = () => {
                     setAccountName(e.target.value.toUpperCase());
                   }}
                   onBlur={() => setAccountName((prev) => normalizeAccountName(prev))}
-                  className="w-full px-3 py-2 border border-[#D8D6D0] rounded-none text-xs uppercase font-medium focus:border-emerald-500 focus:outline-hidden"
+                  className="w-full px-3 h-11 border border-[#DDDDDD] hover:border-[#C1C1C1] rounded-lg text-sm uppercase font-medium text-[#222222] bg-white focus:border-[#222222] focus:outline-none"
                 />
               </div>
 

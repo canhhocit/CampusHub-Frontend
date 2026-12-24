@@ -108,9 +108,9 @@ export const Navbar = () => {
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-[#FAF5EB]/92 backdrop-blur-md border-b border-[#DFD3BE] font-sans">
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#DDDDDD] font-sans">
       <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16 gap-3 lg:gap-4">
+        <div className="flex justify-between items-center h-[72px] gap-3 lg:gap-4">
           {/* Left: Brand & Primary Navigation */}
           <div className="flex items-center gap-5 xl:gap-7 shrink-0">
             <Link
@@ -118,7 +118,7 @@ export const Navbar = () => {
               className="flex items-center gap-2.5 shrink-0"
             >
               <BrandMark size="md" tone="dark" />
-              <span className="font-display font-bold text-[#2C241B] text-[17px] tracking-tight uppercase">
+              <span className="font-display font-bold text-[#222222] text-[17px] tracking-tight">
                 CampusHub
               </span>
             </Link>
@@ -140,16 +140,16 @@ export const Navbar = () => {
                     key={link.to}
                     to={link.to}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`relative inline-flex items-center gap-1.5 px-2.5 py-2 text-[13px] whitespace-nowrap ${secondary ? 'max-xl:hidden' : ''} transition-colors border-b-2 ${
+                    className={`relative inline-flex items-center gap-1.5 px-2.5 py-2 text-[14px] whitespace-nowrap ${secondary ? 'max-xl:hidden' : ''} transition-colors border-b-2 ${
                       isActive
-                        ? 'border-[#2C241B] text-[#2C241B] font-semibold'
-                        : 'border-transparent text-[#5C4F3E] hover:text-[#2C241B] font-medium'
+                        ? 'border-[#222222] text-[#222222] font-semibold'
+                        : 'border-transparent text-[#6A6A6A] hover:text-[#222222] font-medium'
                     }`}
                   >
                     <span>{link.label}</span>
                     {Boolean(link.badge && link.badge > 0) && (
                       <span
-                        className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-none font-mono text-[10px] font-bold leading-none bg-error-600 text-white tabular-nums"
+                        className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full font-mono text-[10px] font-bold leading-none bg-[#B72E3C] text-white tabular-nums"
                         title={`${link.badge} đơn bán chờ bạn xác nhận`}
                       >
                         {link.badge! > 99 ? '99+' : link.badge}
@@ -161,25 +161,25 @@ export const Navbar = () => {
             </nav>
           </div>
 
-          {/* Center Global Search */}
+          {/* Center Global Search — Odyssey signature rounded.full pill */}
           <form
             onSubmit={handleGlobalSearch}
             className="hidden md:flex flex-1 min-w-0 max-w-xs lg:max-w-sm items-center"
           >
-            <div className="flex w-full items-center bg-[#F5EFE2] hover:border-[#B8A58B] focus-within:bg-[#FAF5EB] focus-within:border-[#2C241B] border border-[#DFD3BE] rounded-full overflow-hidden transition-colors">
+            <div className="flex w-full items-center bg-white border border-[#DDDDDD] hover:border-[#C1C1C1] focus-within:border-[#222222] rounded-full shadow-[0_1px_2px_rgba(0,0,0,0.06)] pl-4 pr-1.5 py-1 transition">
               <input
                 type="search"
                 value={navSearch}
                 onChange={(e) => setNavSearch(e.target.value)}
-                placeholder="Tìm sản phẩm..."
+                placeholder="Tìm giáo trình, đồ điện tử..."
                 aria-label="Tìm kiếm sản phẩm"
-                className="w-full pl-4 pr-2 py-1.5 text-[13px] bg-transparent border-none text-[#2C241B] focus:outline-none placeholder:text-[#7A6A55] min-w-0"
+                className="w-full pr-2 py-1 text-[14px] bg-transparent border-none text-[#222222] focus:outline-none placeholder:text-[#6A6A6A] min-w-0"
               />
               {navSearch && (
                 <button
                   type="button"
                   onClick={() => setNavSearch('')}
-                  className="p-1.5 text-[#7A6A55] hover:text-[#2C241B]"
+                  className="p-1.5 text-[#6A6A6A] hover:text-[#222222] rounded-full"
                   aria-label="Xóa từ khóa tìm kiếm"
                 >
                   <X size={13} />
@@ -188,9 +188,9 @@ export const Navbar = () => {
               <button
                 type="submit"
                 aria-label="Tìm"
-                className="px-3 py-1.5 text-[#5C4F3E] hover:text-[#FAF5EB] hover:bg-[#2C241B] shrink-0 transition-colors"
+                className="w-8 h-8 rounded-full bg-[#0F6B52] hover:bg-[#0A5440] text-white inline-flex items-center justify-center shrink-0 transition-colors"
               >
-                <Search size={15} />
+                <Search size={14} strokeWidth={2.5} />
               </button>
             </div>
           </form>
@@ -200,7 +200,7 @@ export const Navbar = () => {
             {isAdmin && (
               <Link
                 to="/admin/dashboard"
-                className="inline-flex items-center justify-center gap-1.5 px-3.5 h-10 rounded-full text-xs font-medium text-[#2C241B] bg-[#ECE3D0] hover:bg-[#E2D6BE] border border-[#DFD3BE] transition shrink-0"
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 h-10 rounded-full text-[13px] font-medium text-[#222222] bg-white hover:bg-[#F7F7F7] border border-[#DDDDDD] transition shrink-0"
               >
                 <LayoutDashboard size={14} />
                 <span className="max-xl:sr-only">Quản trị</span>
@@ -209,62 +209,62 @@ export const Navbar = () => {
 
             <Link
               to={isAuthenticated ? '/marketplace/new' : '/login'}
-              className="inline-flex items-center justify-center gap-1.5 px-4 h-10 rounded-full text-[13px] font-semibold bg-[#0F6B52] hover:bg-[#0A5440] text-white shrink-0 transition-all active:scale-[0.98]"
+              className="inline-flex items-center justify-center gap-1.5 px-4 h-10 rounded-lg text-[14px] font-medium bg-[#0F6B52] hover:bg-[#0A5440] text-white shrink-0 transition-all active:scale-[0.98]"
             >
-              <Plus size={14} strokeWidth={2.5} />
+              <Plus size={15} strokeWidth={2.25} />
               <span>Đăng bán</span>
             </Link>
 
             {isAuthenticated && <NotificationBell />}
 
             {isAuthenticated ? (
-              <div className="relative pl-2 ml-0.5 border-l border-[#DFD3BE] shrink-0" ref={userMenuRef}>
+              <div className="relative pl-2 ml-0.5 border-l border-[#DDDDDD] shrink-0" ref={userMenuRef}>
                 <button
                   type="button"
                   onClick={() => setUserMenuOpen((prev) => !prev)}
                   aria-expanded={userMenuOpen}
                   aria-haspopup="true"
                   aria-label="Menu tài khoản cá nhân"
-                  className="inline-flex items-center gap-2 pl-1.5 pr-3 h-10 rounded-full hover:bg-[#ECE3D0]/70 transition"
+                  className="inline-flex items-center gap-2 pl-1.5 pr-2.5 h-10 rounded-full border border-[#DDDDDD] hover:shadow-[0_2px_6px_rgba(0,0,0,0.08)] bg-white transition"
                 >
-                  <div className="w-7 h-7 rounded-full bg-[#2C241B] text-[#FAF5EB] font-mono font-semibold flex items-center justify-center text-xs shrink-0">
+                  <div className="w-7 h-7 rounded-full bg-[#222222] text-white font-semibold flex items-center justify-center text-xs shrink-0">
                     {user?.fullName?.charAt(0) || user?.username?.charAt(0).toUpperCase() || 'U'}
                   </div>
-                  <span className="hidden xl:block text-[13px] font-medium text-[#2C241B] max-w-[110px] truncate text-left">
+                  <span className="hidden xl:block text-[13px] font-medium text-[#222222] max-w-[110px] truncate text-left">
                     {user?.fullName || user?.username}
                   </span>
                   <ChevronDown
                     size={14}
-                    className={`text-[#5C4F3E] transition-transform duration-150 ${userMenuOpen ? 'rotate-180 text-[#2C241B]' : ''}`}
+                    className={`text-[#6A6A6A] transition-transform duration-150 ${userMenuOpen ? 'rotate-180 text-[#222222]' : ''}`}
                   />
                 </button>
 
                 {userMenuOpen && (
                   <div
-                    className="absolute right-0 mt-2 w-64 bg-[#FAF5EB] rounded-xl shadow-dialog border border-[#DFD3BE] py-1.5 z-50 overflow-hidden"
+                    className="absolute right-0 mt-2 w-64 bg-white rounded-[14px] shadow-[0_16px_40px_rgba(0,0,0,0.14)] border border-[#DDDDDD] py-1.5 z-50 overflow-hidden"
                     role="menu"
                     aria-orientation="vertical"
                     aria-label="Tùy chọn tài khoản"
                   >
-                    <div className="px-3.5 py-2.5 border-b border-[#D5C7AE] bg-[#F5EFE2]">
-                      <p className="text-[13px] font-semibold text-[#2C241B] truncate">
+                    <div className="px-3.5 py-2.5 border-b border-[#DDDDDD] bg-[#F7F7F7]">
+                      <p className="text-[13px] font-semibold text-[#222222] truncate">
                         {user?.fullName || user?.username}
                       </p>
-                      <p className="text-xs font-mono text-[#5C4F3E] truncate mt-0.5">
+                      <p className="text-xs text-[#6A6A6A] truncate mt-0.5">
                         {user?.email}
                       </p>
                       {user?.identityVerified ? (
-                        <div className="mt-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[11px] font-medium bg-[#ECF6F2] text-[#0A5440] border border-[#0F6B52]">
-                          <CheckCircle2 size={12} className="text-[#0F6B52] shrink-0" />
+                        <div className="mt-2 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#EDF7ED] text-[#0F8309]">
+                          <CheckCircle2 size={12} className="shrink-0" />
                           <span>Đã xác thực CCCD</span>
                         </div>
                       ) : (
                         <Link
                           to="/verify-identity"
                           onClick={() => setUserMenuOpen(false)}
-                          className="mt-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[11px] font-medium bg-warning-50 text-warning-800 hover:bg-warning-100 border border-warning-100 transition"
+                          className="mt-2 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FDF6E7] text-[#946200] hover:bg-[#F4DFB0] transition"
                         >
-                          <ShieldAlert size={12} className="text-warning-700 shrink-0" />
+                          <ShieldAlert size={12} className="shrink-0" />
                           <span>Chưa xác thực CCCD</span>
                         </Link>
                       )}

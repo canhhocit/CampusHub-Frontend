@@ -1,3 +1,4 @@
+import { useAuth } from '../../contexts/AuthContext';
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { axiosInstance } from '../../api/axios';
@@ -16,6 +17,7 @@ import {
 } from 'lucide-react';
 
 export const AdminPayouts = () => {
+  const { user } = useAuth();
   const [page, setPage] = useState<number>(0);
   const [statusFilter, setStatusFilter] = useState<string>('PENDING');
   const [searchTerm, setSearchTerm] = useState<string>('');
@@ -302,12 +304,12 @@ export const AdminPayouts = () => {
                       {payout.status === 'PENDING' ? (
                         <>
                           <button
-                            disabled={!mode.isSuccess || approveMutation.isPending}
+                            disabled={!mode.isSuccess || approveMutation.isPending || user?.username === payout.username}
                             onClick={() => { approveMutation.reset(); handleOpenApprove(payout); }}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold bg-emerald-600 text-white rounded-md hover:bg-emerald-700 transition shadow-2xs"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold bg-emerald-600 text-white rounded-md hover:bg-emerald-700 transition shadow-2xs disabled:opacity-60 disabled:cursor-not-allowed"
                           >
                             <CheckCircle2 size={13} />
-                            Duyệt
+                            {user?.username === payout.username ? 'Cần Admin khác duyệt' : 'Duyệt'}
                           </button>
                           <button
                             onClick={() => handleOpenReject(payout)}
@@ -450,7 +452,7 @@ export const AdminPayouts = () => {
               </button>
               <button
                 type="button"
-                disabled={!mode.isSuccess || (!mode.data && !referenceCode.trim()) || approveMutation.isPending}
+                disabled={user?.username === selectedPayout.username || !mode.isSuccess || (!mode.data && !referenceCode.trim()) || approveMutation.isPending}
                 onClick={() =>
                   approveMutation.mutate({
                     id: selectedPayout.id,

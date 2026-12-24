@@ -1,3 +1,4 @@
+import { FinanceSummary } from './FinanceSummary';
 import { useState, useMemo } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { axiosInstance } from '../../api/axios';
@@ -214,6 +215,7 @@ export const AdminDashboard = () => {
     setLastRefreshedTime(
       new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
     );
+    void queryClient.invalidateQueries({ queryKey: ['admin-finance-summary'] });
     refetchStats();
     refetchLogs();
     refetchFees();
@@ -517,6 +519,8 @@ export const AdminDashboard = () => {
               </div>
             </div>
           </div>
+
+          <FinanceSummary />
 
           {/* 3. CORE OPERATIONS: FULFILLMENT PIPELINE & LOCKER TELEMETRY */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -1162,6 +1166,7 @@ export const AdminDashboard = () => {
                   step={feeFormData.rentalFeeMode === 'PERCENT' ? '0.1' : '1000'}
                   min="0"
                   required
+                  max={feeFormData.rentalFeeMode === 'PERCENT' ? 100 : undefined}
                   value={feeFormData.rentalFeeValue}
                   onChange={(e) =>
                     setFeeFormData((prev) => ({

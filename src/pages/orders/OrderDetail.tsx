@@ -44,11 +44,12 @@ const rentalStepConfig: { key: OrderStatus; label: string; desc: string }[] = [
   { key: 'READY_FOR_PICKUP', label: '2. Nhận đồ', desc: 'Nhập PIN tại tủ' },
   { key: 'RENTING', label: '3. Đang thuê', desc: 'Tính từ lúc lấy đồ' },
   { key: 'AWAITING_RETURN_DEPOSIT', label: '4. Trả đồ', desc: 'Gửi lại vào tủ' },
-  { key: 'COMPLETED', label: '5. Hoàn tất', desc: 'Hoàn cọc & tất toán' },
+  { key: 'COMPLETED', label: '5. Hoàn tất', desc: 'Chủ đồ kiểm tra và quyết toán' },
 ];
 
 import { ConfirmDialog } from '../../components/common/ConfirmDialog';
 import { ReviewModal } from '../../components/review/ReviewModal';
+import { CaseEvidence, RentalInspection } from '../../components/dispute/CaseEvidence';
 import { DisputeModal } from '../../components/dispute/DisputeModal';
 import { AnimatedSendButton } from '../../components/common/AnimatedSendButton';
 import type { ReviewResponse } from '../../types/review';
@@ -736,7 +737,7 @@ export const OrderDetail = () => {
                         </strong>
                       </div>
                       <div className="p-3 bg-[#FAFAF8] rounded-none border border-[#D8D6D0] space-y-1">
-                        <span className="text-[#5C5B57] block">Tiền cọc bảo đảm (hoàn lại)</span>
+                        <span className="text-[#5C5B57] block">Tiền cọc bảo đảm</span>
                         <strong className="text-[#111111] font-bold block text-sm">
                           {formatPrice(order.depositAmount || 0)}
                         </strong>
@@ -786,7 +787,7 @@ export const OrderDetail = () => {
                       <div className="p-3 bg-[#FAFAF8] rounded-none border border-[#D8D6D0] space-y-1">
                         <span className="text-[#5C5B57] block">Thực nhận người cho thuê</span>
                         <strong className="text-[#111111] font-bold block text-sm">
-                          {formatPrice(order.sellerPayout || 0)}
+                          {formatPrice((order.sellerPayout || 0) + (order.compensation || 0))}
                         </strong>
                         <span className="text-[10px] text-[#0F6B52] font-medium block">
                           Cộng vào ví khi hoàn tất
@@ -1585,7 +1586,7 @@ export const OrderDetail = () => {
                       Bạn đã hoàn trả đồ vào ngăn {order.returnCompartmentCode} tại tủ {order.returnLockerName}!
                     </p>
                     <p className="text-slate-400">
-                      Đang đợi chủ sở hữu tới trạm tủ mở ngăn lấy lại đồ để hoàn tất tất toán và hoàn tiền cọc cho bạn.
+                      Chờ chủ đồ nhận lại và kiểm tra. Thời gian chờ nhận không tính vào hạn trả của bạn.
                     </p>
                   </div>
                 )}
@@ -1737,6 +1738,10 @@ export const OrderDetail = () => {
               />
             )}
 
+            {order.orderType === 'RENTAL' && order.paymentStatus === 'PAID' && (
+              <RentalInspection order={order} isSeller={isSeller}
+                blocked={!disputesLoaded || !!orderDisputes?.some(item => item.status === 'OPEN')} />
+            )}
             {disputesPending && (
               <p role="status" className="text-xs text-[#5C5B57]">Đang tải khiếu nại...</p>
             )}
@@ -1760,6 +1765,7 @@ export const OrderDetail = () => {
                   </span>
                 </div>
                 <p className="text-xs text-rose-900 font-medium">{orderDispute.description}</p>
+                <CaseEvidence dispute={orderDispute} />
                 {orderDispute.adminNote && (
                   <div className="text-[11px] text-[#5C5B57] bg-white/80 p-2 rounded-none border border-rose-100">
                     <strong>Phán quyết Admin:</strong> {orderDispute.adminNote}
@@ -1813,7 +1819,7 @@ export const OrderDetail = () => {
             )}
 
             {/* Dispute Report Button for Buyer */}
-            {canCreateOrderDispute(isBuyer, order.status, disputesLoaded ? orderDisputes : undefined) && (
+            {order.paymentStatus === 'PAID' && canCreateOrderDispute(isBuyer || isSeller, order.status, disputesLoaded ? orderDisputes : undefined) && (
               <button
                 onClick={() => setIsDisputeModalOpen(true)}
                 className="w-full py-2 px-3 bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 rounded-none text-xs font-medium flex items-center justify-center gap-1.5 transition"
@@ -1936,7 +1942,7 @@ export const OrderDetail = () => {
               )}
 
               <div className="text-[11px] text-[#5C5B57] italic">
-                * Sau khi nhấn xác nhận, vui lòng mang đồ tới trạm tủ để đặt vào ngăn được chỉ định. Tiền cọc sẽ được hoàn lại ví của bạn ngay khi người cho thuê đến nhận lại đồ.
+                * Sau khi nhấn xác nhận, vui lòng mang đồ tới trạm tủ để đặt vào ngăn được chỉ định. Tiền cọc được xử lý sau khi chủ đồ kiểm tra hoặc hết hạn kiểm tra và không còn khiếu nại.
               </div>
             </div>
 
