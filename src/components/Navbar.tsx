@@ -94,7 +94,6 @@ export const Navbar = () => {
 
   const navLinks = [
     { to: '/marketplace', label: 'Khám phá', icon: ShoppingBag },
-    { to: '/smart-locker', label: 'Tủ 3D', icon: Package },
     { to: '/orders/buying', label: 'Đơn mua', icon: Inbox, authOnly: true },
     {
       to: '/orders/selling',
@@ -127,6 +126,8 @@ export const Navbar = () => {
             <nav className="hidden lg:flex items-center gap-1" aria-label="Điều hướng chính">
               {navLinks.map((link) => {
                 if (link.authOnly && !isAuthenticated) return null;
+                const secondary = link.to === '/wallet' || link.to === '/marketplace/my-listings';
+                if (isAdmin && secondary) return null;
                 const isActive =
                   link.to === '/marketplace'
                     ? location.pathname === '/' ||
@@ -139,7 +140,7 @@ export const Navbar = () => {
                     key={link.to}
                     to={link.to}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`relative inline-flex items-center gap-1.5 px-2.5 py-2 text-[13px] transition-colors border-b-2 ${
+                    className={`relative inline-flex items-center gap-1.5 px-2 py-2 text-[13px] ${secondary ? 'max-xl:hidden' : ''} transition-colors border-b-2 ${
                       isActive
                         ? 'border-[#2C241B] text-[#2C241B] font-semibold'
                         : 'border-transparent text-[#5C4F3E] hover:text-[#2C241B] font-medium'
@@ -166,14 +167,14 @@ export const Navbar = () => {
             className="hidden md:flex flex-1 min-w-40 max-w-md items-center"
           >
             <div className="flex w-full items-center bg-[#F5EFE2] hover:border-[#B8A58B] focus-within:bg-[#FAF5EB] focus-within:border-[#2C241B] border border-[#DFD3BE] rounded-full overflow-hidden transition-colors">
-              <div className="pl-3.5 text-[#7A6A55] shrink-0" aria-hidden="true">
+              <div className="hidden xl:block pl-3.5 text-[#7A6A55] shrink-0" aria-hidden="true">
                 <Search size={15} />
               </div>
               <input
                 type="search"
                 value={navSearch}
                 onChange={(e) => setNavSearch(e.target.value)}
-                placeholder="Tìm giáo trình, máy tính, đồ ký túc xá..."
+                placeholder="Tìm đồ..."
                 aria-label="Tìm kiếm sản phẩm"
                 className="w-full px-2.5 py-1.5 text-[13px] bg-transparent border-none text-[#2C241B] focus:outline-none placeholder:text-[#7A6A55] min-w-0"
               />
@@ -189,9 +190,11 @@ export const Navbar = () => {
               )}
               <button
                 type="submit"
-                className="px-4 py-1.5 text-xs font-medium text-[#2C241B] hover:text-[#FAF5EB] hover:bg-[#2C241B] border-l border-[#DFD3BE] shrink-0 transition-colors"
+                aria-label="Tìm"
+                className="px-3 xl:px-4 py-1.5 text-xs font-medium text-[#2C241B] hover:text-[#FAF5EB] hover:bg-[#2C241B] border-l border-[#DFD3BE] shrink-0 transition-colors"
               >
-                Tìm
+                <span className="hidden xl:inline">Tìm</span>
+                <Search size={16} className="xl:hidden" />
               </button>
             </div>
           </form>
@@ -204,7 +207,7 @@ export const Navbar = () => {
                 className="inline-flex items-center justify-center gap-1.5 px-3.5 h-10 rounded-full text-xs font-medium text-[#2C241B] bg-[#ECE3D0] hover:bg-[#E2D6BE] border border-[#DFD3BE] transition shrink-0"
               >
                 <LayoutDashboard size={14} />
-                <span>Quản trị</span>
+                <span className="max-xl:sr-only">Quản trị</span>
               </Link>
             )}
 
@@ -231,7 +234,7 @@ export const Navbar = () => {
                   <div className="w-7 h-7 rounded-full bg-[#2C241B] text-[#FAF5EB] font-mono font-semibold flex items-center justify-center text-xs shrink-0">
                     {user?.fullName?.charAt(0) || user?.username?.charAt(0).toUpperCase() || 'U'}
                   </div>
-                  <span className="text-[13px] font-medium text-[#2C241B] max-w-[110px] truncate text-left">
+                  <span className="hidden xl:block text-[13px] font-medium text-[#2C241B] max-w-[110px] truncate text-left">
                     {user?.fullName || user?.username}
                   </span>
                   <ChevronDown
@@ -433,7 +436,7 @@ export const Navbar = () => {
             <div className="p-4 space-y-4 flex-1 overflow-y-auto scrollable-region">
               <form onSubmit={handleGlobalSearch} className="flex items-center">
                 <div className="flex w-full items-center bg-[#F5EFE2] border border-[#DFD3BE] focus-within:bg-[#FAF5EB] focus-within:border-[#2C241B] rounded-full overflow-hidden transition">
-                  <div className="pl-3.5 text-[#7A6A55] shrink-0" aria-hidden="true">
+                  <div className="hidden xl:block pl-3.5 text-[#7A6A55] shrink-0" aria-hidden="true">
                     <Search size={15} />
                   </div>
                   <input

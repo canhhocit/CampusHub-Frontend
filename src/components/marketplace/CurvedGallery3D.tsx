@@ -297,6 +297,7 @@ export const CurvedGallery3D = ({
   const pillRef = useRef<HTMLDivElement | null>(null);
   const [focusedProduct, setFocusedProduct] = useState<Product | null>(null);
   const [veilVisible, setVeilVisible] = useState(true);
+  const [unavailable, setUnavailable] = useState(false);
   const [entered, setEntered] = useState(false);
 
   const actionsRef = useRef<{
@@ -308,27 +309,7 @@ export const CurvedGallery3D = ({
     const container = mountRef.current;
     if (!container) return;
 
-    // Fallback items if marketplace is empty so corridor still looks rich
-    const displayProducts: Product[] =
-      products.length > 0
-        ? products
-        : [
-            {
-              id: 0,
-              title: 'Chưa có sản phẩm nào',
-              description: 'Hãy đăng tin đầu tiên trên CampusHub',
-              price: 0,
-              listingType: 'SALE',
-              imageUrl: '',
-              status: 'ACTIVE',
-              category: { id: 0, name: 'CampusHub', slug: 'campushub' },
-              owner: { id: 0, fullName: 'CampusHub' },
-              createdAt: '',
-              updatedAt: '',
-              version: 0,
-            },
-          ];
-
+    const displayProducts = products;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const smallMql = window.matchMedia(SMALL_QUERY);
     let isSmallPortrait = () => smallMql.matches && window.innerHeight > window.innerWidth;
@@ -348,7 +329,13 @@ export const CurvedGallery3D = ({
       return { th: item.angle, r: RIN + dist, yaw: -Math.PI / 2, y: PY - yOff, pitch: 0 };
     };
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    } catch {
+      setUnavailable(true);
+      return;
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.setSize(window.innerWidth, window.innerHeight);
@@ -798,6 +785,15 @@ export const CurvedGallery3D = ({
     };
   }, [products, onClose, onOpenProduct]);
 
+  if (unavailable) {
+    return (
+      <div role="dialog" aria-label="Xem 3D" className="fixed inset-0 z-50 grid place-content-center gap-4 bg-surface p-6 text-center">
+        <p>Trình duyệt này không mở được chế độ 3D.</p>
+        <button className="min-h-11 underline" onClick={onClose}>Quay lại danh sách</button>
+      </div>
+    );
+  }
+
   return (
     <div
       className="fixed inset-0 z-50 bg-[#2C2933] text-[#F2ECE2] overflow-hidden select-none"
@@ -908,7 +904,7 @@ export const CurvedGallery3D = ({
           onClick={onClose}
           className="min-h-[26px] px-3.5 rounded-full text-[#F2ECE2]/80 hover:text-[#F2ECE2] text-[11px] uppercase tracking-[0.12em] transition cursor-pointer"
         >
-          List
+          Lưới
         </button>
       </div>
 

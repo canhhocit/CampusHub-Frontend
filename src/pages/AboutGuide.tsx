@@ -301,7 +301,7 @@ export const AboutGuide = () => {
               to="/smart-locker"
               className="inline-flex items-center justify-center gap-2 px-5 h-10 rounded-full bg-[#0F6B52] hover:bg-[#117A5E] text-white text-xs font-semibold transition self-start md:self-auto"
             >
-              <span>Xem mô phỏng tủ 3D</span>
+              <span>Thử gửi và nhận đồ</span>
               <ArrowRight size={14} />
             </Link>
           </div>

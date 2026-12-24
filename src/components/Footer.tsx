@@ -59,7 +59,7 @@ export const Footer = () => {
               </li>
               <li>
                 <Link to="/smart-locker" className="text-[#5C4F3E] hover:text-[#2C241B] transition-colors">
-                  Mô phỏng tủ 3D
+                  Thử gửi và nhận đồ
                 </Link>
               </li>
               <li>

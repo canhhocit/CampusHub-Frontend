@@ -270,10 +270,10 @@ export const SellingOrders = () => {
           </div>
 
           {/* Filter Tabs */}
-          <div className="flex items-center gap-0.5 bg-white border border-[#D8D6D0] p-0.5 rounded-none text-xs font-medium overflow-x-auto">
+          <div className="grid grid-cols-2 w-full lg:w-auto lg:flex gap-0.5 bg-white border border-[#D8D6D0] p-0.5 rounded-none text-xs font-medium overflow-x-auto">
             <button
               onClick={() => setFilterGroup('ALL')}
-              className={`px-3 py-1.5 rounded-none transition whitespace-nowrap ${
+              className={`px-1 lg:px-3 min-h-11 transition text-pretty ${
  filterGroup === 'ALL'
  ? 'bg-[#111111] text-white font-semibold'
  : 'text-[#5C5B57] hover:text-[#111111]'
@@ -283,7 +283,7 @@ export const SellingOrders = () => {
             </button>
             <button
               onClick={() => setFilterGroup('PENDING')}
-              className={`px-3 py-1.5 rounded-none transition whitespace-nowrap ${
+              className={`px-1 lg:px-3 min-h-11 transition text-pretty ${
  filterGroup === 'PENDING'
  ? 'bg-[#111111] text-white font-semibold'
  : 'text-[#5C5B57] hover:text-[#111111]'
@@ -293,7 +293,7 @@ export const SellingOrders = () => {
             </button>
             <button
               onClick={() => setFilterGroup('DEPOSIT')}
-              className={`px-3 py-1.5 rounded-none transition whitespace-nowrap ${
+              className={`px-1 lg:px-3 min-h-11 transition text-pretty ${
  filterGroup === 'DEPOSIT'
  ? 'bg-[#111111] text-white font-semibold'
  : 'text-[#5C5B57] hover:text-[#111111]'
@@ -303,7 +303,7 @@ export const SellingOrders = () => {
             </button>
             <button
               onClick={() => setFilterGroup('DONE')}
-              className={`px-3 py-1.5 rounded-none transition whitespace-nowrap ${
+              className={`px-1 lg:px-3 min-h-11 transition text-pretty ${
  filterGroup === 'DONE'
  ? 'bg-[#111111] text-white font-semibold'
  : 'text-[#5C5B57] hover:text-[#111111]'

@@ -13,12 +13,12 @@ export const UserNavTabs = () => {
     { to: '/orders/selling', label: 'Đơn bán', icon: Send, badge: pendingSellingCount },
     { to: '/offers', label: 'Trả giá', icon: Tag },
     { to: '/marketplace/my-listings', label: 'Tin đăng', icon: Package },
-    { to: '/profile', label: 'Hồ sơ & Bảo mật', icon: User },
+    { to: '/profile', label: 'Hồ sơ', icon: User },
   ];
 
   return (
     <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 border-b border-[#111111] pb-0">
-      <div className="h-scroller items-center gap-0 no-scrollbar -mb-px">
+      <div className="grid grid-cols-3 w-full sm:flex sm:flex-wrap items-center -mb-px">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = location.pathname === tab.to;
@@ -27,7 +27,7 @@ export const UserNavTabs = () => {
               key={tab.to}
               to={tab.to}
               aria-current={isActive ? 'page' : undefined}
-              className={`shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-none border-b-2 text-[13px] transition-colors ${
+              className={`shrink-0 inline-flex items-center justify-center gap-1 sm:gap-2 px-1 sm:px-3.5 min-h-11 rounded-none border-b-2 text-[13px] transition-colors ${
                 isActive
                   ? 'border-[#111111] bg-white text-[#111111] font-semibold'
                   : 'border-transparent text-[#5C5B57] hover:text-[#111111] hover:bg-[#F2F1EC] font-medium'
@@ -52,7 +52,7 @@ export const UserNavTabs = () => {
 
       <Link
         to="/marketplace/new"
-        className="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 mb-2 sm:mb-1.5 rounded-none text-[13px] font-semibold bg-[#0F6B52] hover:bg-[#0A5440] text-white transition-colors"
+        className="shrink-0 hidden lg:inline-flex items-center justify-center gap-1.5 px-3.5 py-2 mb-2 sm:mb-1.5 rounded-none text-[13px] font-semibold bg-[#0F6B52] hover:bg-[#0A5440] text-white transition-colors"
       >
         <Plus size={14} />
         <span>Đăng tin mới</span>

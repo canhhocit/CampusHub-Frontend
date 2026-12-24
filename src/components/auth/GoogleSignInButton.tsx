@@ -122,6 +122,7 @@ export const GoogleSignInButton = ({
     }
 
     let cancelled = false;
+    let observer: ResizeObserver | undefined;
 
     const mountButton = async () => {
       try {
@@ -130,7 +131,8 @@ export const GoogleSignInButton = ({
           return;
         }
 
-        window.google.accounts.id.initialize({
+        const identity = window.google.accounts.id;
+        identity.initialize({
           client_id: GOOGLE_CLIENT_ID,
           callback: (response) => {
             if (response?.credential) {
@@ -143,17 +145,24 @@ export const GoogleSignInButton = ({
           cancel_on_tap_outside: true,
         });
 
-        containerRef.current.innerHTML = '';
-        const measuredWidth = Math.max(240, Math.min(400, Math.floor(containerRef.current.offsetWidth || 360)));
-        window.google.accounts.id.renderButton(containerRef.current, {
-          type: 'standard',
-          theme: 'outline',
-          size: 'large',
-          text: mode === 'signup' ? 'signup_with' : 'continue_with',
-          shape: 'rectangular',
-          width: measuredWidth,
-          locale: 'vi',
+        const host = containerRef.current;
+        let width = 0;
+        observer = new ResizeObserver(([entry]) => {
+          const measuredWidth = Math.min(400, Math.floor(entry.contentRect.width));
+          if (!measuredWidth || width === measuredWidth || cancelled) return;
+          width = measuredWidth;
+          host.replaceChildren();
+          identity.renderButton(host, {
+            type: 'standard',
+            theme: 'outline',
+            size: 'large',
+            text: mode === 'signup' ? 'signup_with' : 'continue_with',
+            shape: 'rectangular',
+            width: measuredWidth,
+            locale: 'vi',
+          });
         });
+        observer.observe(host);
       } catch {
         if (!cancelled) {
           setScriptFailed(true);
@@ -165,6 +174,7 @@ export const GoogleSignInButton = ({
 
     return () => {
       cancelled = true;
+      observer?.disconnect();
     };
   }, [mode]);
 

@@ -32,7 +32,7 @@ export const useLockerSimulation = () => {
 
   const [simMode, setSimMode] = useState<SimMode>('DEMO');
   const [scenario, setScenario] = useState<ScenarioId>('SALE_ESCROW');
-  const [soundEnabled, setSoundEnabled] = useState(true);
+  const [soundEnabled, setSoundEnabled] = useState(false);
   const [screen, setScreen] = useState<ScreenState>('IDLE');
   const [orderInput, setOrderInput] = useState('');
   const [pinInput, setPinInput] = useState('');
@@ -318,8 +318,8 @@ export const useLockerSimulation = () => {
     },
   });
 
-  const handleDepositSubmit = () => {
-    const code = orderInput.trim().toUpperCase();
+  const handleDepositSubmit = (orderNumber = orderInput) => {
+    const code = orderNumber.trim().toUpperCase();
     if (!code) {
       setErrorMsg('Vui lòng nhập mã đơn hàng.');
       lockerSound.playErrorBuzz();

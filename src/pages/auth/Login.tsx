@@ -21,9 +21,13 @@ export const Login = () => {
   // UP-02: Redirect already authenticated users away from login
   useEffect(() => {
     if (user) {
-      navigate('/', { replace: true });
+      if (from === '/' && (user.role === 'ROLE_ADMIN' || user.role === 'ADMIN')) {
+        navigate('/admin/dashboard', { replace: true });
+      } else {
+        navigate(from, { replace: true });
+      }
     }
-  }, [user, navigate]);
+  }, [user, navigate, from]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -31,7 +35,6 @@ export const Login = () => {
     setLoading(true);
     try {
       await login({ usernameOrEmail, password });
-      navigate(from, { replace: true });
     } catch (err: any) {
       if (err.response?.data?.message) {
         setError(err.response.data.message);
@@ -48,7 +51,6 @@ export const Login = () => {
     setLoading(true);
     try {
       await loginWithGoogle(idToken);
-      navigate(from, { replace: true });
     } catch (err: any) {
       if (err.response?.data?.message) {
         setError(err.response.data.message);

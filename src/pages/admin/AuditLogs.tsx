@@ -111,7 +111,7 @@ export const AuditLogs = () => {
               setActionFilter(e.target.value);
               setPage(0);
             }}
-            className="border border-slate-300 rounded-md px-3 py-2 text-xs sm:text-sm bg-white focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
+            className="min-w-0 max-w-full w-full sm:w-auto border border-slate-300 rounded-md px-3 py-2 text-xs sm:text-sm bg-white focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
           >
             <option value="">Tất cả hành động (Action)</option>
             {COMMON_ACTIONS.map((a) => (
@@ -128,7 +128,7 @@ export const AuditLogs = () => {
               setEntityTypeFilter(e.target.value);
               setPage(0);
             }}
-            className="border border-slate-300 rounded-md px-3 py-2 text-xs sm:text-sm bg-white focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
+            className="min-w-0 max-w-full w-full sm:w-auto border border-slate-300 rounded-md px-3 py-2 text-xs sm:text-sm bg-white focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
           >
             <option value="">Tất cả đối tượng (Entity)</option>
             {ENTITY_TYPES.map((t) => (
@@ -145,7 +145,7 @@ export const AuditLogs = () => {
               setSuccessFilter(e.target.value);
               setPage(0);
             }}
-            className="border border-slate-300 rounded-md px-3 py-2 text-xs sm:text-sm bg-white focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
+            className="min-w-0 max-w-full w-full sm:w-auto border border-slate-300 rounded-md px-3 py-2 text-xs sm:text-sm bg-white focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
           >
             <option value="">Tất cả kết quả</option>
             <option value="true">Thành công (Success)</option>
@@ -180,6 +180,7 @@ export const AuditLogs = () => {
             </div>
           ) : (
             <div className="overflow-x-auto">
+              <p className="px-4 pt-3 text-xs text-slate-600 md:hidden">Vuốt ngang để xem các cột còn lại.</p>
               <table className="w-full text-left text-sm text-gray-600">
                 <thead className="bg-gray-50 text-xs uppercase font-semibold text-gray-500 border-b border-gray-200">
                   <tr>
@@ -263,7 +264,7 @@ export const AuditLogs = () => {
 
           {/* Pagination */}
           {pageData && pageData.totalPages > 1 && (
-            <div className="p-4 border-t border-gray-200 flex justify-between items-center text-sm">
+            <div className="p-4 border-t border-gray-200 flex flex-wrap gap-3 justify-between items-center text-sm">
               <span className="text-gray-500">
                 Trang {pageData.number + 1} / {pageData.totalPages} (Tổng số {pageData.totalElements} bản ghi)
               </span>

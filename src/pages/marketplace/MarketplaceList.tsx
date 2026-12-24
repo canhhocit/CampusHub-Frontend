@@ -10,11 +10,9 @@ import {
   RotateCcw,
   MapPin,
   X,
-  ArrowUpDown,
   ShieldCheck,
   Lock,
   Box,
-  LayoutGrid,
 } from 'lucide-react';
 import { ProductCard } from '../../components/ProductCard';
 import { ProductCardSkeleton } from '../../components/common/Skeleton';
@@ -257,7 +255,7 @@ export const MarketplaceList = () => {
                   to="/smart-locker"
                   className="inline-flex items-center gap-1.5 text-[#5C4F3E] hover:text-[#2C241B] transition-colors"
                 >
-                  <Lock size={12} /> {lockers.length > 0 ? `${lockers.length} điểm Smart Locker` : 'Smart Locker 24/7'}
+                  <Lock size={12} /> Thử dùng tủ
                 </Link>
               </div>
               <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#2C241B]">
@@ -270,7 +268,7 @@ export const MarketplaceList = () => {
 
             {/* Listing Type Segmented Control */}
             <div className="lg:col-span-5 flex lg:justify-end">
-              <div className="inline-flex max-w-full flex-wrap items-center rounded-full border border-[#DFD3BE] bg-[#F5EFE2] p-1">
+              <div className="grid grid-cols-2 w-full sm:w-auto sm:flex items-center rounded-3xl border border-[#DFD3BE] bg-[#F5EFE2] p-1">
                 {[
                   { value: '', label: 'Tất cả' },
                   { value: 'SALE', label: 'Mua đứt' },
@@ -280,8 +278,9 @@ export const MarketplaceList = () => {
                   <button
                     key={opt.value || 'all'}
                     type="button"
+                    aria-pressed={listingType === opt.value}
                     onClick={() => handleListingTypeSelect(opt.value)}
-                    className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                    className={`rounded-full px-2.5 min-h-10 text-xs font-medium transition-colors ${
                       listingType === opt.value
                         ? 'bg-[#2C241B] text-[#FAF5EB] font-semibold'
                         : 'text-[#5C4F3E] hover:text-[#2C241B]'
@@ -302,7 +301,7 @@ export const MarketplaceList = () => {
                 type="search"
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
-                placeholder="Tìm giáo trình, máy tính Casio, đồ KTX..."
+                placeholder="Tìm sản phẩm..."
                 aria-label="Tìm kiếm sản phẩm"
                 className="w-full min-w-0 bg-transparent px-2.5 py-2 text-sm text-[#2C241B] placeholder:text-[#7A6A55] focus:outline-none"
               />
@@ -368,12 +367,54 @@ export const MarketplaceList = () => {
       <div className="bg-background py-4 font-sans sm:py-6">
         <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
           <SavedSearchPanel categories={categories ?? []} lockers={lockers} />
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[auto_1fr] gap-4 items-start">
+              {/* Toolbar */}
+              <div className="lg:col-start-4 lg:col-span-9 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex w-full sm:w-auto items-center justify-between gap-3">
+                  <button
+                    type="button"
+                    aria-controls="market-filters" aria-expanded={mobileFilterOpen}
+                    onClick={() => setMobileFilterOpen(!mobileFilterOpen)}
+                    className="lg:hidden inline-flex items-center gap-2 px-3 min-h-[44px] bg-surface border border-border rounded-xl"
+                  >
+                    <SlidersHorizontal size={15} />
+                    Bộ lọc
+                    {hasActiveFilters && <span className="w-1.5 h-1.5 rounded-full bg-[#0F6B52]" />}
+                  </button>
+                  <p className="text-sm text-[#5C4F3E]" aria-live="polite">
+                    {isLoading ? 'Đang tải…' : !isError && `${productsPage?.totalElements || 0} sản phẩm`}
+                  </p>
+                </div>
+                <div className="flex w-full sm:w-auto items-center gap-2">
+                  <button
+                    type="button"
+                    disabled={!productsPage?.content.length}
+                    onClick={() => handleViewChange('gallery')}
+                    className="inline-flex justify-center shrink-0 items-center gap-2 px-3 min-h-11 rounded-xl bg-surface border border-border hover:border-primary disabled:opacity-50"
+                  >
+                    <Box size={16} /> Xem 3D
+                  </button>
+                  <select
+                    aria-label="Sắp xếp sản phẩm"
+                    value={`${sort}-${direction}`}
+                    onChange={(e) => {
+                      const [s, d] = e.target.value.split('-');
+                      handleSortChange(s, d);
+                    }}
+                    className="w-full min-w-0 sm:w-auto min-h-11 px-2 rounded-xl border border-border bg-surface text-xs font-medium text-[#111111] hover:border-[#111111] focus:outline-none focus:border-[#111111] cursor-pointer"
+                  >
+                    <option value="createdAt-desc">Mới đăng nhất</option>
+                    <option value="price-asc">Giá: Thấp đến cao</option>
+                    <option value="price-desc">Giá: Cao đến thấp</option>
+                  </select>
+                </div>
+              </div>
+
             {/* Left Sticky Filter Rail */}
-            <aside
+            <aside id="market-filters"
               className={`${
                 mobileFilterOpen ? 'block' : 'hidden'
-              } lg:sticky lg:top-20 lg:col-span-3 lg:block space-y-5 rounded-none border border-[#111111] bg-white p-4`}
+              } lg:row-start-1 lg:row-span-2 lg:sticky lg:top-20 lg:col-span-3 lg:block space-y-5 rounded-none border border-[#111111] bg-white p-4`}
             >
               <div className="flex items-center justify-between pb-3 border-b border-[#D8D6D0]">
                 <h2 className="font-mono text-[11px] font-bold text-[#111111] uppercase tracking-[0.08em] flex items-center gap-2">
@@ -570,78 +611,7 @@ export const MarketplaceList = () => {
             </aside>
 
             {/* Right Column: Sort Bar & Product Grid */}
-            <div className="lg:col-span-9 space-y-4">
-              {/* Toolbar */}
-              <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-none bg-white border border-[#D8D6D0]">
-                <div className="flex items-center gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => setMobileFilterOpen(!mobileFilterOpen)}
-                    className="lg:hidden inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] bg-white border border-[#111111] rounded-none text-xs font-semibold text-[#111111] hover:bg-[#F2F1EC]"
-                  >
-                    <SlidersHorizontal size={13} />
-                    <span>Bộ lọc</span>
-                    {hasActiveFilters && <span className="w-1.5 h-1.5 rounded-full bg-[#0F6B52]" />}
-                  </button>
-                  <p className="font-mono text-xs text-[#5C5B57] uppercase tracking-wider">
-                    Hiển thị{' '}
-                    <strong className="font-bold text-[#111111] tabular-nums">
-                      {productsPage?.totalElements || 0}
-                    </strong>{' '}
-                    sản phẩm
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  {/* GALLERY | LIST Toggle */}
-                  <div
-                    className="inline-flex items-center p-0.5 rounded-full border border-[#D8D6D0] bg-[#FAFAF8]"
-                    role="group"
-                    aria-label="Chế độ hiển thị"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => handleViewChange('list')}
-                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-mono text-[10px] uppercase tracking-wider font-semibold transition cursor-pointer ${
-                        viewMode === 'list'
-                          ? 'bg-[#111111] text-white'
-                          : 'text-[#5C5B57] hover:text-[#111111]'
-                      }`}
-                    >
-                      <LayoutGrid size={11} />
-                      <span>List</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleViewChange('gallery')}
-                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-mono text-[10px] uppercase tracking-wider font-semibold transition cursor-pointer ${
-                        viewMode === 'gallery'
-                          ? 'bg-[#2C2933] text-[#F2ECE2]'
-                          : 'text-[#5C5B57] hover:text-[#111111]'
-                      }`}
-                    >
-                      <Box size={11} />
-                      <span>Gallery 3D</span>
-                    </button>
-                  </div>
-
-                  <ArrowUpDown size={13} className="text-[#8E8C86] hidden sm:block" />
-                  <select
-                    aria-label="Sắp xếp sản phẩm"
-                    value={`${sort}-${direction}`}
-                    onChange={(e) => {
-                      const [s, d] = e.target.value.split('-');
-                      handleSortChange(s, d);
-                    }}
-                    className="px-3 py-1.5 rounded-none border border-[#D8D6D0] bg-white text-xs font-medium text-[#111111] hover:border-[#111111] focus:outline-none focus:border-[#111111] cursor-pointer"
-                  >
-                    <option value="createdAt-desc">Mới đăng nhất</option>
-                    <option value="price-asc">Giá: Thấp đến cao</option>
-                    <option value="price-desc">Giá: Cao đến thấp</option>
-                  </select>
-                </div>
-              </div>
-
+            <div className="lg:col-span-9 min-w-0 space-y-4">
               {/* Active Filters Row */}
               {hasActiveFilters && (
                 <div className="flex flex-wrap items-center gap-1.5 text-xs">
@@ -812,7 +782,7 @@ export const MarketplaceList = () => {
         </div>
       </div>
 
-      {viewMode === 'gallery' && (
+      {viewMode === 'gallery' && !!productsPage?.content.length && (
         <Suspense
           fallback={
             <div className="fixed inset-0 z-50 bg-[#2C2933] text-[#F2ECE2] flex items-center justify-center font-mono text-xs uppercase tracking-widest">
@@ -821,7 +791,7 @@ export const MarketplaceList = () => {
           }
         >
           <CurvedGallery3D
-            products={productsPage?.content || []}
+            products={productsPage.content}
             onClose={handleCloseGallery}
             onOpenProduct={handleOpenGalleryProduct}
           />

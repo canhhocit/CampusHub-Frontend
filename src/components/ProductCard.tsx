@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { Product } from '../types/marketplace';
 import { ImageOff, ShieldCheck, MapPin } from 'lucide-react';
@@ -8,6 +9,7 @@ interface ProductCardProps {
 }
 
 export const ProductCard = ({ product }: ProductCardProps) => {
+  const [failedImage, setFailedImage] = useState<string>();
   const isRentOnly = product.listingType === 'RENT';
   const primaryPrice = isRentOnly ? product.rentPricePerDay : product.price;
 
@@ -34,9 +36,10 @@ export const ProductCard = ({ product }: ProductCardProps) => {
       <article className="market-card flex h-full flex-col overflow-hidden">
         {/* Media Region */}
         <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-[#ECE3D0] border-b border-[#DFD3BE]">
-          {product.imageUrl ? (
+          {product.imageUrl && product.imageUrl !== failedImage ? (
             <img
               src={product.imageUrl}
+              onError={() => setFailedImage(product.imageUrl || undefined)}
               alt={product.title}
               className="block h-full w-full object-cover transition-transform duration-200 ease-out group-hover:scale-[1.02]"
               loading="lazy"
@@ -44,7 +47,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
           ) : (
             <div className="flex flex-col items-center justify-center gap-1 p-4 text-center text-[#7A6A55]">
               <ImageOff size={20} aria-hidden="true" />
-              <span className="font-mono text-[10px] uppercase tracking-wider">Chưa có ảnh</span>
+              <span className="font-mono text-[10px] uppercase tracking-wider">{product.imageUrl ? 'Ảnh không khả dụng' : 'Chưa có ảnh'}</span>
             </div>
           )}
 
