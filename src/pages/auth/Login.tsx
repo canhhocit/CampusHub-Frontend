@@ -16,15 +16,19 @@ export const Login = () => {
   const location = useLocation();
 
   // UP-02: Preserve deep link or default to '/'
-  const from = (location.state as any)?.from?.pathname || '/';
+  const target = location.state?.from;
+  const from = target?.pathname?.startsWith('/') && !target.pathname.startsWith('//')
+    ? target
+    : null;
 
   // UP-02: Redirect already authenticated users away from login
   useEffect(() => {
     if (user) {
-      if (from === '/' && (user.role === 'ROLE_ADMIN' || user.role === 'ADMIN')) {
-        navigate('/admin/dashboard', { replace: true });
-      } else {
+      if (from) {
         navigate(from, { replace: true });
+      } else {
+        const admin = user.role === 'ROLE_ADMIN' || user.role === 'ADMIN';
+        navigate(admin ? '/admin/dashboard' : '/', { replace: true });
       }
     }
   }, [user, navigate, from]);

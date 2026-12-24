@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import * as maplibregl from 'maplibre-gl';
-import 'maplibre-gl/dist/maplibre-gl.css';
+import { maplibregl } from './maplibre-gl-config';
 import { MapPin, Search, Crosshair, Loader2, Info } from 'lucide-react';
 
 interface LockerLocationPickerProps {

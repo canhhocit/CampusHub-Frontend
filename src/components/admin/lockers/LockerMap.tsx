@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import * as maplibregl from 'maplibre-gl';
-import 'maplibre-gl/dist/maplibre-gl.css';
+import { maplibregl } from './maplibre-gl-config';
 import type { Locker } from '../../../types/locker';
 import { Layers, Crosshair, AlertTriangle, Compass } from 'lucide-react';
 

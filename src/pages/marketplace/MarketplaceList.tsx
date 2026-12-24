@@ -168,8 +168,12 @@ export const MarketplaceList = () => {
     });
   };
 
+  const invalidPriceRange = priceMinInput !== '' && priceMaxInput !== '' &&
+    Number(priceMinInput) > Number(priceMaxInput);
+
   const handleApplyPriceFilter = (e?: React.FormEvent) => {
     if (e) e.preventDefault();
+    if (invalidPriceRange) return;
     setSearchParams((prev) => {
       if (priceMinInput.trim()) {
         prev.set('minPrice', priceMinInput.trim());
@@ -537,14 +541,22 @@ export const MarketplaceList = () => {
                       min="0"
                       step="10000"
                       placeholder="Đến"
+                      aria-invalid={invalidPriceRange}
+                      aria-describedby={invalidPriceRange ? 'price-range-error' : undefined}
                       value={priceMaxInput}
                       onChange={(e) => setPriceMaxInput(e.target.value)}
                       className="w-full px-2.5 py-1.5 border border-[#D8D6D0] rounded-none text-xs font-mono tabular-nums bg-[#FAFAF8] focus:bg-white focus:outline-none focus:border-[#111111]"
                     />
                   </div>
+                  {invalidPriceRange && (
+                    <p id="price-range-error" role="alert" className="text-xs text-red-700">
+                      Giá tối đa phải lớn hơn hoặc bằng giá tối thiểu.
+                    </p>
+                  )}
                   <button
                     type="submit"
-                    className="w-full py-2 bg-[#111111] hover:bg-[#2A2A2A] text-white rounded-none font-mono text-[11px] uppercase tracking-wider font-semibold transition"
+                    disabled={invalidPriceRange}
+                    className="w-full py-2 disabled:opacity-50 bg-[#111111] hover:bg-[#2A2A2A] text-white rounded-none font-mono text-[11px] uppercase tracking-wider font-semibold transition"
                   >
                     Áp dụng khoảng giá
                   </button>

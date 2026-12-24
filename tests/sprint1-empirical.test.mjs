@@ -27,7 +27,7 @@ test('UP-01: Navbar responsive breakpoints and tablet menu visibility', () => {
   // Verify search bar is visible on tablet (>= 768px)
   assert.match(
     code,
-    /<form[\s\S]*?className="hidden md:flex flex-1 min-w-40 max-w-md items-center"/,
+    /<form[^>]*onSubmit=\{handleGlobalSearch\}[^>]*className="[^"]*\bhidden md:flex\b[^"]*"/,
     'Global search must be visible on tablet (>= 768px)'
   );
 

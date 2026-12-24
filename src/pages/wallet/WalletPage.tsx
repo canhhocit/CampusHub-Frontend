@@ -60,6 +60,10 @@ export const WalletPage = () => {
   const [bankCode, setBankCode] = useState('VCB');
   const [accountNumber, setAccountNumber] = useState('');
   const [accountName, setAccountName] = useState('');
+  const [lookupFeedback, setLookupFeedback] = useState<{
+    verified: boolean;
+    message: string;
+  } | null>(null);
 
   // 1. Fetch Wallet Balance
   const { data: wallet, isLoading: isWalletLoading } = useQuery<WalletResponse>({
@@ -106,10 +110,7 @@ export const WalletPage = () => {
       axiosInstance.post('/api/v1/wallet/bank-accounts', data).then((res) => res.data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['wallet-bank-accounts'] });
-      setBankModalOpen(false);
-      setAccountNumber('');
-      setAccountName('');
-      setErrorMessage(null);
+      closeBankModal();
     },
     onError: (err: any) => {
       setErrorMessage(err.response?.data?.message || 'Không thể liên kết tài khoản ngân hàng');
@@ -181,8 +182,57 @@ export const WalletPage = () => {
       .trim()
       .toUpperCase();
 
+  const lookupBankMutation = useMutation({
+    mutationFn: (payload: { bankCode: string; accountNumber: string }) =>
+      axiosInstance
+        .post<{ verified: boolean; accountName: string | null; message: string }>(
+          '/api/v1/wallet/bank-accounts/lookup',
+          payload
+        )
+        .then((res) => res.data),
+  });
+
+  const clearLookup = () => {
+    // Detach per-request callbacks before changing the account or closing the form.
+    lookupBankMutation.reset();
+    setLookupFeedback(null);
+    setErrorMessage(null);
+  };
+
+  const closeBankModal = () => {
+    clearLookup();
+    setBankCode('VCB');
+    setAccountNumber('');
+    setAccountName('');
+    setBankModalOpen(false);
+  };
+
+  const handleLookupAccount = () => {
+    setLookupFeedback(null);
+    if (!accountNumber.trim()) {
+      setErrorMessage('Vui lòng nhập số tài khoản trước khi kiểm tra');
+      return;
+    }
+    setErrorMessage(null);
+    lookupBankMutation.mutate({ bankCode, accountNumber: accountNumber.trim() }, {
+      onSuccess: (data) => {
+        if (data.verified && data.accountName) {
+          setAccountName(normalizeAccountName(data.accountName));
+        }
+        setLookupFeedback({ verified: data.verified, message: data.message });
+      },
+      onError: (err: any) => {
+        setLookupFeedback({
+          verified: false,
+          message: err.response?.data?.message || 'Không thể tra cứu tên chủ tài khoản lúc này.',
+        });
+      },
+    });
+  };
+
   const handleAddBankSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (addBankMutation.isPending || lookupBankMutation.isPending) return;
     const cleanedName = normalizeAccountName(accountName);
     if (!accountNumber.trim() || !cleanedName) {
       setErrorMessage('Vui lòng điền đầy đủ số tài khoản và tên chủ tài khoản');
@@ -693,7 +743,7 @@ export const WalletPage = () => {
                 Thêm tài khoản ngân hàng nhận tiền
               </h3>
               <button
-                onClick={() => setBankModalOpen(false)}
+                disabled={addBankMutation.isPending} onClick={closeBankModal}
                 className="text-slate-400 hover:text-[#5C5B57] p-1"
               >
                 <X size={16} />
@@ -714,7 +764,12 @@ export const WalletPage = () => {
                 </label>
                 <select
                   value={bankCode}
-                  onChange={(e) => setBankCode(e.target.value)}
+                  disabled={addBankMutation.isPending}
+                  onChange={(e) => {
+                    clearLookup();
+                    setBankCode(e.target.value);
+                    setAccountName('');
+                  }}
                   className="w-full px-3 py-2 border border-[#D8D6D0] rounded-none text-xs font-medium focus:border-emerald-500 focus:outline-hidden"
                 >
                   {COMMON_BANKS.map((b) => (
@@ -729,13 +784,38 @@ export const WalletPage = () => {
                 <label className="text-xs font-semibold text-slate-700 block mb-1">
                   Số tài khoản
                 </label>
-                <input
-                  type="text"
-                  placeholder="Ví dụ: 1012345678"
-                  value={accountNumber}
-                  onChange={(e) => setAccountNumber(e.target.value)}
-                  className="w-full px-3 py-2 border border-[#D8D6D0] rounded-none text-xs font-mono font-medium focus:border-emerald-500 focus:outline-hidden"
-                />
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    placeholder="Ví dụ: 1012345678"
+                    disabled={addBankMutation.isPending}
+                    value={accountNumber}
+                    onChange={(e) => {
+                      setAccountNumber(e.target.value);
+                      clearLookup();
+                      setAccountName('');
+                    }}
+                    className="flex-1 min-w-0 px-3 py-2 border border-[#D8D6D0] rounded-none text-xs font-mono font-medium focus:border-emerald-500 focus:outline-hidden"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleLookupAccount}
+                    disabled={addBankMutation.isPending || lookupBankMutation.isPending || !accountNumber.trim()}
+                    className="px-3 py-2 border border-[#0F6B52] text-[#0F6B52] hover:bg-[#ECF6F2] disabled:opacity-50 disabled:cursor-not-allowed rounded-none text-[11px] font-semibold whitespace-nowrap transition cursor-pointer"
+                  >
+                    {lookupBankMutation.isPending ? 'Đang tra…' : 'Kiểm tra tên'}
+                  </button>
+                </div>
+                {lookupFeedback && (
+                  <p
+                    className={`mt-1.5 text-[11px] font-medium ${
+                      lookupFeedback.verified ? 'text-emerald-700' : 'text-amber-700'
+                    }`}
+                  >
+                    {lookupFeedback.verified ? '✓ ' : ''}
+                    {lookupFeedback.message}
+                  </p>
+                )}
               </div>
 
               <div>
@@ -746,7 +826,11 @@ export const WalletPage = () => {
                   type="text"
                   placeholder="Ví dụ: NGUYEN VAN A"
                   value={accountName}
-                  onChange={(e) => setAccountName(e.target.value.toUpperCase())}
+                  disabled={addBankMutation.isPending}
+                  onChange={(e) => {
+                    clearLookup();
+                    setAccountName(e.target.value.toUpperCase());
+                  }}
                   onBlur={() => setAccountName((prev) => normalizeAccountName(prev))}
                   className="w-full px-3 py-2 border border-[#D8D6D0] rounded-none text-xs uppercase font-medium focus:border-emerald-500 focus:outline-hidden"
                 />
@@ -755,14 +839,14 @@ export const WalletPage = () => {
               <div className="pt-2 flex items-center justify-end gap-2">
                 <button
                   type="button"
-                  onClick={() => setBankModalOpen(false)}
+                  disabled={addBankMutation.isPending} onClick={closeBankModal}
                   className="px-4 h-10 border border-[#DFD3BE] rounded-full text-xs font-semibold text-[#5C4F3E] hover:bg-[#F5EFE2] inline-flex items-center justify-center transition"
                 >
                   Hủy
                 </button>
                 <button
                   type="submit"
-                  disabled={addBankMutation.isPending}
+                  disabled={addBankMutation.isPending || lookupBankMutation.isPending}
                   className="px-5 h-10 bg-[#0F6B52] hover:bg-[#0A5440] text-white rounded-full text-xs font-semibold inline-flex items-center justify-center transition disabled:opacity-50"
                 >
                   {addBankMutation.isPending ? 'Đang lưu...' : 'Lưu tài khoản'}

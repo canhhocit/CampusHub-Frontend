@@ -40,7 +40,9 @@ test('UP-02: Authentication deep link preservation and password strength', () =>
   const registerContent = fs.readFileSync(registerFile, 'utf8');
 
   // Login deep link & redirect
-  assert.ok(loginContent.includes('from = (location.state as any)?.from?.pathname || \'/\''), 'Login must preserve deep link from state');
+  const guard = fs.readFileSync(path.join(SRC_DIR, 'components/ProtectedRoute.tsx'), 'utf8');
+  assert.match(guard, /state=\{\{ from: location \}\}/);
+  assert.match(loginContent, /const target = location\.state\?\.from;/);
   assert.ok(loginContent.includes('navigate(from, { replace: true })'), 'Login must navigate to from');
   assert.ok(loginContent.includes('if (user)'), 'Login must redirect authenticated users');
 
